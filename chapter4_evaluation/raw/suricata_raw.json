@@ -1,0 +1,112 @@
+[
+  {
+    "sid": 9900001,
+    "signature_name": "SQL Injection",
+    "tests": 5,
+    "detected": 4,
+    "detection_rate": "80.0%",
+    "benign_tests": 3,
+    "false_positives": 0,
+    "fp_rate": "0.0%",
+    "evasion_missed": 1
+  },
+  {
+    "sid": 9900002,
+    "signature_name": "Reflected XSS",
+    "tests": 5,
+    "detected": 5,
+    "detection_rate": "100.0%",
+    "benign_tests": 3,
+    "false_positives": 0,
+    "fp_rate": "0.0%",
+    "evasion_missed": 1
+  },
+  {
+    "sid": 9900003,
+    "signature_name": "Path Traversal",
+    "tests": 5,
+    "detected": 5,
+    "detection_rate": "100.0%",
+    "benign_tests": 3,
+    "false_positives": 0,
+    "fp_rate": "0.0%",
+    "evasion_missed": 1
+  },
+  {
+    "sid": 9900004,
+    "signature_name": "Command Injection",
+    "tests": 5,
+    "detected": 5,
+    "detection_rate": "100.0%",
+    "benign_tests": 3,
+    "false_positives": 0,
+    "fp_rate": "0.0%",
+    "evasion_missed": 1
+  },
+  {
+    "sid": 9900005,
+    "signature_name": "XXE Payload",
+    "tests": 5,
+    "detected": 5,
+    "detection_rate": "100.0%",
+    "benign_tests": 3,
+    "false_positives": 0,
+    "fp_rate": "0.0%",
+    "evasion_missed": 0
+  },
+  {
+    "sid": 9900006,
+    "signature_name": "Remote File Inclusion (RFI)",
+    "tests": 5,
+    "detected": 5,
+    "detection_rate": "100.0%",
+    "benign_tests": 3,
+    "false_positives": 0,
+    "fp_rate": "0.0%",
+    "evasion_missed": 1
+  },
+  {
+    "sid": 9900007,
+    "signature_name": "Executable Upload Name",
+    "tests": 5,
+    "detected": 5,
+    "detection_rate": "100.0%",
+    "benign_tests": 3,
+    "false_positives": 0,
+    "fp_rate": "0.0%",
+    "evasion_missed": 0
+  },
+  {
+    "sid": 9900008,
+    "signature_name": "Repeated Login (Brute Force)",
+    "tests": 1,
+    "detected": 1,
+    "detection_rate": "100.0%",
+    "benign_tests": 1,
+    "false_positives": 0,
+    "fp_rate": "0.0%",
+    "evasion_missed": 0
+  },
+  {
+    "sid": 9900009,
+    "signature_name": "Restricted Record IDOR",
+    "tests": 5,
+    "detected": 5,
+    "detection_rate": "100.0%",
+    "benign_tests": 3,
+    "false_positives": 0,
+    "fp_rate": "0.0%",
+    "evasion_missed": 1
+  },
+  {
+    "sid": 9900010,
+    "signature_name": "Stored XSS Submission",
+    "tests": 5,
+    "detected": 5,
+    "detection_rate": "100.0%",
+    "benign_tests": 3,
+    "false_positives": 0,
+    "fp_rate": "0.0%",
+    "evasion_missed": 1
+  }
+]

@@ -1,0 +1,11 @@
+Attack,Tests,Detected,Missed,Detection rate,Expected vulnerability,Actual vulnerability
+SQL Injection,5,5,0,100.0%,sql_injection,sql_injection
+Reflected XSS,5,5,0,100.0%,reflected_xss,reflected_xss
+Stored XSS,5,5,0,100.0%,stored_xss,stored_xss
+Path Traversal,5,5,0,100.0%,path_traversal,path_traversal
+IDOR,5,5,0,100.0%,idor,idor
+Remote File Inclusion,5,5,0,100.0%,remote_file_inclusion,remote_file_inclusion
+Unrestricted File Upload,5,5,0,100.0%,unrestricted_file_upload,unrestricted_file_upload
+Command Injection,5,5,0,100.0%,command_injection,command_injection
+XML External Entity,5,5,0,100.0%,xxe,xxe
+Repeated Login / Brute Force,5,5,0,100.0%,brute_force,brute_force

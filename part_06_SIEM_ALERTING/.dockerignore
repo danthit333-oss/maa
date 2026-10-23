@@ -1,0 +1,7 @@
+.venv
+.uv-cache
+.uv-python
+runtime/*
+tests
+__pycache__
+*.pyc

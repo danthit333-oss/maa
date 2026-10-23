@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Tài khoản mô phỏng{% endblock %}
+{% block content %}
+<main class="container py-5">
+  <div class="alert alert-warning"><strong>Phiên truy cập mô phỏng.</strong> Không có tài khoản thật nào bị truy cập.</div>
+  <div class="portal-card p-4">
+    <span class="eyebrow">Hồ sơ công dân</span>
+    <h1 class="h3">Xin chào, {{ username }}</h1>
+    <div class="row g-3 mt-2">
+      <div class="col-md-4"><div class="stat-box"><strong>02</strong><span>Hồ sơ đang xử lý</span></div></div>
+      <div class="col-md-4"><div class="stat-box"><strong>05</strong><span>Hồ sơ hoàn tất</span></div></div>
+      <div class="col-md-4"><div class="stat-box"><strong>01</strong><span>Thông báo mới</span></div></div>
+    </div>
+  </div>
+</main>
+{% endblock %}

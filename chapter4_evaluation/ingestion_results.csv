@@ -1,0 +1,5 @@
+source,generated,forwarded,stored,duplicated,failed,success_rate
+Web Honeypot,25,25,25,0,0,100.0%
+SSH Cowrie,25,25,25,0,0,100.0%
+Suricata IDS,25,25,25,0,0,100.0%
+ML Sensor,25,25,25,0,0,100.0%

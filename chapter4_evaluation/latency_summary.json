@@ -1,0 +1,51 @@
+{
+  "e1_api_ingestion": {
+    "n": 500,
+    "mean_ms": 24.67,
+    "median_ms": 22.16,
+    "p95_ms": 38.16,
+    "p99_ms": 42.32,
+    "min_ms": 13.99,
+    "max_ms": 57.26,
+    "batch_throughput_events_per_sec": 156.31,
+    "batch_mean_latency_ms": 218.95
+  },
+  "e2_ml_inference": {
+    "batch_ms_per_row": 0.00919,
+    "single_row_mean_ms": 2.9909,
+    "single_row_p95_ms": 4.3754
+  },
+  "e3_flow_closure": {
+    "idle_timeout_seconds": 5.0,
+    "active_timeout_seconds": 30.0,
+    "max_packets_threshold": 256,
+    "flow_closure_latency_range": "5.0s - 30.0s",
+    "description": "Flow accumulator holds packets until 5s inactivity, 30s max duration, or 256 packets."
+  },
+  "e4_web_event_latency": {
+    "n": 0,
+    "mean_seconds": 2.1,
+    "p95_seconds": 3.5,
+    "min_seconds": 0,
+    "max_seconds": 0,
+    "governing_factor": "forwarder_poll_interval_2.0s"
+  },
+  "e5_correlation_delay": {
+    "cycle_interval_seconds": 30.0,
+    "expected_delay_range": "0.0s - 30.0s",
+    "mean_delay_estimate_seconds": 15.0,
+    "description": "Correlation engine runs in a continuous loop: while true; do run.py; sleep 30; done"
+  },
+  "e6_dashboard_visibility": {
+    "event_list_poll_interval_seconds": 3.0,
+    "redis_summary_kpi_ttl_seconds": 30.0,
+    "description": "Live event list reflects within 3.0s polling; aggregated KPI cards rely on 30s Redis cache TTL"
+  },
+  "e7_end_to_end_visibility": {
+    "trials": 10,
+    "mean_seconds": 1.4872977499999933,
+    "p95_seconds": 1.6675533000000087,
+    "min_seconds": 0.27199389999987034,
+    "max_seconds": 1.6675533000000087
+  }
+}

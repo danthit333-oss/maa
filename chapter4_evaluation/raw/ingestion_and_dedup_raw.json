@@ -1,0 +1,142 @@
+{
+  "b1_ingestion": [
+    {
+      "source": "Web Honeypot",
+      "sensor_id": "web-honeypot-01",
+      "generated": 25,
+      "forwarded": 25,
+      "stored": 25,
+      "duplicated": 0,
+      "failed": 0,
+      "success_rate": "100.0%"
+    },
+    {
+      "source": "SSH Cowrie",
+      "sensor_id": "ssh-honeypot-01",
+      "generated": 25,
+      "forwarded": 25,
+      "stored": 25,
+      "duplicated": 0,
+      "failed": 0,
+      "success_rate": "100.0%"
+    },
+    {
+      "source": "Suricata IDS",
+      "sensor_id": "suricata-sensor-01",
+      "generated": 25,
+      "forwarded": 25,
+      "stored": 25,
+      "duplicated": 0,
+      "failed": 0,
+      "success_rate": "100.0%"
+    },
+    {
+      "source": "ML Sensor",
+      "sensor_id": "ml-sensor-01",
+      "generated": 25,
+      "forwarded": 25,
+      "stored": 25,
+      "duplicated": 0,
+      "failed": 0,
+      "success_rate": "100.0%"
+    }
+  ],
+  "b2_deduplication": [
+    {
+      "trial": 1,
+      "action": "Initial Insert",
+      "sensor_id": "eval-dedup-sensor-01",
+      "source_event_id": "fixed-evt-f9748638",
+      "payload_variant": "initial payload",
+      "api_status": 201,
+      "accepted": 1,
+      "duplicates": 0,
+      "pg_row_count": 1,
+      "is_deduplicated": true
+    },
+    {
+      "trial": 2,
+      "action": "Exact Replay #1",
+      "sensor_id": "eval-dedup-sensor-01",
+      "source_event_id": "fixed-evt-f9748638",
+      "payload_variant": "identical",
+      "api_status": 201,
+      "accepted": 0,
+      "duplicates": 1,
+      "pg_row_count": 1,
+      "is_deduplicated": true
+    },
+    {
+      "trial": 3,
+      "action": "Exact Replay #2",
+      "sensor_id": "eval-dedup-sensor-01",
+      "source_event_id": "fixed-evt-f9748638",
+      "payload_variant": "identical",
+      "api_status": 201,
+      "accepted": 0,
+      "duplicates": 1,
+      "pg_row_count": 1,
+      "is_deduplicated": true
+    },
+    {
+      "trial": 4,
+      "action": "Exact Replay #3",
+      "sensor_id": "eval-dedup-sensor-01",
+      "source_event_id": "fixed-evt-f9748638",
+      "payload_variant": "identical",
+      "api_status": 201,
+      "accepted": 0,
+      "duplicates": 1,
+      "pg_row_count": 1,
+      "is_deduplicated": true
+    },
+    {
+      "trial": 5,
+      "action": "Exact Replay #4",
+      "sensor_id": "eval-dedup-sensor-01",
+      "source_event_id": "fixed-evt-f9748638",
+      "payload_variant": "identical",
+      "api_status": 201,
+      "accepted": 0,
+      "duplicates": 1,
+      "pg_row_count": 1,
+      "is_deduplicated": true
+    },
+    {
+      "trial": 6,
+      "action": "Exact Replay #5",
+      "sensor_id": "eval-dedup-sensor-01",
+      "source_event_id": "fixed-evt-f9748638",
+      "payload_variant": "identical",
+      "api_status": 201,
+      "accepted": 0,
+      "duplicates": 1,
+      "pg_row_count": 1,
+      "is_deduplicated": true
+    },
+    {
+      "trial": 7,
+      "action": "Modified Payload Replay",
+      "sensor_id": "eval-dedup-sensor-01",
+      "source_event_id": "fixed-evt-f9748638",
+      "payload_variant": "DIFFERENT SHA256",
+      "api_status": 201,
+      "accepted": 0,
+      "duplicates": 1,
+      "pg_row_count": 1,
+      "is_deduplicated": true
+    }
+  ],
+  "b3_forwarder_replay": {
+    "baseline_postgres_events": 301,
+    "post_restart_postgres_events": 301,
+    "count_preserved": true,
+    "forwarder_recent_logs": [
+      "Forwarded=62 accepted=62 duplicates=0 total_read=261",
+      "Forwarded=4 accepted=4 duplicates=0 total_read=265",
+      "Forwarded=11 accepted=11 duplicates=0 total_read=276",
+      "Forwarded=200 accepted=0 duplicates=200 total_read=200",
+      "Forwarded=76 accepted=0 duplicates=76 total_read=276"
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "realm": "honeypot",
+  "enabled": true,
+  "displayName": "Honeypot SOC",
+  "registrationAllowed": false,
+  "resetPasswordAllowed": true,
+  "roles": {
+    "realm": [
+      {"name": "honeypot-viewer", "description": "Read the operations dashboard and Grafana dashboards"},
+      {"name": "honeypot-analyst", "description": "Investigate events in Dashboard, Grafana and Kibana and export reports"},
+      {"name": "honeypot-operator", "description": "Operate observability services and edit Grafana dashboards"},
+      {"name": "honeypot-admin", "description": "Administer all Honeypot SOC monitoring applications"},
+      {"name": "report-export", "description": "Fine-grained permission to export event reports"}
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "honeypot-dashboard",
+      "name": "Honeypot Operations Dashboard",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://127.0.0.1:8088/dashboard/*", "http://127.0.0.1:8088/dashboard/", "http://127.0.0.1:8088/dashboard", "http://127.0.0.1:8088/*"],
+      "webOrigins": ["http://127.0.0.1:8088", "+"],
+      "attributes": {"pkce.code.challenge.method": "S256"},
+      "protocolMappers": [{
+        "name": "dashboard-audience",
+        "protocol": "openid-connect",
+        "protocolMapper": "oidc-audience-mapper",
+        "consentRequired": false,
+        "config": {"included.client.audience": "honeypot-dashboard", "id.token.claim": "false", "access.token.claim": "true"}
+      }]
+    },
+    {
+      "clientId": "honeypot-grafana",
+      "name": "Honeypot Grafana",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "${GRAFANA_OAUTH_CLIENT_SECRET}",
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": ["http://127.0.0.1:3000/login/generic_oauth"],
+      "webOrigins": ["http://127.0.0.1:3000"],
+      "attributes": {"pkce.code.challenge.method": "S256"}
+    },
+    {
+      "clientId": "honeypot-kibana",
+      "name": "Honeypot Kibana Gateway",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "${KIBANA_OAUTH_CLIENT_SECRET}",
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": ["http://127.0.0.1:5601/oauth2/callback"],
+      "webOrigins": ["http://127.0.0.1:5601"],
+      "attributes": {"pkce.code.challenge.method": "S256"}
+    },
+    {
+      "clientId": "honeypot-prometheus",
+      "name": "Honeypot Prometheus Gateway",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "${PROMETHEUS_OAUTH_CLIENT_SECRET}",
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": ["http://127.0.0.1:9090/oauth2/callback"],
+      "webOrigins": ["http://127.0.0.1:9090"],
+      "attributes": {"pkce.code.challenge.method": "S256"}
+    }
+  ]
+}

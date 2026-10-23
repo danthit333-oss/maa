@@ -1,0 +1,18 @@
+.venv/
+.uv-cache/
+.uv-python/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+artifacts/*.ubj
+.pytest-cache-local/
+.test-tmp/
+.coverage
+
+# CICIoT2023 is several GB and must stay outside version control.
+data/raw/*
+!data/raw/.gitkeep
+
+# Generated training outputs.
+report/*
+!report/.gitkeep

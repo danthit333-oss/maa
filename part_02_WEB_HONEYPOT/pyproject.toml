@@ -1,0 +1,27 @@
+[project]
+name = "government-style-web-honeypot"
+version = "0.1.0"
+description = "Contained Flask web honeypot with Bootstrap UI and attack telemetry"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "flask>=3.1,<4",
+    "waitress>=3.0,<4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<10",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

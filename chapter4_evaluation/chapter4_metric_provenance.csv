@@ -1,0 +1,69 @@
+metric,value,unit,source_file,measurement_method,status
+host_os,Windows 11 Pro 64-bit 10.0.26200,string,PowerShell Get-CimInstance Win32_OperatingSystem,Direct WMI query on host,RUNTIME_MEASURED
+host_cpu,Intel Core i5-11400H @ 2.70GHz (6C/12T),string,PowerShell Get-CimInstance Win32_Processor,Direct WMI query on host,RUNTIME_MEASURED
+host_ram_total,31.74,GB,PowerShell Get-CimInstance Win32_ComputerSystem,Direct WMI query on host,RUNTIME_MEASURED
+wsl2_ram_limit,8.0,GB,~/.wslconfig,File inspection,CONFIG_DERIVED
+wsl2_vcpu_limit,6,vCPU,~/.wslconfig,File inspection,CONFIG_DERIVED
+docker_engine_version,29.2.1,version,docker version,CLI execution,RUNTIME_MEASURED
+docker_compose_version,5.0.2,version,docker compose version,CLI execution,RUNTIME_MEASURED
+active_containers_count,21,containers,docker ps,CLI execution (running/healthy),RUNTIME_MEASURED
+total_containers_count,23,containers,docker ps -a,CLI execution (21 running + 2 setup completed),RUNTIME_MEASURED
+docker_networks_count,7,networks,part_08_DOCKER_DEPLOYMENT/compose.yaml,docker network ls & compose inspection,SOURCE_VERIFIED
+docker_internal_networks_count,5,networks,part_08_DOCKER_DEPLOYMENT/compose.yaml,docker network inspect internal flag,SOURCE_VERIFIED
+web_honeypot_lan_port,8080,tcp_port,compose.yaml (lan-web-edge),docker ps port binding,RUNTIME_MEASURED
+web_honeypot_public_port,8088,tcp_port,compose.yaml (edge),docker ps port binding,RUNTIME_MEASURED
+control_ingest_api_port,8090,tcp_port,compose.yaml (edge),docker ps port binding,RUNTIME_MEASURED
+cowrie_ssh_port,2222,tcp_port,compose.yaml (ssh-edge),docker ps port binding,RUNTIME_MEASURED
+keycloak_auth_port,8180,tcp_port,compose.yaml (keycloak),docker ps port binding,RUNTIME_MEASURED
+grafana_port,3000,tcp_port,compose.yaml (grafana),docker ps port binding,RUNTIME_MEASURED
+kibana_oauth2_proxy_port,5601,tcp_port,compose.yaml (kibana-oauth2-proxy),docker ps port binding,RUNTIME_MEASURED
+prometheus_oauth2_proxy_port,9090,tcp_port,compose.yaml (prometheus-oauth2-proxy),docker ps port binding,RUNTIME_MEASURED
+auth_provider_system,Keycloak 26.x + oauth2-proxy,system,compose.yaml,Container inspection (keycloak-1 and oauth2-proxy),SOURCE_VERIFIED
+api_ingestion_source_shaped_web,100.0,%,chapter4_evaluation/eval_ingestion_and_dedup.py,25 HTTP POST requests with web-shaped payload to Ingest API,RUNTIME_MEASURED
+api_ingestion_source_shaped_cowrie,100.0,%,chapter4_evaluation/eval_ingestion_and_dedup.py,25 HTTP POST requests with cowrie-shaped payload to Ingest API,RUNTIME_MEASURED
+api_ingestion_source_shaped_suricata,100.0,%,chapter4_evaluation/eval_ingestion_and_dedup.py,25 HTTP POST requests with suricata-shaped payload to Ingest API,RUNTIME_MEASURED
+api_ingestion_source_shaped_ml,100.0,%,chapter4_evaluation/eval_ingestion_and_dedup.py,25 HTTP POST requests with ml-shaped payload to Ingest API,RUNTIME_MEASURED
+web_pipeline_end_to_end_replay,276/276,events,chapter4_evaluation/eval_ingestion_and_dedup.py,Restart part2-forwarder-1 read SQLite POST API verify DB dedup,RUNTIME_MEASURED
+cowrie_pipeline_end_to_end,NOT_MEASURED,%,N/A,Live cowrie log -> forwarder -> API pipeline end-to-end count,NOT_MEASURED
+suricata_pipeline_end_to_end,NOT_MEASURED,%,N/A,Live suricata eve.json -> collector -> API pipeline end-to-end count,NOT_MEASURED
+ml_pipeline_end_to_end,NOT_MEASURED,%,N/A,Live packet -> feature extractor -> ML sensor -> API pipeline end-to-end count,NOT_MEASURED
+dedup_verification,PASSED,boolean,chapter4_evaluation/eval_ingestion_and_dedup.py,6 HTTP POSTs same (sensor_id source_event_id) verify 1 row in DB,RUNTIME_MEASURED
+web_detection_rate_standard,100.0,%,chapter4_evaluation/eval_web_detection.py,50 HTTP attacks (10 categories x 5 tests),RUNTIME_MEASURED
+web_detection_rate_obfuscated,50.0,%,chapter4_evaluation/eval_web_detection.py,8 obfuscated attacks (4 detected 4 missed by regex),RUNTIME_MEASURED
+suricata_sid_detection_rate,98.0,%,chapter4_evaluation/eval_suricata.py,50 tests across SIDs 9900001-9900010 (49 detected 1 missed),RUNTIME_MEASURED
+suricata_benign_fp_rate,0.0,%,chapter4_evaluation/eval_suricata.py,Benign request control tests,RUNTIME_MEASURED
+ml_dataset_name,CICIoT2023,name,part_01_AI_ML/report/run_metadata.json,Metadata inspection from official run artifact,SOURCE_VERIFIED
+ml_class_count,7,classes,part_01_AI_ML/artifacts/manifest.json,Manifest class_names array inspection,SOURCE_VERIFIED
+ml_classes_list,Benign DDoS DoS Recon BruteForce Spoofing Mirai,list,part_01_AI_ML/artifacts/manifest.json,Manifest class_names inspection,SOURCE_VERIFIED
+ml_features_count,46,features,part_01_AI_ML/artifacts/manifest.json,Manifest feature_names count,SOURCE_VERIFIED
+ml_train_files_count,135,files,part_01_AI_ML/report/run_metadata.json,Metadata train_file_count,SOURCE_VERIFIED
+ml_test_files_count,34,files,part_01_AI_ML/report/run_metadata.json,Metadata test_file_count,SOURCE_VERIFIED
+ml_raw_training_rows,37101078,rows,part_01_AI_ML/report/run_metadata.json,Sum of training_rows_seen_by_class,SOURCE_VERIFIED
+ml_training_rows_sampled,610328,rows,part_01_AI_ML/report/run_metadata.json,Metadata training_rows,SOURCE_VERIFIED
+ml_test_rows,9560672,rows,part_01_AI_ML/report/xgboost_original/metrics.json,Test rows evaluation count,SOURCE_VERIFIED
+ml_accuracy,99.64,%,part_01_AI_ML/report/xgboost_original/metrics.json,Accuracy on 9560672 test rows,SOURCE_VERIFIED
+ml_weighted_f1,99.64,%,part_01_AI_ML/report/xgboost_original/metrics.json,Weighted F1 on test rows,SOURCE_VERIFIED
+ml_macro_precision,91.34,%,part_01_AI_ML/report/xgboost_original/metrics.json,Macro Precision across 7 classes,SOURCE_VERIFIED
+ml_macro_recall,91.94,%,part_01_AI_ML/report/xgboost_original/metrics.json,Macro Recall across 7 classes,SOURCE_VERIFIED
+ml_macro_f1,91.61,%,part_01_AI_ML/report/xgboost_original/metrics.json,Macro F1 across 7 classes,SOURCE_VERIFIED
+ml_benign_fpr,6.10,%,part_01_AI_ML/report/xgboost_original/metrics.json,False positive rate on 224718 Benign samples,SOURCE_VERIFIED
+ml_bruteforce_f1,69.44,%,part_01_AI_ML/report/xgboost_original/metrics.json,F1-Score on 2736 BruteForce test samples,SOURCE_VERIFIED
+correlation_table_name,events,table_name,part_06_SIEM_ALERTING/siem/io.py & DB inspection,Direct PostgreSQL schema inspection,RUNTIME_MEASURED
+correlation_sensor_id,siem-correlation-01,string,part_06_SIEM_ALERTING/siem/io.py,Source code inspection & DB query,SOURCE_VERIFIED
+correlation_function_latency,0.045,s,chapter4_evaluation/eval_correlation.py,Python time.perf_counter() for correlate() call,RUNTIME_MEASURED
+correlation_service_delay,NOT_MEASURED,s,part_06_SIEM_ALERTING/siem/run.py,Time from triggering event written to service loop emission,NOT_MEASURED
+correlation_loop_interval,30.0,s,docker-compose.yml / siem daemon command,Sleep interval in background daemon loop,CONFIG_DERIVED
+api_ingestion_latency_mean,24.67,ms,chapter4_evaluation/eval_performance.py,500 paced HTTP requests to /api/v1/events,RUNTIME_MEASURED
+api_ingestion_latency_median,22.16,ms,chapter4_evaluation/eval_performance.py,500 paced HTTP requests to /api/v1/events,RUNTIME_MEASURED
+api_ingestion_latency_p95,38.16,ms,chapter4_evaluation/eval_performance.py,500 paced HTTP requests to /api/v1/events,RUNTIME_MEASURED
+api_ingestion_latency_p99,42.32,ms,chapter4_evaluation/eval_performance.py,500 paced HTTP requests to /api/v1/events,RUNTIME_MEASURED
+batch_ingestion_throughput,156.31,events/s,chapter4_evaluation/eval_performance.py,10 batches of 50 events sent to /api/v1/events,RUNTIME_MEASURED
+ml_inference_batch_latency,0.00919,ms/row,chapter4_evaluation/eval_performance.py,XGBoost predict() on 10000 synthetic rows,RUNTIME_MEASURED
+ml_inference_single_latency_mean,2.99,ms/row,chapter4_evaluation/eval_performance.py,Single row DMatrix creation and prediction (N=100),RUNTIME_MEASURED
+web_request_to_sqlite_delay,NOT_MEASURED,ms,honeypot/database.py,Sub-millisecond timer between HTTP recv and SQLite commit,NOT_MEASURED
+sqlite_to_postgres_delay,2.0,s,forward_part2.py,POLL_INTERVAL setting in forwarder script,CONFIG_DERIVED
+flow_closure_idle_timeout,5.0,s,flow_features.py,FlowTable idle_timeout parameter,CONFIG_DERIVED
+flow_closure_active_timeout,30.0,s,flow_features.py,FlowTable active_timeout parameter,CONFIG_DERIVED
+dashboard_event_visibility_poll,3.0,s,part4_dashboard/src/App.tsx,Frontend polling interval setting,CONFIG_DERIVED
+dashboard_kpi_cache_ttl,30.0,s,control_api/routes.py,Redis cache TTL setting for aggregate stats,CONFIG_DERIVED
+end_to_end_attack_to_dashboard,NOT_MEASURED,s,N/A,Automated browser-timed visibility after attack injection,NOT_MEASURED

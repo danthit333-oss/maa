@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Tích hợp biểu mẫu{% endblock %}
+{% block content %}
+<section class="page-heading"><div class="container py-4"><span class="eyebrow">Cổng tích hợp</span><h1>Nạp biểu mẫu từ xa</h1></div></section>
+<main class="container py-5"><form class="portal-card p-4" method="get"><label class="form-label" for="url">Địa chỉ mô-đun</label><div class="input-group"><input class="form-control" id="url" name="url" value="{{ target }}" placeholder="https://example.invalid/module.txt"><button class="btn btn-portal">Nạp</button></div></form>{% if result %}<pre class="result-console mt-4">{{ result }}</pre>{% endif %}</main>
+{% endblock %}

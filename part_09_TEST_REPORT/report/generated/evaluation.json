@@ -1,0 +1,93 @@
+{
+  "mode": "live",
+  "generated_at": "2026-08-08T00:48:44.347013+07:00",
+  "scenario_count": 10,
+  "interaction_success_count": 10,
+  "detected_count": 10,
+  "detection_coverage": 1.0,
+  "mean_ingestion_latency_ms": 281.9136923076923,
+  "p95_ingestion_latency_ms": 353.8,
+  "event_count": 26,
+  "scenarios": [
+    {
+      "id": "sqli",
+      "title": "SQL Injection",
+      "expected": "sql_injection",
+      "interaction_success": true,
+      "detected": true,
+      "http_elapsed_ms": 19.13689999946655
+    },
+    {
+      "id": "brute",
+      "title": "Brute force",
+      "expected": "brute_force",
+      "interaction_success": true,
+      "detected": true,
+      "http_elapsed_ms": 44.86259999976028
+    },
+    {
+      "id": "reflected-xss",
+      "title": "Reflected XSS",
+      "expected": "reflected_xss",
+      "interaction_success": true,
+      "detected": true,
+      "http_elapsed_ms": 25.110399999903166
+    },
+    {
+      "id": "stored-xss",
+      "title": "Stored XSS",
+      "expected": "stored_xss",
+      "interaction_success": true,
+      "detected": true,
+      "http_elapsed_ms": 19.220200000745535
+    },
+    {
+      "id": "traversal",
+      "title": "Path traversal",
+      "expected": "path_traversal",
+      "interaction_success": true,
+      "detected": true,
+      "http_elapsed_ms": 8.405300000049465
+    },
+    {
+      "id": "idor",
+      "title": "IDOR",
+      "expected": "idor",
+      "interaction_success": true,
+      "detected": true,
+      "http_elapsed_ms": 10.045399999398796
+    },
+    {
+      "id": "rfi",
+      "title": "Remote file inclusion",
+      "expected": "remote_file_inclusion",
+      "interaction_success": true,
+      "detected": true,
+      "http_elapsed_ms": 10.16189999972994
+    },
+    {
+      "id": "upload",
+      "title": "Unrestricted upload",
+      "expected": "unrestricted_file_upload",
+      "interaction_success": true,
+      "detected": true,
+      "http_elapsed_ms": 17.526200000247627
+    },
+    {
+      "id": "command",
+      "title": "Command injection",
+      "expected": "command_injection",
+      "interaction_success": true,
+      "detected": true,
+      "http_elapsed_ms": 9.734399999615562
+    },
+    {
+      "id": "xxe",
+      "title": "XML external entity",
+      "expected": "xxe",
+      "interaction_success": true,
+      "detected": true,
+      "http_elapsed_ms": 9.840400000030058
+    }
+  ]
+}

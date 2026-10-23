@@ -1,0 +1,15 @@
+.venv/
+.uv-cache/
+.uv-python/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+runtime/*
+!runtime/.gitkeep
+report/generated/*
+!report/generated/.gitkeep
+!report/generated/evaluation.json
+!report/generated/evaluation.md
+!report/generated/scenario_results.csv
+!report/generated/detection_coverage.png

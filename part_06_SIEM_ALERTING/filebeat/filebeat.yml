@@ -1,0 +1,57 @@
+filebeat.inputs:
+  - type: filestream
+    id: suricata-eve
+    paths: [/var/log/suricata/eve.json]
+    parsers:
+      - ndjson:
+          target: ""
+          add_error_key: true
+    fields:
+      service.name: suricata
+      event.dataset: suricata.eve
+    fields_under_root: true
+  - type: filestream
+    id: cowrie-json
+    paths: [/var/lib/cowrie/log/cowrie/cowrie.json]
+    parsers:
+      - ndjson:
+          target: ""
+          add_error_key: true
+    fields:
+      service.name: cowrie
+      event.dataset: cowrie.ssh
+    fields_under_root: true
+    processors:
+      - drop_fields:
+          fields: [password]
+          ignore_missing: true
+
+filebeat.autodiscover:
+  providers:
+    - type: docker
+      host: unix:///var/run/docker.sock
+      hints.enabled: false
+      templates:
+        - condition.or:
+            - contains.docker.container.name: honeypot-research
+          config:
+            - type: filestream
+              id: container-${data.docker.container.id}
+              prospector.scanner.symlinks: true
+              close.on_state_change.removed: false
+              parsers:
+                - container: ~
+              paths:
+                - /var/lib/docker/containers/${data.docker.container.id}/*.log
+
+processors:
+  - add_host_metadata: ~
+  - add_docker_metadata:
+      host: unix:///var/run/docker.sock
+
+setup.kibana.host: http://kibana:5601
+output.elasticsearch:
+  hosts: [http://elasticsearch:9200]
+  index: honeypot-filebeat-%{+yyyy.MM.dd}
+setup.template.name: honeypot-filebeat
+setup.template.pattern: honeypot-filebeat-*

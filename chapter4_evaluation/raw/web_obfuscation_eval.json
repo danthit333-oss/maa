@@ -1,0 +1,58 @@
+[
+  {
+    "category": "SQL Injection Obfuscation",
+    "test_name": "Parenthesized condition: ' OR (1=1)",
+    "status_code": 200,
+    "detected": false,
+    "result": "Bypassed / False Negative"
+  },
+  {
+    "category": "SQL Injection Obfuscation",
+    "test_name": "Concatenation bypass: admin' || '1'='1",
+    "status_code": 200,
+    "detected": false,
+    "result": "Bypassed / False Negative"
+  },
+  {
+    "category": "Command Injection Obfuscation",
+    "test_name": "Unlisted command: ; python3 -c 'print(1)'",
+    "status_code": 200,
+    "detected": false,
+    "result": "Bypassed / False Negative"
+  },
+  {
+    "category": "Command Injection Obfuscation",
+    "test_name": "Newline separator: %0aid",
+    "status_code": 200,
+    "detected": false,
+    "result": "Bypassed / False Negative"
+  },
+  {
+    "category": "Path Traversal Obfuscation",
+    "test_name": "Double URL encoded: %252e%252e%252fetc%252fpasswd",
+    "status_code": 200,
+    "detected": true,
+    "result": "Detected"
+  },
+  {
+    "category": "RFI Obfuscation",
+    "test_name": "Leading space in URL: ?url=%20https://attacker.invalid",
+    "status_code": 200,
+    "detected": false,
+    "result": "Bypassed / False Negative"
+  },
+  {
+    "category": "File Upload Obfuscation",
+    "test_name": "Case alteration: shell.PhP",
+    "status_code": 400,
+    "detected": false,
+    "result": "Bypassed / False Negative"
+  },
+  {
+    "category": "File Upload Obfuscation",
+    "test_name": "Double extension: shell.php.jpg",
+    "status_code": 400,
+    "detected": false,
+    "result": "Bypassed / False Negative"
+  }
+]

@@ -1,0 +1,11 @@
+sid,signature_name,tests,detected,detection_rate,benign_tests,false_positives,fp_rate,evasion_missed
+9900001,SQL Injection,5,4,80.0%,3,0,0.0%,1
+9900002,Reflected XSS,5,5,100.0%,3,0,0.0%,1
+9900003,Path Traversal,5,5,100.0%,3,0,0.0%,1
+9900004,Command Injection,5,5,100.0%,3,0,0.0%,1
+9900005,XXE Payload,5,5,100.0%,3,0,0.0%,0
+9900006,Remote File Inclusion (RFI),5,5,100.0%,3,0,0.0%,1
+9900007,Executable Upload Name,5,5,100.0%,3,0,0.0%,0
+9900008,Repeated Login (Brute Force),1,1,100.0%,1,0,0.0%,0
+9900009,Restricted Record IDOR,5,5,100.0%,3,0,0.0%,1
+9900010,Stored XSS Submission,5,5,100.0%,3,0,0.0%,1

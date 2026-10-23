@@ -1,0 +1,24 @@
+[project]
+name = "honeypot-ids-ml-bridge"
+version = "0.1.0"
+description = "Suricata and Zeek normalization with guarded XGBoost inference"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "numpy>=2.3,<3",
+    "pydantic-settings>=2.10,<3",
+    "scapy>=2.7,<3",
+    "scikit-learn>=1.7,<2",
+    "xgboost>=3.0,<4",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.4,<10"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+pythonpath = ["."]

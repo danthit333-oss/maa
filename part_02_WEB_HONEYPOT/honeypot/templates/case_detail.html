@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Hồ sơ {{ case_id }}{% endblock %}
+{% block content %}
+<main class="container py-5">
+  {% if case.sensitive %}<div class="alert alert-danger">Hồ sơ hạn chế — truy cập đã được ghi nhận.</div>{% endif %}
+  <div class="portal-card p-4">
+    <span class="eyebrow">Mã hồ sơ {{ case_id }}</span><h1 class="h3">{{ case.title }}</h1>
+    <dl class="row mt-4"><dt class="col-sm-3">Chủ hồ sơ</dt><dd class="col-sm-9">{{ case.owner }}</dd><dt class="col-sm-3">Trạng thái</dt><dd class="col-sm-9">{{ case.status }}</dd><dt class="col-sm-3">Chi tiết</dt><dd class="col-sm-9">{{ case.detail }}</dd></dl>
+  </div>
+</main>
+{% endblock %}

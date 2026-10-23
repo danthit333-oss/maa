@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Sự kiện phòng lab{% endblock %}
+{% block content %}
+<section class="page-heading"><div class="container py-4"><span class="eyebrow">Bảng điều khiển bảo vệ</span><h1>Nhật ký Honeypot</h1><p>Tối đa 200 sự kiện gần nhất. Mật khẩu chỉ được lưu dưới dạng SHA-256 và độ dài.</p></div></section>
+<main class="container-fluid px-lg-5 py-4">
+  <div class="d-flex gap-2 mb-3"><a class="btn btn-portal" href="{{ url_for('web.lab_guide') }}">Hướng dẫn 10 kịch bản</a><a class="btn btn-outline-secondary" href="{{ url_for('web.lab_events') }}">Làm mới</a></div>
+  <div class="table-responsive portal-card">
+    <table class="table table-hover align-middle mb-0">
+      <thead><tr><th>Thời gian UTC</th><th>Loại</th><th>Điểm yếu</th><th>Nguồn</th><th>Request</th><th>Payload</th><th>Tín hiệu / Kết quả</th></tr></thead>
+      <tbody>
+      {% for event in events %}
+        <tr class="{% if event.event_type == 'attack' %}table-warning{% endif %}">
+          <td class="text-nowrap small">{{ event.created_at }}</td>
+          <td><span class="badge {% if event.event_type == 'attack' %}text-bg-danger{% else %}text-bg-secondary{% endif %}">{{ event.event_type }}</span><br><small>{{ event.severity }}</small></td>
+          <td>{{ event.vulnerability or '—' }}</td><td><code>{{ event.source_ip }}</code></td>
+          <td><code>{{ event.method }} {{ event.path }}</code><br><small>HTTP {{ event.status_code }}</small></td>
+          <td><div class="event-payload small">{{ event.payload }}</div></td>
+          <td class="small"><strong>{{ event.signals|join(', ') }}</strong><br>{{ event.outcome }}</td>
+        </tr>
+      {% else %}<tr><td colspan="7" class="text-center py-5 text-secondary">Chưa ghi nhận sự kiện.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</main>
+{% endblock %}

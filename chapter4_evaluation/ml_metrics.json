@@ -1,0 +1,138 @@
+{
+  "dataset": "CICIoT2023",
+  "model_architecture": "XGBoost Classifier (n_estimators=300, max_depth=10, learning_rate=0.1)",
+  "train_file_count": 135,
+  "test_file_count": 34,
+  "total_files": 169,
+  "raw_rows_seen_training": 37101078,
+  "training_rows_after_sampling": 610328,
+  "test_rows": 9560672,
+  "feature_count": 46,
+  "accuracy": 0.9964106079572649,
+  "weighted_f1": 0.9964383789654371,
+  "macro_precision": 0.9134195568468878,
+  "macro_recall": 0.9193584867530646,
+  "macro_f1": 0.9161388461408831,
+  "benign_false_positive_rate": 0.061023149013430165,
+  "bruteforce_f1": 0.6943729312247149,
+  "prediction_latency_ms_per_row": 0.014857617550314775,
+  "prediction_total_seconds": 142.04880810000304,
+  "per_class": {
+    "Benign": {
+      "precision": 0.9601654539745812,
+      "recall": 0.9389768509865698,
+      "f1": 0.9494529525712241,
+      "support": 224718
+    },
+    "DDoS": {
+      "precision": 0.9999683949277881,
+      "recall": 0.9996138367921197,
+      "f1": 0.9997910844255198,
+      "support": 6963377
+    },
+    "DoS": {
+      "precision": 0.998995138954571,
+      "recall": 0.9997974193882909,
+      "f1": 0.9993961181607518,
+      "support": 1658599
+    },
+    "Recon": {
+      "precision": 0.8349607140132733,
+      "recall": 0.9097117369201146,
+      "f1": 0.8707348602870495,
+      "support": 72191
+    },
+    "BruteForce": {
+      "precision": 0.698741672834937,
+      "recall": 0.6900584795321637,
+      "f1": 0.6943729312247149,
+      "support": 2736
+    },
+    "Spoofing": {
+      "precision": 0.9013500111320258,
+      "recall": 0.8974085120103176,
+      "f1": 0.8993749431996041,
+      "support": 99248
+    },
+    "Mirai": {
+      "precision": 0.9997555120910384,
+      "recall": 0.9999425716418767,
+      "f1": 0.9998490331173179,
+      "support": 539803
+    }
+  },
+  "confusion_matrix": [
+    [
+      211005,
+      0,
+      0,
+      6816,
+      399,
+      6498,
+      0
+    ],
+    [
+      12,
+      6960688,
+      1665,
+      782,
+      0,
+      122,
+      108
+    ],
+    [
+      2,
+      215,
+      1658263,
+      37,
+      1,
+      57,
+      24
+    ],
+    [
+      3546,
+      0,
+      1,
+      65673,
+      185,
+      2786,
+      0
+    ],
+    [
+      121,
+      0,
+      0,
+      451,
+      1888,
+      276,
+      0
+    ],
+    [
+      5073,
+      0,
+      0,
+      4880,
+      229,
+      89066,
+      0
+    ],
+    [
+      0,
+      5,
+      2,
+      15,
+      0,
+      9,
+      539772
+    ]
+  ],
+  "class_order": [
+    "Benign",
+    "DDoS",
+    "DoS",
+    "Recon",
+    "BruteForce",
+    "Spoofing",
+    "Mirai"
+  ]
+}

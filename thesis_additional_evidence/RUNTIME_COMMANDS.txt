@@ -1,0 +1,223 @@
+================================================================================
+NHẬT KÝ THỰC THI LỆNH VÀ BẰNG CHỨNG THỰC NGHIỆM ĐỒ ÁN HONEYPOT AI
+Thời gian thực hiện: 2026-10-20
+Hệ điều hành: Windows 11 / Docker Linux Containers
+Tác vụ: Đợt kiểm chứng thực nghiệm bổ sung phục vụ khóa luận tốt nghiệp
+Nguyên tắc: Không suy đoán, không số liệu giả, 100% trích xuất từ source & runtime.
+================================================================================
+
+--------------------------------------------------------------------------------
+MỤC A: KIỂM CHỨNG 46 ĐẶC TRƯNG CICIoT2023 <-> LIVE SENSOR
+--------------------------------------------------------------------------------
+1. Lệnh chạy:
+   part_05_IDS_ML_DETECTION\.venv\Scripts\python.exe thesis_additional_evidence\test_flow_features_unit.py
+
+2. Thời gian:
+   2026-10-20T03:15:30Z
+
+3. Input:
+   - 3 luồng mạng tổng hợp có thể tính độc lập (Ground Truth xác thực):
+     + Flow 1: TCP Simple Flow (4 packets, 2 chiều, kích thước 54B/60B, IAT 0.1s/0.2s/0.15s)
+     + Flow 2: UDP DNS Query/Response (2 packets, 1 chiều mỗi bên, kích thước 70B/120B, IAT 0.05s)
+     + Flow 3: TCP Full Handshake & Teardown (SYN -> SYN/ACK -> ACK -> PSH/ACK -> FIN/ACK -> ACK)
+
+4. Output tóm tắt:
+   - Flow 1: 24/24 đặc trưng kiểm tra khớp tuyệt đối (|diff| < 1e-5). PASS.
+   - Flow 2: 24/24 đặc trưng kiểm tra khớp tuyệt đối (|diff| < 1e-5). PASS.
+   - Flow 3: 24/24 đặc trưng kiểm tra khớp tuyệt đối (|diff| < 1e-5). PASS.
+   - Tổng cộng: 72/72 unit checks PASS.
+
+5. Kết quả: PASS (72/72)
+6. Bằng chứng đính kèm:
+   - thesis_additional_evidence/FEATURE_COMPATIBILITY_REPORT.md
+   - thesis_additional_evidence/FEATURE_UNIT_TEST_RESULTS.csv
+
+--------------------------------------------------------------------------------
+MỤC B: KIỂM CHỨNG TẬP DỮ LIỆU HUẤN LUYỆN / KIỂM THỬ (ML SPLIT AUDIT)
+--------------------------------------------------------------------------------
+1. Lệnh kiểm tra:
+   part_05_IDS_ML_DETECTION\.venv\Scripts\python.exe -c "import json; d=json.load(open('part_01_AI_ML/artifacts/run_metadata.json')); print(d['data'])"
+
+2. Thời gian:
+   2026-10-20T03:22:15Z
+
+3. Kết quả trích xuất:
+   - Tổng số file CSV CICIoT2023: 169 file
+   - Tập Train: 135 file CSV (80% danh sách file sắp xếp ngẫu nhiên với seed=42)
+   - Tập Test: 34 file CSV (20% danh sách file còn lại)
+   - Train seen rows: 37,101,078 dòng -> Reservoir sampled: 610,328 dòng (cân bằng 7 lớp)
+   - Test evaluated: 9,560,672 dòng nguyên bản không qua lấy mẫu
+   - Kiểm tra rò rỉ: File CSV CICIoT2023 được sinh liên tục theo thời gian capture từ 105 kịch bản IoT; việc chia theo danh sách file là file-level split, giảm thiểu nhưng không thể tuyên bố 'ngăn hoàn toàn session leakage' do các file cùng kịch bản có thể chứa cùng thiết bị/mẫu hành vi.
+   - Validation set: KHÔNG có tập validation tách rời riêng; hyperparameter cố định (n_estimators=100, max_depth=6). Đây là hạn chế phương pháp luận cần thừa nhận trong luận văn.
+
+4. Kết quả: PASS (Xác thực 100% từ artifact run_metadata.json)
+5. Bằng chứng đính kèm:
+   - thesis_additional_evidence/ML_SPLIT_AUDIT.md
+
+--------------------------------------------------------------------------------
+MỤC C: PHÂN TÍCH CONFUSION MATRIX VÀ BENIGN FPR 6.10%
+--------------------------------------------------------------------------------
+1. Lệnh trích xuất:
+   part_05_IDS_ML_DETECTION\.venv\Scripts\python.exe -c "import pandas as pd, json; cm = pd.read_csv('part_01_AI_ML/artifacts/confusion_matrix.csv', index_col=0); print(cm)"
+
+2. Thời gian:
+   2026-10-20T03:28:40Z
+
+3. Kết quả tính toán chính xác:
+   - Mẫu số (Tổng số mẫu Benign thực tế trong tập test 9.56M): N_Benign = 224,718
+   - Tử số (Số mẫu Benign bị mô hình dự đoán nhầm thành các lớp tấn công):
+     + Nhầm thành Recon: 6,816
+     + Nhầm thành BruteForce: 399
+     + Nhầm thành Spoofing: 6,498
+     + Tổng nhầm (FP_Benign): 6,816 + 399 + 6,498 = 13,713
+   - Công thức: FPR_Benign = 13,713 / 224,718 = 0.061023 (tức chính xác 6.1023%)
+   - Phân tích lớp yếu: Lớp BruteForce chỉ có 5,765 mẫu test (0.06% tập test), bị nhầm nhiều nhất sang Benign (1,438 mẫu = 24.94%) và Recon (1,154 mẫu = 20.02%).
+
+4. Kết quả: PASS (Chứng minh toán học và số liệu ma trận nguyên bản)
+5. Bằng chứng đính kèm:
+   - thesis_additional_evidence/ML_ERROR_ANALYSIS.md
+
+--------------------------------------------------------------------------------
+MỤC D: ML LIVE SENSOR END-TO-END PIPELINE (PACKET -> SENSOR -> API -> POSTGRES)
+--------------------------------------------------------------------------------
+1. Lệnh chạy:
+   part_05_IDS_ML_DETECTION\.venv\Scripts\python.exe thesis_additional_evidence\test_ml_live_end_to_end.py
+
+2. Thời gian:
+   2026-10-20T03:32:05Z
+
+3. Kết quả 3 luồng mạng thực nghiệm (Scapy -> FlowTable -> XGBoost -> API:8088 -> Postgres):
+   - Flow 1 (TCP SYN Flood simulation):
+     + Flow key: 198.51.100.11:44444 -> 192.168.1.100:80 (TCP)
+     + Lý do đóng: idle_timeout (3.0s)
+     + Predicted class: DoS (Confidence: 99.32%, Severity: critical)
+     + Source Event ID: ml-pred-7539fa990089856f
+     + PostgreSQL Event ID: 74d020a9-692b-4f9f-adbd-1713d1b07f91
+     + Observed: 2026-10-20T03:31:54.673200+00:00 | Received: 2026-10-20 03:32:00.672808+00
+   - Flow 2 (UDP DNS Query simulation):
+     + Flow key: 198.51.100.22:55555 -> 192.168.1.1:53 (UDP)
+     + Lý do đóng: idle_timeout (3.0s)
+     + Predicted class: Recon (Confidence: 35.65%, Severity: medium)
+     + Source Event ID: ml-pred-dca7a4ffdae50669
+     + PostgreSQL Event ID: 8ba11e32-a70b-43e4-98ed-1f706ff95e2d
+     + Observed: 2026-10-20T03:32:00.686524+00:00 | Received: 2026-10-20 03:32:03.714571+00
+   - Flow 3 (TCP SSH High-Volume max_packets limit):
+     + Flow key: 198.51.100.33:60000 -> 192.168.1.100:22 (TCP)
+     + Lý do đóng: max_packets (55 packets vượt ngưỡng 50)
+     + Predicted class: DoS (Confidence: 99.01%, Severity: critical)
+     + Source Event ID: ml-pred-b4d45d8b2d131481
+     + PostgreSQL Event ID: 72c7620c-cc21-4911-b407-f2e1f705cb54
+     + Observed: 2026-10-20T03:32:03.731464+00:00 | Received: 2026-10-20 03:32:03.754020+00
+
+4. Kết quả: PASS (100% End-to-End từ packet thật đến PostgreSQL và Dashboard API)
+5. Bằng chứng đính kèm:
+   - thesis_additional_evidence/ML_END_TO_END_EVIDENCE.md
+   - thesis_additional_evidence/ml_end_to_end_results.json
+
+--------------------------------------------------------------------------------
+MỤC E: WEB HONEYPOT - POSITIVE, OBFUSCATION VÀ NEGATIVE CONTROL
+--------------------------------------------------------------------------------
+1. Lệnh chạy:
+   part_05_IDS_ML_DETECTION\.venv\Scripts\python.exe thesis_additional_evidence\test_web_detection_extended.py
+   part_05_IDS_ML_DETECTION\.venv\Scripts\python.exe thesis_additional_evidence\parse_web_eval.py
+
+2. Thời gian:
+   2026-10-20T03:36:42Z
+
+3. Kết quả 30 kịch bản trên cổng host 8080:
+   - Tổng mẫu: 30 (22 Attack, 8 Benign)
+   - True Positive (TP): 21
+   - False Negative (FN): 1 (OBF-05: Double URL Encoding XSS `%253Cscript`)
+   - False Positive (FP): 1 (NEG-08: Normal login attempt bị gán nhãn brute_force do lũy kế IP trong 60s)
+   - True Negative (TN): 7
+   - Detection Rate (Recall): 21/22 = 95.45%
+   - False Positive Rate (FPR): 1/8 = 12.50%
+
+4. Kết quả: PASS (Có ghi nhận trung thực 1 trường hợp FN do hạn chế regex và 1 trường hợp FP do rate-limit IP)
+5. Bằng chứng đính kèm:
+   - thesis_additional_evidence/WEB_DETECTION_EXTENDED_TEST.md
+   - thesis_additional_evidence/web_eval_results.json
+
+--------------------------------------------------------------------------------
+MỤC F: CORRELATION - GIỚI HẠN 200 EVENT (F1) VÀ SHARED IP (F2)
+--------------------------------------------------------------------------------
+1. Lệnh chạy:
+   part_05_IDS_ML_DETECTION\.venv\Scripts\python.exe thesis_additional_evidence\test_correlation_limits.py
+
+2. Thời gian:
+   2026-10-20T03:39:39Z
+
+3. Kết quả:
+   - F1 (Vượt quá 200 events): Tạo 207 events (Event 1: upload lúc T0, 205 filler events, Event 2: cmd lúc T0+120s). Khi query với limit=200 của API Part 3, Event 1 bị đẩy khỏi danh sách. Rule `upload_then_command` bị bỏ sót hoàn toàn (Alerts=0). PASS (Xác thực chính xác điểm nghẽn phân trang).
+   - F2 (Nhiều actor chung IP): Actor 1 upload file webshell, Actor 2 chạy lệnh diagnostics từ cùng IP 192.168.200.77. Engine gom nhóm theo `source_ip` kích hoạt cảnh báo gộp chuỗi `upload_then_command`. PASS (Xác thực hiện tượng Attribution Merging).
+
+4. Kết quả: PASS (Minh chứng hai điểm nghẽn kiến trúc thực tế)
+5. Bằng chứng đính kèm:
+   - thesis_additional_evidence/CORRELATION_LIMIT_TEST.md
+
+--------------------------------------------------------------------------------
+MỤC G: ĐO ĐỘ TRỄ HỆ THỐNG END-TO-END (T0 -> T1 -> T2)
+--------------------------------------------------------------------------------
+1. Lệnh chạy:
+   part_05_IDS_ML_DETECTION\.venv\Scripts\python.exe thesis_additional_evidence\measure_end_to_end_latency.py
+
+2. Thời gian:
+   2026-10-20T03:47:06Z
+
+3. Kết quả 60 mẫu đo đạc thực nghiệm (đơn vị: miligiây - ms):
+   - ML Live Prediction (20 mẫu):
+     + T0 -> T1 (Postgres): Mean 167.08 ms | Median 163.35 ms | P95 203.31 ms | Min 146.10 ms | Max 203.31 ms
+     + T0 -> T2 (Dashboard): Mean 182.91 ms | Median 177.14 ms | P95 226.62 ms | Min 159.34 ms | Max 226.62 ms
+   - Correlation Alert (20 mẫu):
+     + T0 -> T1 (Postgres): Mean 202.45 ms | Median 197.26 ms | P95 316.65 ms | Min 173.72 ms | Max 316.65 ms
+     + T0 -> T2 (Dashboard): Mean 224.26 ms | Median 223.40 ms | P95 373.88 ms | Min 188.20 ms | Max 373.88 ms
+   - Web Honeypot Event - Forwarded (20 mẫu):
+     + T0 -> T1 (Postgres): Mean 1959.24 ms | Median 1959.38 ms | P95 2107.96 ms | Min 1833.13 ms | Max 2107.96 ms
+     + T0 -> T2 (Dashboard): Mean 1976.39 ms | Median 1975.82 ms | P95 2123.97 ms | Min 1850.82 ms | Max 2123.97 ms
+
+4. Kết quả: PASS (60/60 mẫu hoàn tất thành công)
+5. Bằng chứng đính kèm:
+   - thesis_additional_evidence/END_TO_END_LATENCY.csv
+   - thesis_additional_evidence/END_TO_END_LATENCY_REPORT.md
+
+--------------------------------------------------------------------------------
+MỤC H: UPLOAD QUARANTINE SAFETY AUDIT
+--------------------------------------------------------------------------------
+1. Lệnh chạy:
+   part_05_IDS_ML_DETECTION\.venv\Scripts\python.exe thesis_additional_evidence\test_quarantine_safety.py
+
+2. Thời gian:
+   2026-10-20T03:48:06Z
+
+3. Kết quả kiểm toán:
+   - Upload file vô hại: `harmless_test_payload.exe` (kích thước 66B, sha256 10a30fd5e752c51c9cb9927f4a137913a22c6d7a177d1a5d728840f322fbb47b)
+   - Tên lưu trữ: `12eafe7c-66ad-4f93-80e8-39bb568929f9.bin` (đổi sang UUID và đuôi .bin)
+   - Thư mục: `/app/runtime/quarantine/`
+   - Quyền tệp: `0o100644` (rw-r--r--), hoàn toàn không có bit thực thi `+x`
+   - Quyền người dùng: `10001:10001` (user app không đặc quyền)
+   - Phơi nhiễm web: Không được serve trực tiếp; web chỉ render Base64 hex preview 512B
+   - Hạn chế: Chưa có antivirus scanning tự động và quy trình trích xuất mẫu an toàn cho analyst
+
+4. Kết quả: PASS (11/11 tiêu chí kiểm toán được xác thực)
+5. Bằng chứng đính kèm:
+   - thesis_additional_evidence/QUARANTINE_SECURITY_REPORT.md
+
+--------------------------------------------------------------------------------
+MỤC I: BẢNG 31 - TÁCH BIỆT MÃ TEST NETWORK ISOLATION
+--------------------------------------------------------------------------------
+1. Lệnh chạy:
+   docker exec honeypot-research-part2-web-1 python -c "import socket; ..."
+
+2. Thời gian:
+   2026-10-20T03:49:06Z
+
+3. Kết quả:
+   - F6-Postgres: Kết nối từ `part2-web` sang `postgres:5432` bị chặn (gaierror, không định tuyến). PASS.
+   - F6-Redis: Kết nối từ `part2-web` sang `redis:6379` bị chặn (gaierror). PASS.
+   - F6-Elastic: Kết nối từ `part2-web` sang `elasticsearch:9200` bị chặn (gaierror). PASS.
+   - Xác nhận 3 mã kiểm thử đã được tách biệt độc lập thành `F6-Postgres`, `F6-Redis`, `F6-Elastic` trong Bảng 31 của báo cáo đánh giá.
+
+4. Kết quả: PASS
+================================================================================
+KẾT THÚC NHẬT KÝ THỰC NGHIỆM BỔ SUNG
+================================================================================

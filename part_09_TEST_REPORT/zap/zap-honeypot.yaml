@@ -1,0 +1,31 @@
+env:
+  contexts:
+    - name: HoneypotLab
+      urls:
+        - http://edge:8088
+      includePaths:
+        - http://edge:8088/.*
+      excludePaths:
+        - http://edge:8088/lab/.*
+        - http://edge:8088/api/.*
+  parameters:
+    failOnError: true
+    failOnWarning: false
+    progressToStdout: true
+
+jobs:
+  - type: spider
+    parameters:
+      context: HoneypotLab
+      url: http://edge:8088
+      maxDuration: 2
+      maxDepth: 5
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 5
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: /zap/wrk/report/generated
+      reportFile: zap-passive-report.json
+      reportTitle: Honeypot authorized passive scan

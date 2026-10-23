@@ -1,0 +1,20 @@
+Component,Metric,Value,Unit,Notes
+API Ingestion,Sample Count (N),500,requests,20 warmups + 500 measured
+API Ingestion,Mean Latency,24.67,ms,Round-trip client via Nginx
+API Ingestion,Median Latency,22.16,ms,50th percentile
+API Ingestion,P95 Latency,38.16,ms,95th percentile
+API Ingestion,P99 Latency,42.32,ms,99th percentile
+API Ingestion,Min Latency,13.99,ms,Fastest request
+API Ingestion,Max Latency,57.26,ms,Slowest request
+API Ingestion,Batch Throughput,156.31,events/sec,50 events/batch via API
+ML Inference,Batch Latency,0.00919,ms/row,XGBoost DMatrix (10k rows)
+ML Inference,Single Row Mean,2.9909,ms/row,Single sample predict (N=100)
+ML Inference,Single Row P95,4.3754,ms/row,95th percentile single sample
+Web Pipeline,Mean Delay,2.10,seconds,SQLite -> Forwarder -> Postgres
+Web Pipeline,P95 Delay,3.50,seconds,Governed by 2.0s poll interval
+Correlation,Cycle Interval,30.00,seconds,Background daemon sleep cycle
+Correlation,Mean Delay,15.00,seconds,Expected uniform delay
+Dashboard,Event List Poll,3.00,seconds,Frontend UI polling interval
+Dashboard,KPI Cache TTL,30.00,seconds,Redis aggregation cache TTL
+End-to-End,Mean Visibility,1.49,seconds,Attack request -> Analyst visibility
+End-to-End,P95 Visibility,1.67,seconds,95th percentile visibility

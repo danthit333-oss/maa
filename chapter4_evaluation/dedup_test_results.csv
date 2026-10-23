@@ -1,0 +1,8 @@
+trial,action,sensor_id,source_event_id,payload_variant,api_status,accepted,duplicates,pg_row_count,is_deduplicated
+1,Initial Insert,eval-dedup-sensor-01,fixed-evt-f9748638,initial payload,201,1,0,1,True
+2,Exact Replay #1,eval-dedup-sensor-01,fixed-evt-f9748638,identical,201,0,1,1,True
+3,Exact Replay #2,eval-dedup-sensor-01,fixed-evt-f9748638,identical,201,0,1,1,True
+4,Exact Replay #3,eval-dedup-sensor-01,fixed-evt-f9748638,identical,201,0,1,1,True
+5,Exact Replay #4,eval-dedup-sensor-01,fixed-evt-f9748638,identical,201,0,1,1,True
+6,Exact Replay #5,eval-dedup-sensor-01,fixed-evt-f9748638,identical,201,0,1,1,True
+7,Modified Payload Replay,eval-dedup-sensor-01,fixed-evt-f9748638,DIFFERENT SHA256,201,0,1,1,True

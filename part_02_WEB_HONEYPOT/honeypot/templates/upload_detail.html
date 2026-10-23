@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Biên nhận tệp{% endblock %}
+{% block content %}
+<main class="container py-5"><div class="portal-card p-4"><span class="eyebrow">Biên nhận cách ly</span><h1 class="h3">{{ upload.original_name }}</h1><dl class="row mt-4"><dt class="col-sm-3">Kích thước</dt><dd class="col-sm-9">{{ upload.size_bytes }} byte</dd><dt class="col-sm-3">SHA-256</dt><dd class="col-sm-9 text-break"><code>{{ upload.sha256 }}</code></dd><dt class="col-sm-3">MIME</dt><dd class="col-sm-9">{{ upload.mime_type }}</dd></dl><p class="text-secondary mb-1">512 byte đầu (Base64, không thực thi):</p><pre class="result-console text-break">{{ preview_b64 }}</pre></div></main>
+{% endblock %}

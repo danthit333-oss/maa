@@ -1,0 +1,12 @@
+.env
+secrets/*
+!secrets/.gitkeep
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.uv-cache/
+.uv-python/
+backups/*
+!backups/.gitkeep
+report/*.json

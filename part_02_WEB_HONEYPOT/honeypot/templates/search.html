@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Tra cứu thủ tục{% endblock %}
+{% block content %}
+<section class="page-heading"><div class="container py-4"><span class="eyebrow">Tra cứu trực tuyến</span><h1>Tra cứu thủ tục hành chính</h1></div></section>
+<main class="container py-5">
+  <form class="portal-card p-4" method="get">
+    <label class="form-label" for="q">Từ khóa hoặc mã thủ tục</label>
+    <div class="input-group"><input class="form-control" id="q" name="q" value="{{ query }}"><button class="btn btn-portal">Tra cứu</button></div>
+  </form>
+  {% if query %}
+  <div class="portal-card p-4 mt-4">
+    <h2 class="h5">Kết quả cho “{{ query }}”</h2>
+    {% if xss_detected %}
+      <p class="text-secondary">Nội dung phản hồi được hiển thị trong vùng cách ly của phòng thí nghiệm:</p>
+      <iframe class="sandbox-frame" title="Kết quả cách ly" sandbox="allow-scripts allow-modals" src="{{ url_for('web.reflected_sandbox', q=query) }}"></iframe>
+    {% else %}
+      <p class="mb-0">Không tìm thấy thủ tục phù hợp. Hãy thử từ khóa khác.</p>
+    {% endif %}
+  </div>
+  {% endif %}
+</main>
+{% endblock %}

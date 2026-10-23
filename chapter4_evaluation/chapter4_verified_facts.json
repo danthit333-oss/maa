@@ -1,0 +1,138 @@
+{
+  "system_architecture": {
+    "auth_provider": "Keycloak 26.x + oauth2-proxy",
+    "auth_db": "PostgreSQL (keycloak-db container)",
+    "container_count_total": 23,
+    "container_count_running": 21,
+    "container_count_setup_completed": 2,
+    "networks": {
+      "total": 7,
+      "public_facing": ["public", "lan_ingress"],
+      "internal_isolated": ["lure", "control", "data", "siem", "auth"]
+    },
+    "published_ports": {
+      "web_honeypot_lan": "0.0.0.0:8080->8080/tcp",
+      "web_honeypot_public_lure": "127.0.0.1:8088->8088/tcp",
+      "control_ingest_api_proxy": "127.0.0.1:8090->8090/tcp",
+      "cowrie_ssh_edge": "127.0.0.1:2222->2222/tcp",
+      "keycloak_auth": "0.0.0.0:8180->8080/tcp",
+      "grafana_ui": "127.0.0.1:3000->3000/tcp",
+      "kibana_oauth2_proxy": "127.0.0.1:5601->4180/tcp",
+      "prometheus_oauth2_proxy": "127.0.0.1:9090->4180/tcp"
+    },
+    "internal_database_ports_exposed_to_host": "None (PortBindings: null for Postgres 5432, Redis 6379, Elasticsearch 9200)"
+  },
+  "machine_learning": {
+    "dataset": "CICIoT2023",
+    "task": "7-class network flow classification (Web excluded)",
+    "model": "XGBoost Classifier (n_estimators=300, max_depth=10, learning_rate=0.1)",
+    "features_count": 46,
+    "classes_count": 7,
+    "class_names": [
+      "Benign",
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "Mirai",
+      "Recon",
+      "Spoofing"
+    ],
+    "train_files": 135,
+    "test_files": 34,
+    "total_files": 169,
+    "raw_training_rows_seen": 37101078,
+    "training_rows_after_sampling": 610328,
+    "test_rows": 9560672,
+    "metrics": {
+      "accuracy": 0.9964106,
+      "weighted_f1": 0.9964384,
+      "macro_precision": 0.9134196,
+      "macro_recall": 0.9193585,
+      "macro_f1": 0.9161388,
+      "benign_false_positive_rate": 0.0610231,
+      "bruteforce_f1": 0.6943729,
+      "per_class": {
+        "Benign": {"precision": 0.9602, "recall": 0.9390, "f1": 0.9495, "support": 224718},
+        "DDoS": {"precision": 1.0000, "recall": 0.9996, "f1": 0.9998, "support": 6963377},
+        "DoS": {"precision": 0.9990, "recall": 0.9998, "f1": 0.9994, "support": 1658599},
+        "Recon": {"precision": 0.8350, "recall": 0.9097, "f1": 0.8707, "support": 72191},
+        "BruteForce": {"precision": 0.6987, "recall": 0.6901, "f1": 0.6944, "support": 2736},
+        "Spoofing": {"precision": 0.9014, "recall": 0.8974, "f1": 0.8994, "support": 99248},
+        "Mirai": {"precision": 0.9998, "recall": 0.9999, "f1": 0.9998, "support": 539803}
+      }
+    }
+  },
+  "suricata_signatures": {
+    "rule_file": "part_05_IDS_ML_DETECTION/config/suricata/honeypot.rules",
+    "sids": {
+      "9900001": {"name": "HONEYPOT possible SQL injection", "vulnerability": "sql_injection", "detection_rate": "80.0%"},
+      "9900002": {"name": "HONEYPOT reflected XSS payload", "vulnerability": "reflected_xss", "detection_rate": "100.0%"},
+      "9900003": {"name": "HONEYPOT path traversal", "vulnerability": "path_traversal", "detection_rate": "100.0%"},
+      "9900004": {"name": "HONEYPOT command injection", "vulnerability": "command_injection", "detection_rate": "100.0%"},
+      "9900005": {"name": "HONEYPOT XXE payload", "vulnerability": "xxe", "detection_rate": "100.0%"},
+      "9900006": {"name": "HONEYPOT remote include attempt", "vulnerability": "remote_file_inclusion", "detection_rate": "100.0%"},
+      "9900007": {"name": "HONEYPOT executable upload name", "vulnerability": "unrestricted_file_upload", "detection_rate": "100.0%"},
+      "9900008": {"name": "HONEYPOT repeated login requests", "vulnerability": "brute_force", "detection_rate": "100.0%"},
+      "9900009": {"name": "HONEYPOT restricted record IDOR", "vulnerability": "idor", "detection_rate": "100.0%"},
+      "9900010": {"name": "HONEYPOT stored XSS submission", "vulnerability": "stored_xss", "detection_rate": "100.0%"}
+    },
+    "benign_control_false_positive_rate": "0.0%"
+  },
+  "siem_correlation": {
+    "destination_table": "events",
+    "sensor_id": "siem-correlation-01",
+    "event_type": "alert",
+    "method": "CORRELATE",
+    "path": "siem://correlation",
+    "rules_tested": [
+      "repeated_login_activity",
+      "multi_vector_probe",
+      "upload_then_command",
+      "high_request_rate"
+    ],
+    "negative_controls_tested": [
+      "4 logins (below threshold 5) -> NO_TRIGGER",
+      "2 vulns (below threshold 3) -> NO_TRIGGER",
+      "command_then_upload (reversed sequence) -> NO_TRIGGER",
+      "49 requests (below threshold 50) -> NO_TRIGGER"
+    ],
+    "timing_distinction": {
+      "correlation_function_latency": "0.045 s [RUNTIME_MEASURED]",
+      "correlation_service_delay": "NOT_MEASURED (governed by 30s background loop)"
+    }
+  },
+  "ingestion_and_deduplication": {
+    "api_ingestion_source_shaped": "100% (25/25 for each of Web, Cowrie, Suricata, ML shaped events)",
+    "end_to_end_pipelines": {
+      "web_honeypot": "Verified via forwarder replay (276 events SQLite -> API -> Postgres)",
+      "cowrie": "NOT_VERIFIED_END_TO_END (tested via API shaped events)",
+      "suricata": "NOT_VERIFIED_END_TO_END (tested via API shaped events)",
+      "ml_sensor": "NOT_VERIFIED_END_TO_END (tested via API shaped events)"
+    },
+    "deduplication_basis": "Database unique constraint on (sensor_id, source_event_id), NOT event_sha256"
+  },
+  "latency_and_performance": {
+    "api_ingestion_latency": {
+      "samples": 500,
+      "mean_ms": 24.67,
+      "median_ms": 22.16,
+      "p95_ms": 38.16,
+      "p99_ms": 42.32,
+      "status": "RUNTIME_MEASURED"
+    },
+    "batch_throughput_events_per_sec": 156.31,
+    "ml_inference_latency": {
+      "batch_ms_per_row": 0.00919,
+      "single_ms_per_row": 2.99,
+      "status": "RUNTIME_MEASURED"
+    },
+    "config_derived_latencies": {
+      "forwarder_poll_interval_s": 2.0,
+      "flow_idle_timeout_s": 5.0,
+      "flow_active_timeout_s": 30.0,
+      "correlation_loop_sleep_s": 30.0,
+      "dashboard_frontend_poll_s": 3.0,
+      "redis_kpi_cache_ttl_s": 30.0
+    }
+  }
+}

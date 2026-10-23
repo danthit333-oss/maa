@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Góp ý dịch vụ{% endblock %}
+{% block content %}
+<section class="page-heading"><div class="container py-4"><span class="eyebrow">Lắng nghe người dân</span><h1>Góp ý và phản ánh</h1></div></section>
+<main class="container py-5">
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <form class="portal-card p-4" method="post">
+        <label class="form-label" for="author">Họ tên</label><input class="form-control mb-3" id="author" name="author">
+        <label class="form-label" for="body">Nội dung góp ý</label><textarea class="form-control mb-3" id="body" name="body" rows="6" required></textarea>
+        <button class="btn btn-portal" type="submit">Gửi góp ý</button>
+      </form>
+    </div>
+    <div class="col-lg-7">
+      <h2 class="h4 mb-3">Ý kiến gần đây</h2>
+      {% for comment in comments %}
+      <article class="portal-card p-3 mb-3">
+        <div class="d-flex justify-content-between"><strong>{{ comment.author }}</strong><small class="text-secondary">{{ comment.created_at }}</small></div>
+        <p class="mt-2 mb-2 text-break">{{ comment.body }}</p>
+        <a class="small" href="{{ url_for('web.comment_sandbox', comment_id=comment.id) }}" target="preview-{{ comment.id }}">Xem bản hiển thị cách ly</a>
+        <iframe class="sandbox-frame compact mt-2" name="preview-{{ comment.id }}" title="Bản xem cách ly" sandbox="allow-scripts allow-modals"></iframe>
+      </article>
+      {% else %}<div class="empty-state">Chưa có góp ý nào.</div>{% endfor %}
+    </div>
+  </div>
+</main>
+{% endblock %}

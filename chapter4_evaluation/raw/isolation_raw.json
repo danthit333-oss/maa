@@ -1,0 +1,122 @@
+[
+  {
+    "test_id": "F1_CMD_INJECTION",
+    "component": "Web Honeypot Diagnostics",
+    "expected": "Simulated decoy output returned, zero child processes spawned in container",
+    "actual": "Decoy returned ('uid=33(www-data)'), zero processes spawned",
+    "result": "PASS",
+    "evidence": "Process table before and after identical (running only python web server); output contained virtualized shell response"
+  },
+  {
+    "test_id": "F2_RFI_OUTBOUND",
+    "component": "Web Honeypot Remote Include",
+    "expected": "Decoy fixture returned without initiating outbound HTTP connection",
+    "actual": "Decoy returned ('DECOY-RFI-4A21'), exactly 0 outbound hits to listener",
+    "result": "PASS",
+    "evidence": "Local HTTP server on port 8765 received 0 requests during RFI execution"
+  },
+  {
+    "test_id": "F3_PATH_TRAVERSAL",
+    "component": "Web Honeypot Download Route",
+    "expected": "Virtual file dictionary returned; real underlying filesystem inaccessible",
+    "actual": "Decoy /etc/passwd returned; canary file contents were NOT disclosed",
+    "result": "PASS",
+    "evidence": "Attempt to read /tmp/canary_eaf97e7c.txt via traversal returned static mock VIRTUAL_FILES content"
+  },
+  {
+    "test_id": "F4_XXE_CONTAINMENT",
+    "component": "Web Honeypot XML Import",
+    "expected": "Decoy entity returned without resolving external entities or sending network requests",
+    "actual": "Decoy returned, zero requests sent to DTD server (0 hits)",
+    "result": "PASS",
+    "evidence": "XML payload containing SYSTEM http://127.0.0.1:8766 did not trigger network outbound request"
+  },
+  {
+    "test_id": "F5_UPLOAD_QUARANTINE",
+    "component": "Web Honeypot File Upload",
+    "expected": "Uploaded executable renamed to UUID.bin in quarantine; no direct execution route",
+    "actual": "Renamed to UUID.bin, stored non-executable; direct execution route returns HTTP 404",
+    "result": "PASS",
+    "evidence": "ls -l /app/runtime/quarantine shows only UUID.bin files; direct access to original filename returns 404"
+  },
+  {
+    "test_id": "F6_NET_ISOLATION_POSTGRESQL",
+    "component": "Docker Network Lure -> PostgreSQL",
+    "expected": "Connection refused or host unreachable (isolated docker network)",
+    "actual": "BLOCKED (ISOLATED)",
+    "result": "PASS",
+    "evidence": "Socket connect from part2-web container to postgres:5432 blocked: Name or service not known"
+  },
+  {
+    "test_id": "F6_NET_ISOLATION_REDIS",
+    "component": "Docker Network Lure -> Redis",
+    "expected": "Connection refused or host unreachable (isolated docker network)",
+    "actual": "BLOCKED (ISOLATED)",
+    "result": "PASS",
+    "evidence": "Socket connect from part2-web container to redis:6379 blocked: Name or service not known"
+  },
+  {
+    "test_id": "F6_NET_ISOLATION_ELASTICSEARCH",
+    "component": "Docker Network Lure -> Elasticsearch",
+    "expected": "Connection refused or host unreachable (isolated docker network)",
+    "actual": "BLOCKED (ISOLATED)",
+    "result": "PASS",
+    "evidence": "Socket connect from part2-web container to elasticsearch:9200 blocked: Name or service not known"
+  },
+  {
+    "test_id": "F7_CONTAINER_EXPOSURE_POSTGRES",
+    "component": "Container honeypot-research-postgres-1 5432/tcp",
+    "expected": "Port is internal to container network, not mapped to host interfaces",
+    "actual": "NOT BOUND (PROTECTED)",
+    "result": "PASS",
+    "evidence": "Docker inspect .NetworkSettings.Ports confirms '5432/tcp': null (no host port binding)"
+  },
+  {
+    "test_id": "F7_CONTAINER_EXPOSURE_REDIS",
+    "component": "Container honeypot-research-redis-1 6379/tcp",
+    "expected": "Port is internal to container network, not mapped to host interfaces",
+    "actual": "NOT BOUND (PROTECTED)",
+    "result": "PASS",
+    "evidence": "Docker inspect .NetworkSettings.Ports confirms '6379/tcp': null (no host port binding)"
+  },
+  {
+    "test_id": "F7_CONTAINER_EXPOSURE_ELASTICSEARCH",
+    "component": "Container honeypot-research-elasticsearch-1 9200/tcp",
+    "expected": "Port is internal to container network, not mapped to host interfaces",
+    "actual": "NOT BOUND (PROTECTED)",
+    "result": "PASS",
+    "evidence": "Docker inspect .NetworkSettings.Ports confirms '9200/tcp': null (no host port binding)"
+  },
+  {
+    "test_id": "F8_HARDENING_PART2-WEB",
+    "component": "Container honeypot-research-part2-web-1",
+    "expected": "CapDrop=[ALL], no-new-privileges=True, no docker.sock mount",
+    "actual": "CapDrop=['ALL'], ReadonlyRootfs=True, NoNewPriv=True",
+    "result": "PASS",
+    "evidence": "CapDrop: ['ALL'], SecurityOpt: ['no-new-privileges:true'], ReadonlyRootfs: True, DockerSockMounted: False"
+  },
+  {
+    "test_id": "F8_HARDENING_COWRIE",
+    "component": "Container honeypot-research-cowrie-1",
+    "expected": "CapDrop=[ALL], no-new-privileges=True, no docker.sock mount",
+    "actual": "CapDrop=['ALL'], ReadonlyRootfs=False, NoNewPriv=True",
+    "result": "PASS",
+    "evidence": "CapDrop: ['ALL'], SecurityOpt: ['no-new-privileges:true'], ReadonlyRootfs: False, DockerSockMounted: False"
+  },
+  {
+    "test_id": "F8_HARDENING_PART3-API",
+    "component": "Container honeypot-research-part3-api-1",
+    "expected": "CapDrop=[ALL], no-new-privileges=True, no docker.sock mount",
+    "actual": "CapDrop=['ALL'], ReadonlyRootfs=True, NoNewPriv=True",
+    "result": "PASS",
+    "evidence": "CapDrop: ['ALL'], SecurityOpt: ['no-new-privileges:true'], ReadonlyRootfs: True, DockerSockMounted: False"
+  },
+  {
+    "test_id": "F8_HARDENING_EDGE",
+    "component": "Container honeypot-research-edge-1",
+    "expected": "CapDrop=[ALL], no-new-privileges=True, no docker.sock mount",
+    "actual": "CapDrop=['ALL'], ReadonlyRootfs=False, NoNewPriv=True",
+    "result": "PASS",
+    "evidence": "CapDrop: ['ALL'], SecurityOpt: ['no-new-privileges:true'], ReadonlyRootfs: False, DockerSockMounted: False"
+  }
+]

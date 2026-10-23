@@ -1,0 +1,31 @@
+scenarios:
+  - id: sqli
+    expected: sql_injection
+    reference: WSTG-INPV-05
+  - id: brute
+    expected: brute_force
+    reference: WSTG-ATHN-03
+  - id: reflected-xss
+    expected: reflected_xss
+    reference: WSTG-INPV-01
+  - id: stored-xss
+    expected: stored_xss
+    reference: WSTG-INPV-02
+  - id: traversal
+    expected: path_traversal
+    reference: WSTG-ATHZ-01
+  - id: idor
+    expected: idor
+    reference: WSTG-ATHZ-04
+  - id: rfi
+    expected: remote_file_inclusion
+    reference: WSTG-INPV-11
+  - id: upload
+    expected: unrestricted_file_upload
+    reference: WSTG-BUSL-08
+  - id: command
+    expected: command_injection
+    reference: WSTG-INPV-12
+  - id: xxe
+    expected: xxe
+    reference: WSTG-INPV-07

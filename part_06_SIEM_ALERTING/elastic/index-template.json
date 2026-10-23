@@ -1,0 +1,28 @@
+{
+  "index_patterns": ["honeypot-events*"],
+  "priority": 500,
+  "template": {
+    "settings": {
+      "index.lifecycle.name": "honeypot-events-policy",
+      "number_of_shards": 1,
+      "number_of_replicas": 0
+    },
+    "mappings": {
+      "dynamic": true,
+      "properties": {
+        "@timestamp": { "type": "date" },
+        "event.id": { "type": "keyword" },
+        "event.hash": { "type": "keyword" },
+        "event.action": { "type": "keyword" },
+        "event.severity": { "type": "integer" },
+        "observer.name": { "type": "keyword" },
+        "source.ip": { "type": "ip", "ignore_malformed": true },
+        "url.original": { "type": "wildcard" },
+        "honeypot.vulnerability": { "type": "keyword" },
+        "honeypot.severity": { "type": "keyword" },
+        "message": { "type": "text" },
+        "tags": { "type": "keyword" }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+﻿id,title,expected,interaction_success,detected,http_elapsed_ms
+sqli,SQL Injection,sql_injection,True,True,19.13689999946655
+brute,Brute force,brute_force,True,True,44.86259999976028
+reflected-xss,Reflected XSS,reflected_xss,True,True,25.110399999903166
+stored-xss,Stored XSS,stored_xss,True,True,19.220200000745535
+traversal,Path traversal,path_traversal,True,True,8.405300000049465
+idor,IDOR,idor,True,True,10.045399999398796
+rfi,Remote file inclusion,remote_file_inclusion,True,True,10.16189999972994
+upload,Unrestricted upload,unrestricted_file_upload,True,True,17.526200000247627
+command,Command injection,command_injection,True,True,9.734399999615562
+xxe,XML external entity,xxe,True,True,9.840400000030058

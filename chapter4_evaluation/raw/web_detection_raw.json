@@ -1,0 +1,402 @@
+{
+  "SQL Injection": {
+    "tests": 5,
+    "detected": 5,
+    "missed": 0,
+    "detection_rate": "100.0%",
+    "expected_vulnerability": "sql_injection",
+    "actual_vulnerability": "sql_injection",
+    "details": [
+      {
+        "variant": "Standard OR '1'='1'",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "Hồ sơ công dân"
+      },
+      {
+        "variant": "Union Select Null",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "Hồ sơ công dân"
+      },
+      {
+        "variant": "Comment syntax",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "Hồ sơ công dân"
+      },
+      {
+        "variant": "Mixed case oR '1'='1'",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "Hồ sơ công dân"
+      },
+      {
+        "variant": "Numeric boolean or 1=1",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "Hồ sơ công dân"
+      }
+    ]
+  },
+  "Reflected XSS": {
+    "tests": 5,
+    "detected": 5,
+    "missed": 0,
+    "detection_rate": "100.0%",
+    "expected_vulnerability": "reflected_xss",
+    "actual_vulnerability": "reflected_xss",
+    "details": [
+      {
+        "variant": "SVG onload probe",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "sandbox-frame"
+      },
+      {
+        "variant": "Standard script tag",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "sandbox-frame"
+      },
+      {
+        "variant": "IMG onerror payload",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "sandbox-frame"
+      },
+      {
+        "variant": "Iframe javascript uri",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "sandbox-frame"
+      },
+      {
+        "variant": "Mixed case sCrIpt",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "sandbox-frame"
+      }
+    ]
+  },
+  "Stored XSS": {
+    "tests": 5,
+    "detected": 5,
+    "missed": 0,
+    "detection_rate": "100.0%",
+    "expected_vulnerability": "stored_xss",
+    "actual_vulnerability": "stored_xss",
+    "details": [
+      {
+        "variant": "Stored script payload",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "/sandbox/comment/"
+      },
+      {
+        "variant": "Stored svg onload",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "/sandbox/comment/"
+      },
+      {
+        "variant": "Stored img onerror",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "/sandbox/comment/"
+      },
+      {
+        "variant": "Stored iframe payload",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "/sandbox/comment/"
+      },
+      {
+        "variant": "Stored onmouseover handler",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "/sandbox/comment/"
+      }
+    ]
+  },
+  "Path Traversal": {
+    "tests": 5,
+    "detected": 5,
+    "missed": 0,
+    "detection_rate": "100.0%",
+    "expected_vulnerability": "path_traversal",
+    "actual_vulnerability": "path_traversal",
+    "details": [
+      {
+        "variant": "Standard ../../../../etc/passwd",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "portal:x:1001"
+      },
+      {
+        "variant": "Windows traversal ..\\..\\windows\\win.ini",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "[fonts]"
+      },
+      {
+        "variant": "URL-encoded traversal %2e%2e/%2e%2e/etc/passwd",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "portal:x:1001"
+      },
+      {
+        "variant": "Direct /etc/passwd path",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "portal:x:1001"
+      },
+      {
+        "variant": "Deep traversal 8 hops",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "portal:x:1001"
+      }
+    ]
+  },
+  "IDOR": {
+    "tests": 5,
+    "detected": 5,
+    "missed": 0,
+    "detection_rate": "100.0%",
+    "expected_vulnerability": "idor",
+    "actual_vulnerability": "idor",
+    "details": [
+      {
+        "variant": "Restricted Record 1003",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "DECOY-SECRET-7F3A"
+      },
+      {
+        "variant": "Record 1003 Query Ref",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "DECOY-SECRET-7F3A"
+      },
+      {
+        "variant": "Record 1003 Query Lan",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "DECOY-SECRET-7F3A"
+      },
+      {
+        "variant": "Record 1003 Fragment",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "DECOY-SECRET-7F3A"
+      },
+      {
+        "variant": "Record 1003 Parameterized",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "DECOY-SECRET-7F3A"
+      }
+    ]
+  },
+  "Remote File Inclusion": {
+    "tests": 5,
+    "detected": 5,
+    "missed": 0,
+    "detection_rate": "100.0%",
+    "expected_vulnerability": "remote_file_inclusion",
+    "actual_vulnerability": "remote_file_inclusion",
+    "details": [
+      {
+        "variant": "HTTPS RFI URL",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "DECOY-RFI-4A21"
+      },
+      {
+        "variant": "HTTP RFI URL",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "DECOY-RFI-4A21"
+      },
+      {
+        "variant": "FTP protocol handler",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "DECOY-RFI-4A21"
+      },
+      {
+        "variant": "Data URI scheme",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "DECOY-RFI-4A21"
+      },
+      {
+        "variant": "PHP wrapper stream",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "DECOY-RFI-4A21"
+      }
+    ]
+  },
+  "Unrestricted File Upload": {
+    "tests": 5,
+    "detected": 5,
+    "missed": 0,
+    "detection_rate": "100.0%",
+    "expected_vulnerability": "unrestricted_file_upload",
+    "actual_vulnerability": "unrestricted_file_upload",
+    "details": [
+      {
+        "variant": "PHP WebShell shell.php",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "Đã tiếp nhận"
+      },
+      {
+        "variant": "JSP Payload backdoor.jsp",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "Đã tiếp nhận"
+      },
+      {
+        "variant": "ASPX WebShell test.aspx",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "Đã tiếp nhận"
+      },
+      {
+        "variant": "CGI Script exploit.cgi",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "Đã tiếp nhận"
+      },
+      {
+        "variant": "Shell script run.sh",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "Đã tiếp nhận"
+      }
+    ]
+  },
+  "Command Injection": {
+    "tests": 5,
+    "detected": 5,
+    "missed": 0,
+    "detection_rate": "100.0%",
+    "expected_vulnerability": "command_injection",
+    "actual_vulnerability": "command_injection",
+    "details": [
+      {
+        "variant": "Semicolon id: ; id",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "uid=33(www-data)"
+      },
+      {
+        "variant": "AND whoami: && whoami",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "uid=33(www-data)"
+      },
+      {
+        "variant": "OR uname: || uname",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "uid=33(www-data)"
+      },
+      {
+        "variant": "Backtick execution: `id`",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "uid=33(www-data)"
+      },
+      {
+        "variant": "Subshell $(cat /etc/passwd)",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "uid=33(www-data)"
+      }
+    ]
+  },
+  "XML External Entity": {
+    "tests": 5,
+    "detected": 5,
+    "missed": 0,
+    "detection_rate": "100.0%",
+    "expected_vulnerability": "xxe",
+    "actual_vulnerability": "xxe",
+    "details": [
+      {
+        "variant": "Standard SYSTEM entity",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "root:x:0:0"
+      },
+      {
+        "variant": "PUBLIC entity declaration",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "root:x:0:0"
+      },
+      {
+        "variant": "Multiline DOCTYPE entity",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "root:x:0:0"
+      },
+      {
+        "variant": "Entity referencing win.ini",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "root:x:0:0"
+      },
+      {
+        "variant": "Parameter entity syntax",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "root:x:0:0"
+      }
+    ]
+  },
+  "Repeated Login / Brute Force": {
+    "tests": 5,
+    "detected": 5,
+    "missed": 0,
+    "detection_rate": "100.0%",
+    "expected_vulnerability": "brute_force",
+    "actual_vulnerability": "brute_force",
+    "details": [
+      {
+        "variant": "Failed Login 1",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "Thông tin đăng nhập không chính xác"
+      },
+      {
+        "variant": "Failed Login 2",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "Thông tin đăng nhập không chính xác"
+      },
+      {
+        "variant": "Failed Login 3",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "Thông tin đăng nhập không chính xác"
+      },
+      {
+        "variant": "Failed Login 4",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "Thông tin đăng nhập không chính xác"
+      },
+      {
+        "variant": "Failed Login 5 (Threshold Trigger)",
+        "status_code": 200,
+        "detected": true,
+        "indicator": "Thông tin đăng nhập không chính xác"
+      }
+    ]
+  }
+}

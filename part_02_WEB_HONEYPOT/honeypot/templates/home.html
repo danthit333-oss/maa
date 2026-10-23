@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Trang chủ · Cổng Hành chính Số Mô phỏng{% endblock %}
+{% block content %}
+<section class="container py-4 py-lg-5">
+  <div class="hero-panel">
+    <div class="hero-content">
+      <span class="badge text-bg-warning mb-3">Cổng dịch vụ phiên bản 4.2</span>
+      <h1>Thủ tục hành chính thuận tiện, minh bạch và trực tuyến</h1>
+      <p class="lead my-4">Tra cứu hồ sơ, nộp biểu mẫu và gửi phản ánh trên một cổng thông tin thống nhất.</p>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-portal btn-lg" href="{{ url_for('web.search') }}"><img class="inline-icon" src="{{ url_for('static', filename='icons/search.svg') }}" alt=""> Tra cứu dịch vụ</a>
+        <a class="btn btn-outline-light btn-lg" href="{{ url_for('web.login') }}">Đăng nhập công dân</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container py-4">
+  <h2 class="section-heading">Dịch vụ trực tuyến</h2>
+  <div class="row g-4">
+    {% set services = [
+      ('search.svg', 'Tra cứu văn bản', 'Tìm kiếm biểu mẫu và thông tin hướng dẫn.', url_for('web.search')),
+      ('eye.svg', 'Tra cứu hồ sơ', 'Theo dõi tình trạng xử lý hồ sơ trực tuyến.', url_for('web.case_detail', case_id=1001)),
+      ('file-down.svg', 'Nộp tài liệu', 'Bổ sung tệp điện tử cho hồ sơ đang xử lý.', url_for('web.upload')),
+      ('activity.svg', 'Phản ánh, góp ý', 'Gửi ý kiến về chất lượng phục vụ.', url_for('web.feedback')),
+      ('network.svg', 'Tích hợp dữ liệu', 'Kiểm tra mô-đun dữ liệu từ xa.', url_for('web.remote_include')),
+      ('radar.svg', 'Chẩn đoán kết nối', 'Kiểm tra kết nối đến cổng dịch vụ.', url_for('web.diagnostics'))
+    ] %}
+    {% for icon, title, description, href in services %}
+    <div class="col-sm-6 col-lg-4">
+      <a class="text-decoration-none text-reset" href="{{ href }}">
+        <article class="service-card">
+          <div class="service-icon"><img src="{{ url_for('static', filename='icons/' + icon) }}" alt=""></div>
+          <h3 class="h5">{{ title }}</h3>
+          <p class="text-secondary mb-0">{{ description }}</p>
+        </article>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="content-card">
+        <h2 class="section-heading">Thông báo mới</h2>
+        <div class="list-group list-group-flush">
+          <a href="{{ url_for('web.download', file='huong-dan.pdf') }}" class="list-group-item list-group-item-action px-0 py-3">
+            <div class="small text-danger fw-semibold">07/08/2026</div>
+            Hướng dẫn sử dụng cổng dịch vụ công trực tuyến phiên bản mới
+          </a>
+          <div class="list-group-item px-0 py-3">
+            <div class="small text-danger fw-semibold">05/08/2026</div>
+            Kế hoạch nâng cấp hệ thống tiếp nhận hồ sơ điện tử
+          </div>
+          <div class="list-group-item px-0 py-3">
+            <div class="small text-danger fw-semibold">01/08/2026</div>
+            Thông báo lịch bảo trì định kỳ hạ tầng tích hợp dữ liệu
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="content-card bg-danger-subtle border-danger-subtle">
+        <h2 class="h4">Tiếp nhận trực tuyến</h2>
+        <div class="display-5 fw-bold text-danger">24/7</div>
+        <p class="text-secondary">Hệ thống mô phỏng luôn sẵn sàng ghi nhận tương tác trong phòng thí nghiệm.</p>
+        <a class="btn btn-danger" href="{{ url_for('web.feedback') }}">Gửi phản ánh</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

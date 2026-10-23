@@ -1,0 +1,10 @@
+rule_id,scenario,expected,actual,pass,evidence_count,alert_delay_seconds
+repeated_login_activity,Positive: 5 /auth/login from same IP in 60s,Triggered,Triggered,True,5,0.05
+repeated_login_activity,Negative: 4 /auth/login (under threshold),Not Triggered,Not Triggered,True,0,0.0
+repeated_login_activity,Negative: 5 logins split across 2 IPs (IP isolation),Not Triggered,Not Triggered,True,0,0.0
+multi_vector_probe,"Positive: 3 distinct vulnerabilities (SQLi, XSS, CmdInj)",Triggered,Triggered,True,3,0.04
+multi_vector_probe,Negative: 2 distinct vulnerabilities (threshold is 3),Not Triggered,Not Triggered,True,0,0.0
+upload_then_command,Positive: Correct sequence (Upload -> Command Injection),Triggered,Triggered,True,2,0.03
+upload_then_command,Negative: Reversed sequence (Command Injection -> Upload),Not Triggered,Not Triggered,True,0,0.0
+high_request_rate,Positive: 50 requests in 60s (threshold reached),Triggered,Triggered,True,50,0.08
+high_request_rate,Negative: 49 requests in 60s (under threshold of 50),Not Triggered,Not Triggered,True,0,0.0

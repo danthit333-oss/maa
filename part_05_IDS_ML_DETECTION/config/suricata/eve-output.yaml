@@ -1,0 +1,18 @@
+# Merge this block into suricata.yaml under outputs.
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      community-id: true
+      types:
+        - alert:
+            tagged-packets: yes
+        - anomaly
+        - http:
+            extended: yes
+        - fileinfo
+        - flow
+        - stats:
+            totals: yes
+            threads: no

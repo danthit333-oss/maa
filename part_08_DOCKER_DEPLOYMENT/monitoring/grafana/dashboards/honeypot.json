@@ -1,0 +1,133 @@
+{
+  "annotations": {"list": []},
+  "description": "Theo dõi trạng thái, lưu lượng và độ trễ của hệ thống Honeypot.",
+  "editable": false,
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Trạng thái Part 3 API",
+      "description": "1 là hoạt động, 0 là mất kết nối.",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"expr": "up{job=\"part3-api\"}", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "thresholds"},
+          "displayName": "Trạng thái API",
+          "mappings": [
+            {"type": "value", "options": {"0": {"text": "NGẮT KẾT NỐI", "color": "red"}, "1": {"text": "ĐANG HOẠT ĐỘNG", "color": "green"}}}
+          ],
+          "thresholds": {"mode": "absolute", "steps": [{"color": "red", "value": null}, {"color": "green", "value": 1}]}
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "horizontal",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+        "textMode": "value",
+        "wideLayout": true,
+        "text": {"titleSize": 18, "valueSize": 34}
+      },
+      "gridPos": {"h": 8, "w": 8, "x": 0, "y": 0}
+    },
+    {
+      "type": "stat",
+      "title": "Sự kiện đã tiếp nhận",
+      "description": "Tổng event được Part 3 chấp nhận.",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"expr": "sum(honeypot_events_ingested_total{result=\"accepted\"})", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "continuous-GrYlRd"},
+          "decimals": 0,
+          "displayName": "Sự kiện",
+          "mappings": [],
+          "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "yellow", "value": 100}, {"color": "red", "value": 1000}]}
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "center",
+        "orientation": "horizontal",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+        "textMode": "value",
+        "wideLayout": true,
+        "text": {"titleSize": 18, "valueSize": 46}
+      },
+      "gridPos": {"h": 8, "w": 8, "x": 8, "y": 0}
+    },
+    {
+      "type": "stat",
+      "title": "Tốc độ request hiện tại",
+      "description": "Tổng số request API mỗi giây trong 5 phút gần nhất.",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"expr": "sum(rate(honeypot_api_requests_total[5m]))", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {"color": {"mode": "palette-classic"}, "decimals": 3, "displayName": "Request mỗi giây", "unit": "reqps"},
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "center",
+        "orientation": "horizontal",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+        "textMode": "value",
+        "wideLayout": true,
+        "text": {"titleSize": 18, "valueSize": 42}
+      },
+      "gridPos": {"h": 8, "w": 8, "x": 16, "y": 0}
+    },
+    {
+      "type": "timeseries",
+      "title": "Tốc độ request API theo route",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"expr": "sum by (route) (rate(honeypot_api_requests_total[5m]))", "legendFormat": "Đường dẫn: {{route}}", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "palette-classic"},
+          "custom": {"drawStyle": "line", "fillOpacity": 18, "lineInterpolation": "smooth", "lineWidth": 3, "pointSize": 6, "showPoints": "auto", "spanNulls": false},
+          "unit": "reqps"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {"calcs": ["lastNotNull", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true},
+        "tooltip": {"mode": "multi", "sort": "desc"}
+      },
+      "gridPos": {"h": 11, "w": 24, "x": 0, "y": 8}
+    },
+    {
+      "type": "timeseries",
+      "title": "Độ trễ p95 của API",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"expr": "histogram_quantile(0.95, sum by (le, route) (rate(honeypot_api_request_duration_seconds_bucket[5m])))", "legendFormat": "Đường dẫn: {{route}}", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "palette-classic"},
+          "custom": {"drawStyle": "line", "fillOpacity": 12, "lineInterpolation": "smooth", "lineWidth": 3, "pointSize": 6, "showPoints": "auto", "spanNulls": false},
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {"calcs": ["lastNotNull", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true},
+        "tooltip": {"mode": "multi", "sort": "desc"}
+      },
+      "gridPos": {"h": 11, "w": 24, "x": 0, "y": 19}
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 41,
+  "tags": ["honeypot", "security"],
+  "templating": {"list": []},
+  "time": {"from": "now-6h", "to": "now"},
+  "timezone": "browser",
+  "title": "Honeypot Operations",
+  "uid": "honeypot-operations",
+  "version": 4
+}

@@ -1,0 +1,12 @@
+# Local detection-only rules for the contained web honeypot.
+# SIDs 9900001-9900010 are mapped by ids_bridge.normalizers.
+alert http any any -> $HOME_NET any (msg:"HONEYPOT possible SQL injection"; flow:to_server,established; http.uri; pcre:"/(union\s+select|(?:'|%27)\s*(or|and)\s+)/Ui"; classtype:web-application-attack; sid:9900001; rev:1;)
+alert http any any -> $HOME_NET any (msg:"HONEYPOT reflected XSS payload"; flow:to_server,established; http.uri; pcre:"/(%3c|<)(script|svg|img)|on[a-z]+\s*(=|%3d)/Ui"; classtype:web-application-attack; sid:9900002; rev:1;)
+alert http any any -> $HOME_NET any (msg:"HONEYPOT path traversal"; flow:to_server,established; http.uri; pcre:"/(\.\.[\\\/]|%2e%2e(%2f|%5c))/Ui"; classtype:web-application-attack; sid:9900003; rev:1;)
+alert http any any -> $HOME_NET any (msg:"HONEYPOT command injection"; flow:to_server,established; http.uri; pcre:"/(;|%3b|%26%26|\|\|)(id|whoami|uname|cat|curl|wget)/Ui"; classtype:web-application-attack; sid:9900004; rev:1;)
+alert http any any -> $HOME_NET any (msg:"HONEYPOT XXE payload"; flow:to_server,established; http.request_body; pcre:"/<!DOCTYPE|<!ENTITY|SYSTEM\s+[\"']/Ui"; classtype:web-application-attack; sid:9900005; rev:1;)
+alert http any any -> $HOME_NET any (msg:"HONEYPOT remote include attempt"; flow:to_server,established; http.uri; pcre:"/(url|file|page|include)=(https?|ftp|php|data)(%3a|:)/Ui"; classtype:web-application-attack; sid:9900006; rev:1;)
+alert http any any -> $HOME_NET any (msg:"HONEYPOT executable upload name"; flow:to_server,established; http.request_body; pcre:"/filename=[\"'][^\"']+\.(php|phtml|jsp|aspx|cgi|sh)/Ui"; classtype:web-application-attack; sid:9900007; rev:1;)
+alert http any any -> $HOME_NET any (msg:"HONEYPOT repeated login requests"; flow:to_server,established; http.uri; content:"/auth/login"; startswith; detection_filter:track by_src,count 5,seconds 60; classtype:attempted-admin; sid:9900008; rev:1;)
+alert http any any -> $HOME_NET any (msg:"HONEYPOT restricted record IDOR"; flow:to_server,established; http.uri; content:"/ho-so/1003"; startswith; classtype:web-application-attack; sid:9900009; rev:1;)
+alert http any any -> $HOME_NET any (msg:"HONEYPOT stored XSS submission"; flow:to_server,established; http.uri; content:"/gop-y"; startswith; http.request_body; pcre:"/(%3c|<)(script|svg|img)|on[a-z]+\s*(=|%3d)/Ui"; classtype:web-application-attack; sid:9900010; rev:1;)

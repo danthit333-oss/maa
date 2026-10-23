@@ -1,0 +1,40 @@
+rules:
+  - id: repeated_login_activity
+    title: Một nguồn thử đăng nhập nhiều lần
+    type: threshold
+    field: path
+    equals: /auth/login
+    count: 5
+    window_seconds: 60
+    severity: high
+    description: Hệ thống mồi ghi nhận ít nhất năm lượt đăng nhập từ cùng một nguồn trong một phút.
+
+  - id: multi_vector_probe
+    title: Một nguồn thử nhiều kiểu tương tác
+    type: distinct
+    field: vulnerability
+    count: 3
+    window_seconds: 600
+    severity: critical
+    description: Một nguồn đã tương tác với ít nhất ba bề mặt mồi khác nhau trong mười phút.
+
+  - id: upload_then_command
+    title: Tải tệp lên rồi thử nhập lệnh
+    type: sequence
+    field: vulnerability
+    values:
+      - unrestricted_file_upload
+      - command_injection
+    window_seconds: 900
+    severity: critical
+    description: Cùng một nguồn đã tải tệp lên rồi tiếp tục thử nhập lệnh trong môi trường mô phỏng.
+
+  - id: high_request_rate
+    title: Lượng truy cập vào Honeypot tăng cao
+    type: threshold
+    field: event_type
+    equals: request
+    count: 50
+    window_seconds: 60
+    severity: high
+    description: Một nguồn tạo ít nhất năm mươi lượt truy cập được ghi nhận trong một phút.

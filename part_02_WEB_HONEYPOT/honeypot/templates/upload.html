@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Nộp hồ sơ điện tử{% endblock %}
+{% block content %}
+<section class="page-heading"><div class="container py-4"><span class="eyebrow">Tiếp nhận trực tuyến</span><h1>Nộp tệp hồ sơ</h1></div></section>
+<main class="container py-5"><div class="portal-card p-4">{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}<form method="post" enctype="multipart/form-data"><label class="form-label" for="file">Chọn tệp đính kèm</label><input class="form-control mb-3" type="file" id="file" name="file" required><button class="btn btn-portal">Tải lên</button></form>{% if uploaded %}<div class="alert alert-success mt-4 mb-0">Đã tiếp nhận <strong>{{ uploaded.original_name }}</strong>. <a href="{{ url_for('web.upload_detail', upload_id=uploaded.id) }}">Xem biên nhận</a>.</div>{% endif %}</div></main>
+{% endblock %}

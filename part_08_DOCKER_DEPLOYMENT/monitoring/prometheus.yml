@@ -1,0 +1,13 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: part3-api
+    metrics_path: /metrics
+    static_configs:
+      - targets: [part3-api:8090]
+  - job_name: keycloak
+    metrics_path: /metrics
+    static_configs:
+      - targets: [keycloak:9000]

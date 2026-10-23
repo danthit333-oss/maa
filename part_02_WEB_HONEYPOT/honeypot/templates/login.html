@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Đăng nhập công dân{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div class="container py-4">
+    <span class="eyebrow">Tài khoản dịch vụ công</span>
+    <h1>Đăng nhập công dân</h1>
+    <p>Truy cập hồ sơ và theo dõi tiến độ xử lý thủ tục mô phỏng.</p>
+  </div>
+</section>
+<main class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      <div class="portal-card p-4 p-md-5">
+        {% if message %}<div class="alert alert-danger">{{ message }}</div>{% endif %}
+        <form method="post" autocomplete="off">
+          <label class="form-label" for="username">Tên đăng nhập</label>
+          <input class="form-control mb-3" id="username" name="username" required>
+          <label class="form-label" for="password">Mật khẩu</label>
+          <input class="form-control mb-4" id="password" name="password" type="password" required>
+          <button class="btn btn-portal w-100" type="submit">Đăng nhập</button>
+        </form>
+        <p class="small text-secondary mt-3 mb-0">Hệ thống thử nghiệm không sử dụng tài khoản hay mật khẩu thật.</p>
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}

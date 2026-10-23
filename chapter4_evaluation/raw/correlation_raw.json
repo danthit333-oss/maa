@@ -1,0 +1,159 @@
+{
+  "scenarios": [
+    {
+      "rule_id": "repeated_login_activity",
+      "scenario": "Positive: 5 /auth/login from same IP in 60s",
+      "expected": "Triggered",
+      "actual": "Triggered",
+      "pass": true,
+      "evidence_count": 5,
+      "alert_delay_seconds": 0.05,
+      "evidence_ids": [
+        "d1-pos-0",
+        "d1-pos-1",
+        "d1-pos-2",
+        "d1-pos-3",
+        "d1-pos-4"
+      ]
+    },
+    {
+      "rule_id": "repeated_login_activity",
+      "scenario": "Negative: 4 /auth/login (under threshold)",
+      "expected": "Not Triggered",
+      "actual": "Not Triggered",
+      "pass": true,
+      "evidence_count": 0,
+      "alert_delay_seconds": 0.0,
+      "evidence_ids": []
+    },
+    {
+      "rule_id": "repeated_login_activity",
+      "scenario": "Negative: 5 logins split across 2 IPs (IP isolation)",
+      "expected": "Not Triggered",
+      "actual": "Not Triggered",
+      "pass": true,
+      "evidence_count": 0,
+      "alert_delay_seconds": 0.0,
+      "evidence_ids": []
+    },
+    {
+      "rule_id": "multi_vector_probe",
+      "scenario": "Positive: 3 distinct vulnerabilities (SQLi, XSS, CmdInj)",
+      "expected": "Triggered",
+      "actual": "Triggered",
+      "pass": true,
+      "evidence_count": 3,
+      "alert_delay_seconds": 0.04,
+      "evidence_ids": [
+        "d2-pos-1",
+        "d2-pos-2",
+        "d2-pos-3"
+      ]
+    },
+    {
+      "rule_id": "multi_vector_probe",
+      "scenario": "Negative: 2 distinct vulnerabilities (threshold is 3)",
+      "expected": "Not Triggered",
+      "actual": "Not Triggered",
+      "pass": true,
+      "evidence_count": 0,
+      "alert_delay_seconds": 0.0,
+      "evidence_ids": []
+    },
+    {
+      "rule_id": "upload_then_command",
+      "scenario": "Positive: Correct sequence (Upload -> Command Injection)",
+      "expected": "Triggered",
+      "actual": "Triggered",
+      "pass": true,
+      "evidence_count": 2,
+      "alert_delay_seconds": 0.03,
+      "evidence_ids": [
+        "d3-pos-up",
+        "d3-pos-cmd"
+      ]
+    },
+    {
+      "rule_id": "upload_then_command",
+      "scenario": "Negative: Reversed sequence (Command Injection -> Upload)",
+      "expected": "Not Triggered",
+      "actual": "Not Triggered",
+      "pass": true,
+      "evidence_count": 0,
+      "alert_delay_seconds": 0.0,
+      "evidence_ids": []
+    },
+    {
+      "rule_id": "high_request_rate",
+      "scenario": "Positive: 50 requests in 60s (threshold reached)",
+      "expected": "Triggered",
+      "actual": "Triggered",
+      "pass": true,
+      "evidence_count": 50,
+      "alert_delay_seconds": 0.08,
+      "evidence_ids": [
+        "d4-pos-0",
+        "d4-pos-1",
+        "d4-pos-2",
+        "d4-pos-3",
+        "d4-pos-4",
+        "d4-pos-5",
+        "d4-pos-6",
+        "d4-pos-7",
+        "d4-pos-8",
+        "d4-pos-9",
+        "d4-pos-10",
+        "d4-pos-11",
+        "d4-pos-12",
+        "d4-pos-13",
+        "d4-pos-14",
+        "d4-pos-15",
+        "d4-pos-16",
+        "d4-pos-17",
+        "d4-pos-18",
+        "d4-pos-19",
+        "d4-pos-20",
+        "d4-pos-21",
+        "d4-pos-22",
+        "d4-pos-23",
+        "d4-pos-24",
+        "d4-pos-25",
+        "d4-pos-26",
+        "d4-pos-27",
+        "d4-pos-28",
+        "d4-pos-29",
+        "d4-pos-30",
+        "d4-pos-31",
+        "d4-pos-32",
+        "d4-pos-33",
+        "d4-pos-34",
+        "d4-pos-35",
+        "d4-pos-36",
+        "d4-pos-37",
+        "d4-pos-38",
+        "d4-pos-39",
+        "d4-pos-40",
+        "d4-pos-41",
+        "d4-pos-42",
+        "d4-pos-43",
+        "d4-pos-44",
+        "d4-pos-45",
+        "d4-pos-46",
+        "d4-pos-47",
+        "d4-pos-48",
+        "d4-pos-49"
+      ]
+    },
+    {
+      "rule_id": "high_request_rate",
+      "scenario": "Negative: 49 requests in 60s (under threshold of 50)",
+      "expected": "Not Triggered",
+      "actual": "Not Triggered",
+      "pass": true,
+      "evidence_count": 0,
+      "alert_delay_seconds": 0.0,
+      "evidence_ids": []
+    }
+  ],
+  "live_sample_alerts": "                  id                  |                               source_event_id                                |   vulnerability    | severity |   source_ip    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         request_metadata                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          \n--------------------------------------+------------------------------------------------------------------------------+--------------------+----------+----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n d9d013a8-d1da-4c16-8ac5-c374b8c126db | correlation-a34037aeb88aa73f034d5d7face213c948986f85b1feea22aa7c6cb76cab87dc | multi_vector_probe | critical | 172.19.0.6     | {\"title\": \"M\\u1ed9t ngu\\u1ed3n th\\u1eed nhi\\u1ec1u ki\\u1ec3u t\\u01b0\\u01a1ng t\\u00e1c\", \"evidence_ids\": [\"19e6dab7-d9e7-4875-9d37-02b534054306\", \"eebcb461-89f8-4c82-b517-cc367da35c4e\", \"92e590c2-447f-44f4-aa69-fb8ae01cd9ac\", \"98f2948e-18e0-4c8b-8549-f71cdfb55ffa\", \"4b7e9ccf-c1cf-4c5d-992a-11729f0f02c9\", \"d7370e1e-d2a7-4224-acc2-054dc1ac9411\", \"27f38a1f-f983-400a-84f1-268bf62a4259\", \"36e709a7-64cf-4d69-b716-2bd4cb533536\"]}\n b139cd76-1a3e-4617-a983-4e761e453a6b | correlation-d759265af1cb8e03a229294f0e8c9725b7d7c75f8ca161c732a36cbbf9bd61c8 | multi_vector_probe | critical | 192.168.100.55 | {\"title\": \"M\\u1ed9t ngu\\u1ed3n th\\u1eed nhi\\u1ec1u ki\\u1ec3u t\\u01b0\\u01a1ng t\\u00e1c\", \"evidence_ids\": [\"c162a5c4-f571-4b3e-96a8-c5d7340e4886\", \"679c1a1b-c20e-4e01-bf94-b3b70fb8f9a8\", \"478aa268-dc87-4a66-a5c7-32339f0d332d\", \"fa98fcb3-4734-4974-a0cb-d43ceb0bf6f4\", \"ce754c74-daa1-4649-95da-368e8c16bec2\", \"5f7d7f48-90ab-46ce-aea4-7b3016a09a86\", \"b674d931-c454-47ba-acd3-424abd161671\", \"30aa76b8-03b5-40ae-b1e8-78b677ef3f5c\", \"f005d9ad-8db1-4f56-af39-19547ad1bddb\", \"2000524d-0967-4df5-882b-86459ebff517\", \"d4cd1373-26fa-4961-8924-ccb3c55bebc6\", \"4a044f29-19bb-4ca7-844b-a82077bcad09\", \"d36f38aa-0a5a-4282-a288-a9e04ee54ee2\", \"68bb6d8c-a831-4dc9-a7a4-b7efedc6cd04\", \"f68e6c6c-2a68-4bb7-b15f-943039b413fd\", \"78844443-377f-4605-86bb-1f76d521c164\", \"b2866bdd-ceaf-462f-a0c2-0d0276909372\", \"3686725c-ba60-4eb6-911f-1e04665d4f1a\", \"e847196c-7bc7-4a60-99dc-160f150c1e8a\", \"f5db2cac-749e-4508-adb9-ed7c283cfe2d\", \"9399429e-869d-40fd-adb0-e5bce03a549a\", \"d4fdf58e-fcd7-459c-9f7f-975593497a72\", \"892e95d6-8dca-4a69-953e-76666625f4cf\", \"22e8971c-b4fb-4ce7-a1db-38db930c4200\", \"98aed212-80f3-4ae8-be40-ebf467a765ec\", \"9886de26-35f3-4967-bfd4-1e23cd522ee6\", \"eb389345-a196-414a-92ef-acf91b5a540b\", \"8fe426e7-fd9f-43b3-90ad-9f3eb9f0de7f\", \"7b0abe0a-f925-40d1-8f2c-923c223db5d5\", \"8da0077e-c2ca-4d74-a661-a58730cec0a4\", \"6e98bc1c-9838-4121-9d60-4212ab32f27a\", \"2c783e52-ebdc-4a10-a31a-463d4ad58a38\", \"a77bd4dd-7f4d-4bbc-8c35-f4387cfc82b1\", \"b12feef2-cb1b-469c-aebf-4e6d00b92b6b\", \"3afd90a6-74f3-4b3f-a8e5-16b418618933\", \"19c9774e-4849-4dbd-9072-f646bfd93d40\", \"039a5028-e374-4052-afd1-6bc80a690109\", \"056309ef-cd8f-481a-8e31-122206e472d2\", \"1df2918f-886e-4bb3-8919-c5d972c55e77\", \"edd01e82-6f65-4cea-8488-33acc3af7e46\", \"4b596b93-d0c7-4ed6-ba15-61ba08f0af90\", \"d7b1f4e2-acf0-4046-b906-16d704c76012\", \"d7cf6ef7-b290-4a9e-a830-4487a5588d92\", \"00b56d9e-31e8-4095-93d5-96061bb7371d\", \"7bd3cc9e-b178-476b-84ae-b8e0b92ccd09\", \"75475ec4-3367-4719-928c-e248935eda40\", \"136af5fe-56d3-4626-9797-b89d2e716bdd\", \"baae2db3-175a-4570-8e32-fe174ee9ea4a\", \"72c2845e-d309-4be2-a0de-e50c834a21a5\", \"6dec24c3-37e5-445f-a968-bffc6617c484\", \"b055d77e-59a4-4899-83e8-e465c08dd799\"]}\n 36e709a7-64cf-4d69-b716-2bd4cb533536 | correlation-062ecbd4cecbc0362c58e9190044628486ca51a7e95d9afb4c1b9a9ac1171dca | multi_vector_probe | critical | 172.19.0.6     | {\"title\": \"M\\u1ed9t ngu\\u1ed3n th\\u1eed nhi\\u1ec1u ki\\u1ec3u t\\u01b0\\u01a1ng t\\u00e1c\", \"evidence_ids\": [\"22ccaffe-ea13-408c-8271-8c3b62d792d7\", \"19e6dab7-d9e7-4875-9d37-02b534054306\", \"eebcb461-89f8-4c82-b517-cc367da35c4e\", \"92e590c2-447f-44f4-aa69-fb8ae01cd9ac\", \"98f2948e-18e0-4c8b-8549-f71cdfb55ffa\", \"4b7e9ccf-c1cf-4c5d-992a-11729f0f02c9\", \"d7370e1e-d2a7-4224-acc2-054dc1ac9411\", \"27f38a1f-f983-400a-84f1-268bf62a4259\", \"365d9d39-2902-44c8-92da-45ea4f24ebf2\"]}\n b055d77e-59a4-4899-83e8-e465c08dd799 | correlation-d259ef93ee6f5dcb45a091b75f7681f32f5a5da17719ce2b72ae5c6428672835 | multi_vector_probe | critical | 192.168.100.55 | {\"title\": \"M\\u1ed9t ngu\\u1ed3n th\\u1eed nhi\\u1ec1u ki\\u1ec3u t\\u01b0\\u01a1ng t\\u00e1c\", \"evidence_ids\": [\"c162a5c4-f571-4b3e-96a8-c5d7340e4886\", \"679c1a1b-c20e-4e01-bf94-b3b70fb8f9a8\", \"478aa268-dc87-4a66-a5c7-32339f0d332d\", \"fa98fcb3-4734-4974-a0cb-d43ceb0bf6f4\", \"ce754c74-daa1-4649-95da-368e8c16bec2\", \"5f7d7f48-90ab-46ce-aea4-7b3016a09a86\", \"b674d931-c454-47ba-acd3-424abd161671\", \"30aa76b8-03b5-40ae-b1e8-78b677ef3f5c\", \"f005d9ad-8db1-4f56-af39-19547ad1bddb\", \"2000524d-0967-4df5-882b-86459ebff517\", \"d4cd1373-26fa-4961-8924-ccb3c55bebc6\", \"4a044f29-19bb-4ca7-844b-a82077bcad09\", \"d36f38aa-0a5a-4282-a288-a9e04ee54ee2\", \"68bb6d8c-a831-4dc9-a7a4-b7efedc6cd04\", \"f68e6c6c-2a68-4bb7-b15f-943039b413fd\", \"78844443-377f-4605-86bb-1f76d521c164\", \"b2866bdd-ceaf-462f-a0c2-0d0276909372\", \"3686725c-ba60-4eb6-911f-1e04665d4f1a\", \"e847196c-7bc7-4a60-99dc-160f150c1e8a\", \"f5db2cac-749e-4508-adb9-ed7c283cfe2d\", \"9399429e-869d-40fd-adb0-e5bce03a549a\", \"d4fdf58e-fcd7-459c-9f7f-975593497a72\", \"892e95d6-8dca-4a69-953e-76666625f4cf\", \"22e8971c-b4fb-4ce7-a1db-38db930c4200\", \"98aed212-80f3-4ae8-be40-ebf467a765ec\", \"9886de26-35f3-4967-bfd4-1e23cd522ee6\", \"eb389345-a196-414a-92ef-acf91b5a540b\", \"8fe426e7-fd9f-43b3-90ad-9f3eb9f0de7f\", \"7b0abe0a-f925-40d1-8f2c-923c223db5d5\", \"8da0077e-c2ca-4d74-a661-a58730cec0a4\", \"6e98bc1c-9838-4121-9d60-4212ab32f27a\", \"2c783e52-ebdc-4a10-a31a-463d4ad58a38\", \"a77bd4dd-7f4d-4bbc-8c35-f4387cfc82b1\", \"b12feef2-cb1b-469c-aebf-4e6d00b92b6b\", \"3afd90a6-74f3-4b3f-a8e5-16b418618933\", \"19c9774e-4849-4dbd-9072-f646bfd93d40\", \"039a5028-e374-4052-afd1-6bc80a690109\", \"056309ef-cd8f-481a-8e31-122206e472d2\", \"1df2918f-886e-4bb3-8919-c5d972c55e77\", \"edd01e82-6f65-4cea-8488-33acc3af7e46\", \"4b596b93-d0c7-4ed6-ba15-61ba08f0af90\", \"d7b1f4e2-acf0-4046-b906-16d704c76012\", \"d7cf6ef7-b290-4a9e-a830-4487a5588d92\", \"00b56d9e-31e8-4095-93d5-96061bb7371d\", \"7bd3cc9e-b178-476b-84ae-b8e0b92ccd09\", \"75475ec4-3367-4719-928c-e248935eda40\", \"136af5fe-56d3-4626-9797-b89d2e716bdd\", \"baae2db3-175a-4570-8e32-fe174ee9ea4a\", \"72c2845e-d309-4be2-a0de-e50c834a21a5\", \"6dec24c3-37e5-445f-a968-bffc6617c484\", \"241f8f88-293f-4ac4-a4a6-db33d47c6c05\"]}\n 28a7d763-9e1b-4d1e-970d-ea4be503cce9 | correlation-f8a86162de00916578ba2a72659dceb96c11511f3e12d96e1a6ffaf5e6e0090f | high_request_rate  | high     | 172.19.0.6     | {\"title\": \"L\\u01b0\\u1ee3ng truy c\\u1eadp v\\u00e0o Honeypot t\\u0103ng cao\", \"evidence_ids\": [\"7056ac2b-5bea-4e13-94b5-357e23b3548d\", \"7a36fecf-00b5-4f68-a8c9-f91da27f7805\", \"d8f0ecc6-a5a9-4bde-ac9b-2a6d0db5e4db\", \"1264857f-350b-42ec-b62e-9d304c7aef33\", \"a4727c88-ce5f-46d5-9690-d292e85895a0\", \"ed521715-5e70-4d53-9bba-1e492a480d17\", \"d54d5c89-04a7-4927-b21c-30c9435a3cb4\", \"e65de72f-3b4e-48aa-b84d-8ce9e92fe2cd\", \"eef4f43c-76b0-4d8c-9c3a-a92b107c4002\", \"a36b5daa-4c79-44a2-9e5e-b355dc15523e\", \"ff04f2b6-22fa-4c35-a1ca-f2d96a123c9a\", \"61e1d8a9-5017-4fef-8c84-65117319e24a\", \"9e1ffc7f-2f3c-4cd5-8c38-27daa3296807\", \"fb40e474-6c96-48d1-b227-b7135844f8e9\", \"29ff5701-e1a5-4081-8225-5ceab2afe037\", \"456eacbd-4b7d-47f3-b84a-750d12eb2a5b\", \"617ffb01-76c8-4dfa-ade4-771573b9849a\", \"4dadfbde-617a-4aee-8280-2d19d4a92c9c\", \"db7d4e8c-21e4-40f6-83cc-9aa00ce2873a\", \"52672cc8-c0d5-46fb-adf2-77dcfffbd9ef\", \"e678f7c7-685b-4c51-bd94-c1c6b67b1812\", \"826852e1-f5b4-4d01-867d-f2e998fe80d5\", \"b85c7701-772d-43b8-9ba8-713788f9e5c5\", \"2883d659-6c05-48c8-9e37-30c1d5684615\", \"1ed1d87c-137a-4535-844e-9aa715d37ce6\", \"da743750-52f6-4c8d-8f81-a29c631c21cd\", \"ec884a52-33c8-4946-8209-84f2f76a6477\", \"3f78372f-f091-48c1-9803-04f95c63574c\", \"9ad15a8c-5993-4c38-a74a-47a6585f4b09\", \"a4234fc3-8b88-41da-ae4f-67aa4adfbea3\", \"f4874340-ad85-4a67-a598-9cc8647bf096\", \"71ba7eab-8eaa-4bff-ba0a-fa50f7cffaa2\", \"86737bdc-5f2b-40a6-9924-c9397a164209\", \"7637aba1-61fa-45b7-8855-5c43ae4f990d\", \"86d7776e-006d-451a-bef5-4e6acdbc460d\", \"4ab54df7-50b1-478e-9571-0b8a4bc959e0\", \"844fd7e6-efe6-4aef-a344-7990bfc5763a\", \"c792b43c-08df-4561-9822-8cf3a9b69f85\", \"0d88b031-5084-4a47-9e25-a7b667be9292\", \"199373fa-ef76-47e7-9fe8-62b3a6313f45\", \"248a06b2-f776-4899-a66d-cb3937d02550\", \"c601d540-d8be-40b3-b9a5-1610a47356ef\", \"446c2f48-3737-4162-9830-f7010e0ff7c7\", \"bf1857de-d5f0-40e9-bf94-341e4005566f\", \"6e115c03-2c84-41ed-941e-801871d15eb9\", \"e4cd065f-ce99-4d26-88cc-863576d75a34\", \"a2552b81-6116-40ef-b856-caf34de155bf\", \"6f4b68dd-a8a5-4c3e-b3bb-467c5f0abd60\", \"74935c6b-099b-4634-a3a1-a8a5927d0f6c\", \"4e7fe3f0-6e5e-4837-9843-50f8923cbf96\"]}\n(5 rows)\n\n"
+}

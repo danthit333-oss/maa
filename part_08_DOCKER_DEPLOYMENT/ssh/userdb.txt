@@ -1,0 +1,5 @@
+# Demo-only Cowrie credentials. These do not grant access to the host or container.
+# Keep the final deny rules so arbitrary passwords cannot open the decoy shell.
+admin:x:admin123
+admin:x:!*
+*:x:!*

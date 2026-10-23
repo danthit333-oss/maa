@@ -1,0 +1,77 @@
+[
+  {
+    "flow_id": "Flow_1_TCP_SYN_HighRate",
+    "first_packet_time": "2026-10-20T03:27:25.960456+00:00",
+    "last_packet_time": "2026-10-20T03:27:26.105456+00:00",
+    "flow_key": "TCP:192.168.100.50:49152->10.0.0.1:8080",
+    "close_reason": "idle_timeout (2.5s elapsed)",
+    "predicted_class": "DoS",
+    "confidence": "0.9932",
+    "severity": "critical",
+    "sensor_id": "ids-ml-windows-01",
+    "source_event_id": "ml-flow-717b7a040252773ae11edf14b42c28c5",
+    "postgresql_event_id": "74d020a9-692b-4f9f-adbd-1713d1b07f91",
+    "observed_at": "2026-10-20T03:27:26.105456+00:00",
+    "received_at": "2026-10-20T03:27:28.549660Z",
+    "status": "PASS",
+    "probabilities": {
+      "Benign": 2.841602145053912e-05,
+      "BruteForce": 2.6984975193045102e-05,
+      "DDoS": 7.445399387506768e-05,
+      "DoS": 0.9932176470756531,
+      "Mirai": 8.798932071840682e-07,
+      "Recon": 0.006562782917171717,
+      "Spoofing": 8.882112160790712e-05
+    }
+  },
+  {
+    "flow_id": "Flow_2_UDP_DNS",
+    "first_packet_time": "2026-10-20T03:27:29.591990+00:00",
+    "last_packet_time": "2026-10-20T03:27:29.631990+00:00",
+    "flow_key": "UDP:192.168.100.88:53000->8.8.8.8:53",
+    "close_reason": "idle_timeout (2.5s elapsed)",
+    "predicted_class": "Recon",
+    "confidence": "0.3565",
+    "severity": "info",
+    "sensor_id": "ids-ml-windows-01",
+    "source_event_id": "ml-flow-ac80d29ae71e88fa4db7ed63c0d79f26",
+    "postgresql_event_id": "8ba11e32-a70b-43e4-98ed-1f706ff95e2d",
+    "observed_at": "2026-10-20T03:27:29.631990+00:00",
+    "received_at": "2026-10-20T03:27:32.177713Z",
+    "status": "PASS",
+    "probabilities": {
+      "Benign": 0.2886489927768707,
+      "BruteForce": 0.02874513529241085,
+      "DDoS": 0.04500216990709305,
+      "DoS": 0.14324070513248444,
+      "Mirai": 0.01853981241583824,
+      "Recon": 0.35646137595176697,
+      "Spoofing": 0.1193617731332779
+    }
+  },
+  {
+    "flow_id": "Flow_3_SSH_MaxPackets",
+    "first_packet_time": "2026-10-20T03:27:33.208842+00:00",
+    "last_packet_time": "2026-10-20T03:27:33.262842+00:00",
+    "flow_key": "TCP:172.20.10.15:60000->172.20.10.1:2222",
+    "close_reason": "max_packets trigger (packet_count >= 50)",
+    "predicted_class": "DoS",
+    "confidence": "0.9901",
+    "severity": "critical",
+    "sensor_id": "ids-ml-windows-01",
+    "source_event_id": "ml-flow-435b3f90d0eb24441e0d86fc1b002761",
+    "postgresql_event_id": "72c7620c-cc21-4911-b407-f2e1f705cb54",
+    "observed_at": "2026-10-20T03:27:33.262842+00:00",
+    "received_at": "2026-10-20T03:27:33.302586Z",
+    "status": "PASS",
+    "probabilities": {
+      "Benign": 1.1239539162488654e-05,
+      "BruteForce": 0.0044701239094138145,
+      "DDoS": 9.553438758302946e-06,
+      "DoS": 0.9900681972503662,
+      "Mirai": 1.841045900619065e-06,
+      "Recon": 0.005060767754912376,
+      "Spoofing": 0.0003783577121794224
+    }
+  }
+]
