@@ -1,0 +1,112 @@
+{
+  "dataset": "CICIoT2023",
+  "evaluation_scope": "Two-stage Validation on 27 files: (1) 7-Class Hyperparameter Candidate Selection, and (2) Binary Attack-vs-Benign Confidence Threshold Calibration, followed by Single-Shot Holdout Verification on 34 files",
+  "split_method": "File-level 3-way split (108 Sub-Train, 27 Validation, 34 Holdout)",
+  "sampling_method": "Evaluated under (A) Unweighted File-Stratified Reservoir (15,000 rows/file), (B) Horvitz-Thompson File-Size Weighted Reservoir (w_i = N_i / 15,000), and (C) Full Unsampled Streaming (8,052,938 Validation rows & 9,560,672 Holdout rows)",
+  "subtrain_rows": 308144,
+  "subtrain_class_counts": {
+    "DDoS": 50000,
+    "Recon": 50000,
+    "Mirai": 50000,
+    "Spoofing": 50000,
+    "Benign": 50000,
+    "DoS": 50000,
+    "BruteForce": 8144
+  },
+  "validation_total_raw_rows_read": 8057234,
+  "validation_total_clean_rows_valid": 8052938,
+  "validation_sampled_rows": 405000,
+  "validation_class_counts": {
+    "DDoS": 294803,
+    "DoS": 70535,
+    "Mirai": 22657,
+    "Benign": 9565,
+    "Spoofing": 4156,
+    "Recon": 3165,
+    "BruteForce": 119
+  },
+  "holdout_total_raw_rows_read": 9565631,
+  "holdout_total_clean_rows_valid": 9560672,
+  "holdout_sampled_rows": 510000,
+  "holdout_class_counts": {
+    "DDoS": 371419,
+    "DoS": 88750,
+    "Mirai": 28775,
+    "Benign": 11995,
+    "Spoofing": 5130,
+    "Recon": 3777,
+    "BruteForce": 154
+  },
+  "hyperparameter_search_candidates_count": 3,
+  "model": {
+    "model_name": "xgboost_subtrain_108files",
+    "model_file": "xgboost_subtrain_108files.ubj",
+    "model_path": "thesis_additional_evidence\\xgboost_teacher_feedback_v5\\xgboost_subtrain_108files.ubj",
+    "sha256": "b4a0637b84844377eb361c52b4c3e0ce2566627812faafd2fa905066002709f1",
+    "hyperparameters": {
+      "n_estimators": 300,
+      "max_depth": 10,
+      "learning_rate": 0.1,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "objective": "multi:softprob",
+      "eval_metric": "mlogloss",
+      "tree_method": "hist",
+      "n_jobs": -1,
+      "random_state": 42
+    },
+    "training_seconds": 60.59
+  },
+  "experimental_fpr_objective": "< 1.0% on Validation Set (Research-selected experimental target, not a universal mandatory SOC standard)",
+  "selected_optimal_threshold": 0.8,
+  "validation_at_070": {
+    "benign_fpr_pct": 1.7146,
+    "attack_precision_pct": 99.958,
+    "attack_recall_pct": 99.667,
+    "low_conf_rate_pct": 0.58
+  },
+  "validation_at_optimal": {
+    "benign_fpr_pct": 0.8155,
+    "attack_precision_pct": 99.98,
+    "attack_recall_pct": 99.586,
+    "low_conf_rate_pct": 0.82
+  },
+  "holdout_at_070": {
+    "benign_fpr_pct": 1.3922,
+    "attack_precision_pct": 99.966,
+    "attack_recall_pct": 99.67,
+    "low_conf_rate_pct": 0.57
+  },
+  "holdout_at_optimal": {
+    "benign_fpr_pct": 0.6336,
+    "attack_precision_pct": 99.985,
+    "attack_recall_pct": 99.6,
+    "low_conf_rate_pct": 0.8
+  },
+  "full_stream_validation_at_optimal": {
+    "benign_fpr_pct": 0.8251,
+    "attack_precision_pct": 99.98,
+    "attack_recall_pct": 99.576,
+    "low_conf_rate_pct": 0.82
+  },
+  "full_stream_holdout_at_optimal": {
+    "benign_fpr_pct": 0.8086,
+    "attack_precision_pct": 99.98,
+    "attack_recall_pct": 99.579,
+    "low_conf_rate_pct": 0.82
+  },
+  "disclaimers": [
+    "File-level split prevents file overlap but does not guarantee zero session-level leakage without raw PCAP session metadata.",
+    "Low-confidence sample rate represents the proportion of samples falling below the probability threshold; no secondary queueing pipeline is claimed to be deployed in runtime.",
+    "Threshold 0.80 is calibrated specifically for xgboost_subtrain_108files.ubj and must not be transferred to xgboost_original.ubj without independent calibration on that model."
+  ],
+  "runtime_seconds": 1034.08,
+  "selected_experimental_config_name": "Candidate_2_Selected_Experimental_Config",
+  "probability_score_definition": "maximum predicted class probability (uncalibrated multi:softprob argmax score; NOT post-hoc Platt/Isotonic calibrated)",
+  "validation_and_holdout_protocol": {
+    "step_1_validation_reservoir_selection": "Validation Reservoir (405,000 rows sampled across the 27 Validation files): used for initial hyperparameter comparison across the 3 candidate configurations and initial selection of threshold 0.80.",
+    "step_2_full_stream_validation_check": "Full-Stream Validation (all 8,052,938 valid rows of the exact same 27 Validation files): full-split evaluation on the same Validation split (contains the 405,000-row Reservoir as a subset, hence NOT statistically independent of the Reservoir) confirming Benign FPR = 0.8251% across the complete Validation split.",
+    "step_3_final_holdout_evaluation": "Final Holdout Evaluation Using Pre-Specified Thresholds (all 9,560,672 valid rows across the 34 independent Holdout files): threshold 0.80 was locked on Validation prior to Holdout evaluation; reference thresholds (0.0 Pure Argmax and 0.70 legacy baseline) are reported strictly for baseline comparison, with zero threshold tuning on Holdout.",
+    "threshold_transfer_restriction": "Threshold 0.80 applies strictly to xgboost_subtrain_108files.ubj and MUST NOT be transferred to xgboost_original.ubj."
+  }
+}

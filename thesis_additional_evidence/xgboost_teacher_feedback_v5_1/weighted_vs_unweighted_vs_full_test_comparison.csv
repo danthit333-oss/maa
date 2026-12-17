@@ -1,0 +1,11 @@
+Metric,XGBoost [File-Stratified Reservoir 680k],Random Forest [File-Stratified Reservoir 680k],XGBoost [File-Size Weighted w_i=N_i/k_i],Random Forest [File-Size Weighted w_i=N_i/k_i],"XGBoost [Full Unsampled 9,560,672 Rows]","Random Forest [Full Unsampled 9,560,672 Rows]"
+Accuracy (Độ chính xác - %),99.6463,99.3009,99.6469,99.2979,99.6397,99.3034
+Weighted F1 (F1 có trọng số - %),99.6489,99.3353,99.6494,99.3325,99.6425,99.337
+Macro Precision (Độ chuẩn xác trung bình - %),91.5704,92.0663,91.3592,92.0273,91.3203,91.9577
+Macro Recall (Độ thu hồi trung bình - %),92.1435,87.1302,91.9612,87.1777,91.9814,86.8329
+Macro F1 (F1 trung bình 7 lớp - %),91.8326,87.6626,91.6375,87.7099,91.6255,87.369
+Benign FPR (Tỷ lệ báo động giả trên Benign - %),6.0111,8.0547,6.0009,8.0816,6.1286,8.1159
+Training Time (Thời gian huấn luyện thực tế),98.73 s,31.49 s,98.73 s,31.49 s,98.73 s,31.49 s
+Batch Inference Time (680k mẫu / Toàn bộ 9.56M mẫu),6.15 s,1.84 s,6.15 s,1.84 s,80.94 s,26.91 s
+Batch Inference Time per Row (ms/dòng),0.0090 ms/dòng,0.0027 ms/dòng,0.0090 ms/dòng,0.0027 ms/dòng,0.0085 ms/dòng,0.0028 ms/dòng
+Evaluated Rows (Số dòng thực tế được đánh giá),680000,680000,"680,000 (weighted to 9,560,672)","680,000 (weighted to 9,560,672)",9560672,9560672

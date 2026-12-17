@@ -1,0 +1,12 @@
+Metric (Binary Attack vs Benign Scope),Validation [Unweighted Reservoir 405k],Holdout [Unweighted Reservoir 510k],Validation [File-Size Weighted],Holdout [File-Size Weighted],"Validation [Full Unsampled 8,052,938 Rows]","Holdout [Full Unsampled 9,560,672 Rows]"
+Total Valid Rows in Split,8052938.0,9560672.0,8052938,9560672,8052938.0,9560672.0
+Evaluated Sample Size,405000.0,510000.0,"405,000 (weighted)","510,000 (weighted)",8052938.0,9560672.0
+Pure Argmax Benign FPR (%),6.6074,5.9775,6.6918,6.0129,6.4654,6.384
+Threshold = 0.70 (Mốc cũ): Benign FPR (%),1.7146,1.3922,1.754,1.3795,1.7019,1.6403
+Threshold = 0.70 (Mốc cũ): Binary Attack Precision (%),99.958,99.966,99.957,99.967,99.959,99.96
+Threshold = 0.70 (Mốc cũ): Binary Attack Recall (%),99.667,99.67,99.671,99.671,99.657,99.658
+Locked Threshold = 0.80: Benign FPR (%),0.8155,0.6336,0.7894,0.6129,0.8251,0.8086
+Locked Threshold = 0.80: Binary Attack Precision (%),99.98,99.985,99.981,99.985,99.98,99.98
+Locked Threshold = 0.80: Binary Attack Recall (%),99.586,99.6,99.591,99.6,99.576,99.579
+Locked Threshold = 0.80: Binary Attack F1 (%),99.783,99.792,99.786,99.792,99.778,99.779
+Locked Threshold = 0.80: Low-confidence sample rate (%),0.82,0.8,0.82,0.8,0.82,0.82

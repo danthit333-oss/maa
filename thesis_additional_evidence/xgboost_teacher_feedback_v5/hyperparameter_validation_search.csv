@@ -1,0 +1,4 @@
+Candidate_Name,n_estimators,max_depth,learning_rate,SubTrain_Fit_Seconds,Val_Unweighted_Accuracy (%),Val_Unweighted_Weighted_F1 (%),Val_Unweighted_Macro_F1 (%),Val_Unweighted_Benign_FPR (%),Val_FileSizeWeighted_Accuracy (%),Val_FileSizeWeighted_Macro_F1 (%),Val_FileSizeWeighted_Benign_FPR (%),Selection_Status
+Candidate_1_Shallow,200,6,0.1,30.28,99.5677,99.5716,90.677,7.2974,99.5684,90.7786,7.3046,Rejected on Validation
+Candidate_2_Selected_Production_Config,300,10,0.1,60.59,99.6005,99.604,91.0733,6.6074,99.5993,91.1072,6.6911,SELECTED (Highest Validation Macro F1 & Accuracy)
+Candidate_3_Conservative_LR,300,8,0.05,57.32,99.5812,99.5849,90.9928,7.0047,99.5803,91.053,7.0647,Rejected on Validation

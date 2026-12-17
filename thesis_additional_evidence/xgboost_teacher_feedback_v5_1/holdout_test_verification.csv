@@ -1,0 +1,4 @@
+Evaluation Scope,Mode / Filter,Confidence Threshold,Binary Attack Precision (%),Binary Attack Recall (%),Binary Attack F1 (%),Benign FPR (%),Low-confidence sample rate (%),Alert Count
+Binary (Attack vs Benign),Pure Argmax (No Filter),0.0,99.856,99.901,99.879,5.9775,0.0,498230
+Binary (Attack vs Benign),Argmax + Threshold >= 0.70,0.7,99.966,99.67,99.818,1.3922,0.57,496531
+Binary (Attack vs Benign),Argmax + Threshold >= 0.80,0.8,99.985,99.6,99.792,0.6336,0.8,496091

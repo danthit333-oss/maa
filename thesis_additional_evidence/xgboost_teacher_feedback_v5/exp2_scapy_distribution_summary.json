@@ -1,0 +1,94 @@
+{
+  "model_used": {
+    "model_name": "xgboost_original",
+    "model_file": "xgboost_original.ubj",
+    "source_path": "part_01_AI_ML\\artifacts\\xgboost_original.ubj",
+    "evidence_copy_path": "thesis_additional_evidence\\xgboost_teacher_feedback_v5\\xgboost_original.ubj",
+    "sha256": "18d3ebbe66d1abf869f3a5d8d88b02955e7a437b73f460e3fa67b6ac2e30595c",
+    "hyperparameters": {
+      "n_estimators": 300,
+      "max_depth": 10,
+      "learning_rate": 0.1,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "tree_method": "hist",
+      "objective": "multi:softprob",
+      "random_state": 42
+    },
+    "training_rows": 610328
+  },
+  "pcap_verification": {
+    "capture_mode": "Offline PCAP Synthesis with Full Ethernet II Framing & FlowTable Canonical-Key Grouping Verification (Not Live-NIC Capture)",
+    "pcap_file": "lab_controlled_traffic.pcap",
+    "pcap_sha256": "59d3482c3ef5a3afe6090999944d3e4a1340cf9d35bbbdc35c6ce4d1b52d9096",
+    "total_packets": 1792,
+    "expected_unique_5tuple_flows": 144,
+    "flowtable_grouped_flows_count": 144,
+    "icmp_flows_unique_source_ips": "10.0.0.70 .. 10.0.0.94 (25 distinct 5-tuples)",
+    "timestamp_precision_s": 1e-06,
+    "allowed_timestamp_tolerance_s": 1e-06,
+    "max_observed_timestamp_error_s": 0.0,
+    "packets_matching_5tuple_and_len": 1792,
+    "packets_satisfying_header_plus_payload_eq_total": 1792,
+    "packets_satisfying_header_le_packet_length": 1792,
+    "flows_monotonic_timestamp": 144,
+    "flows_exact_46_feature_reconstruction": 144,
+    "max_feature_reconstruction_abs_diff": 0.0,
+    "llc_inspected_vs_hardcoded_max_prob_diff": 0.020961702,
+    "llc_inspected_vs_hardcoded_identical_labels_count": 144
+  },
+  "service_heuristic_audit": {
+    "udp_burst_dst_port": 12345,
+    "udp_burst_http_active_count": 0,
+    "flows_with_changed_service_flags_under_protocol_payload_check": 5,
+    "recon_scan_22_maa_port_heuristic_pred": "BruteForce",
+    "recon_scan_22_maa_port_heuristic_conf": 0.8538,
+    "recon_scan_22_protocol_payload_aware_pred": "Recon",
+    "recon_scan_22_protocol_payload_aware_conf": 0.6009
+  },
+  "ciciot2023_sampling": {
+    "method": "File-Stratified Vitter Reservoir Sampling (Equal Per-File Quota of 500 rows/file across all 135 train files) with Horvitz-Thompson File-Size Weights w_i = N_i / 500",
+    "files_count": 135,
+    "rows_per_file": 500,
+    "total_raw_rows_read": 37120948,
+    "total_clean_rows_valid": 37101078,
+    "total_sampled_rows": 67500
+  },
+  "psi_methodology_spec": {
+    "target_bins": 10,
+    "binning_strategy": "Reference deciles (0, 10, ..., 100th percentiles) computed on CICIoT2023 reference sample; duplicate edges collapsed via np.unique",
+    "boundary_handling": "Outer edges extended to (-inf, +inf) so 100% of target samples fall into valid bins",
+    "degeneracy_rule": "If >99.9% of reference samples equal 0.0 (e.g., Drate) or unique bins < 1, PSI is marked 'NOT ESTIMABLE (Degenerate Bins)' and evaluated via two-sample KS test",
+    "smoothing_constant_eps": 0.0001,
+    "formula": "p_i = (c_exp_i + eps)/(N_exp + K*eps); q_i = (c_act_i + eps)/(N_act + K*eps); PSI = sum((q_i - p_i) * ln(q_i / p_i))"
+  },
+  "taxonomy_counts": {
+    "Direct": 22,
+    "Approximated": 14,
+    "Transformed": 8,
+    "Unverified": 2
+  },
+  "scapy_inference_counts": {
+    "benign_http_total": 50,
+    "benign_http_predicted_spoofing": 50,
+    "benign_http_confidence": 0.4243,
+    "benign_http_below_070": 50,
+    "syn_scan_total": 14,
+    "syn_scan_predicted_recon": 13,
+    "syn_scan_recon_below_070": 13,
+    "syn_scan_port22_predicted_bruteforce": 1,
+    "syn_scan_port22_confidence": 0.8538,
+    "icmp_probe_total": 25,
+    "icmp_probe_predicted_recon": 25,
+    "icmp_probe_predicted_ddos": 0,
+    "icmp_probe_below_070": 25,
+    "icmp_probe_confidence": 0.529,
+    "ssh_banner_total": 25,
+    "ssh_banner_predicted_bruteforce": 25,
+    "ssh_banner_confidence": 0.8239,
+    "udp_burst_total": 30,
+    "udp_burst_predicted_dos": 30,
+    "udp_burst_confidence": 0.9961
+  },
+  "runtime_seconds": 466.24
+}

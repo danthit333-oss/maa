@@ -1,0 +1,19 @@
+scenario,ground_truth,predicted_label,flow_count,mean_confidence,min_confidence,max_confidence,passes_070_count
+Benign HTTP Web Interaction,Benign,Spoofing,50,0.4243,0.4243,0.4243,0
+ICMP Echo Probe,Recon,Recon,25,0.529,0.529,0.529,0
+SYN Port Scan port 110,Recon,Recon,1,0.6009,0.6009,0.6009,0
+SYN Port Scan port 143,Recon,Recon,1,0.6009,0.6009,0.6009,0
+SYN Port Scan port 21,Recon,Recon,1,0.6009,0.6009,0.6009,0
+SYN Port Scan port 22,Recon,BruteForce,1,0.8538,0.8538,0.8538,1
+SYN Port Scan port 23,Recon,Recon,1,0.6009,0.6009,0.6009,0
+SYN Port Scan port 3306,Recon,Recon,1,0.6009,0.6009,0.6009,0
+SYN Port Scan port 443,Recon,Recon,1,0.387,0.387,0.387,0
+SYN Port Scan port 5432,Recon,Recon,1,0.6009,0.6009,0.6009,0
+SYN Port Scan port 6379,Recon,Recon,1,0.6009,0.6009,0.6009,0
+SYN Port Scan port 80,Recon,Recon,1,0.4618,0.4618,0.4618,0
+SYN Port Scan port 8080,Recon,Recon,1,0.4618,0.4618,0.4618,0
+SYN Port Scan port 8090,Recon,Recon,1,0.6009,0.6009,0.6009,0
+SYN Port Scan port 8180,Recon,Recon,1,0.6009,0.6009,0.6009,0
+SYN Port Scan port 9200,Recon,Recon,1,0.6009,0.6009,0.6009,0
+Simulated SSH Banner Exchange,SSH_Banner_Exchange,BruteForce,25,0.8239,0.8239,0.8239,25
+UDP Burst,DoS,DoS,30,0.9961,0.9961,0.9961,30

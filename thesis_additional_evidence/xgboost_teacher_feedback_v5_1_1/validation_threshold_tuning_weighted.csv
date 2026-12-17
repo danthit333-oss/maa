@@ -1,0 +1,12 @@
+Evaluation Scope,Mode / Filter,Confidence Threshold,Binary Attack Precision (%),Binary Attack Recall (%),Binary Attack F1 (%),Benign FPR (%),Low-confidence sample rate (%),Alert Count
+Binary (Attack vs Benign) - Weighted,Pure Argmax (No Filter),0.0,99.838,99.9,99.869,6.6918,0.0,7866918
+Binary (Attack vs Benign) - Weighted,Argmax + Threshold >= 0.50,0.5,99.883,99.832,99.857,4.8172,0.16,7857993
+Binary (Attack vs Benign) - Weighted,Argmax + Threshold >= 0.55,0.55,99.905,99.779,99.842,3.9125,0.28,7852112
+Binary (Attack vs Benign) - Weighted,Argmax + Threshold >= 0.60,0.6,99.924,99.74,99.832,3.113,0.38,7847520
+Binary (Attack vs Benign) - Weighted,Argmax + Threshold >= 0.65,0.65,99.942,99.703,99.823,2.3676,0.48,7843219
+Binary (Attack vs Benign) - Weighted,Argmax + Threshold >= 0.70,0.7,99.957,99.671,99.814,1.754,0.58,7839514
+Binary (Attack vs Benign) - Weighted,Argmax + Threshold >= 0.75,0.75,99.973,99.636,99.804,1.1104,0.69,7835577
+Binary (Attack vs Benign) - Weighted,Argmax + Threshold >= 0.80,0.8,99.981,99.591,99.786,0.7894,0.82,7831432
+Binary (Attack vs Benign) - Weighted,Argmax + Threshold >= 0.85,0.85,99.99,99.554,99.771,0.4185,0.96,7827771
+Binary (Attack vs Benign) - Weighted,Argmax + Threshold >= 0.90,0.9,99.995,99.512,99.753,0.2169,1.12,7824063
+Binary (Attack vs Benign) - Weighted,Argmax + Threshold >= 0.95,0.95,99.997,99.459,99.728,0.1056,1.35,7819729
