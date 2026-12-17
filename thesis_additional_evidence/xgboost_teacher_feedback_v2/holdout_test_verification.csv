@@ -1,0 +1,3 @@
+Mode / Filter,Confidence Threshold,Attack Precision (%),Attack Recall (%),Attack F1 (%),Benign FPR (%),Deferred / Low-Confidence (%),Alert Count
+Pure Argmax (No Filter),0.0,99.849,99.898,99.873,6.2737,0.0,503942
+Argmax + Threshold >= 0.70,0.7,99.962,99.66,99.81,1.5808,0.58,502172

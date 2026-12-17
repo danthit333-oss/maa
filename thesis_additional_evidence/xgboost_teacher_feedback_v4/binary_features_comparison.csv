@@ -1,0 +1,27 @@
+Category,Field,Metric_Type,CICIoT2023_Value,Lab_Scapy_Value,Delta
+Binary Protocol Indicator (0/1),HTTP,Presence Percentage (%),4.83,56.94,52.11
+Binary Protocol Indicator (0/1),HTTPS,Presence Percentage (%),5.6,0.69,-4.91
+Binary Protocol Indicator (0/1),DNS,Presence Percentage (%),0.01,0.0,-0.01
+Binary Protocol Indicator (0/1),Telnet,Presence Percentage (%),0.0,0.69,0.69
+Binary Protocol Indicator (0/1),SMTP,Presence Percentage (%),0.0,0.0,0.0
+Binary Protocol Indicator (0/1),SSH,Presence Percentage (%),0.0,18.06,18.05
+Binary Protocol Indicator (0/1),IRC,Presence Percentage (%),0.0,0.0,0.0
+Binary Protocol Indicator (0/1),TCP,Presence Percentage (%),57.35,61.81,4.46
+Binary Protocol Indicator (0/1),UDP,Presence Percentage (%),21.23,20.83,-0.39
+Binary Protocol Indicator (0/1),DHCP,Presence Percentage (%),0.0,0.0,0.0
+Binary Protocol Indicator (0/1),ARP,Presence Percentage (%),0.01,0.0,-0.01
+Binary Protocol Indicator (0/1),ICMP,Presence Percentage (%),16.34,17.36,1.02
+Binary Protocol Indicator (0/1),IPv,Presence Percentage (%),99.99,100.0,0.01
+Binary Protocol Indicator (0/1),LLC,Presence Percentage (%),99.99,100.0,0.01
+Binary TCP Flag Indicator (0/1),fin_flag_number,Presence Percentage (%),8.66,34.72,26.06
+Binary TCP Flag Indicator (0/1),syn_flag_number,Presence Percentage (%),20.56,61.81,41.25
+Binary TCP Flag Indicator (0/1),rst_flag_number,Presence Percentage (%),9.03,27.08,18.06
+Binary TCP Flag Indicator (0/1),psh_flag_number,Presence Percentage (%),8.86,52.08,43.22
+Binary TCP Flag Indicator (0/1),ack_flag_number,Presence Percentage (%),12.43,61.81,49.38
+Binary TCP Flag Indicator (0/1),ece_flag_number,Presence Percentage (%),0.0,0.0,-0.0
+Binary TCP Flag Indicator (0/1),cwr_flag_number,Presence Percentage (%),0.0,0.0,-0.0
+Multi-valued TCP Flag Count,ack_count,Mean Packet Count,0.09,2.88,2.78
+Multi-valued TCP Flag Count,syn_count,Mean Packet Count,0.33,1.24,0.91
+Multi-valued TCP Flag Count,fin_count,Mean Packet Count,0.1,0.69,0.6
+Multi-valued TCP Flag Count,urg_count,Mean Packet Count,6.45,0.0,-6.45
+Multi-valued TCP Flag Count,rst_count,Mean Packet Count,39.2,0.27,-38.93

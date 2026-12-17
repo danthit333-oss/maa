@@ -1,0 +1,12 @@
+Mode / Filter,Confidence Threshold,Attack Precision (%),Attack Recall (%),Attack F1 (%),Benign FPR (%),Low-confidence sample rate (%),Alert Count
+Pure Argmax (No Filter),0.0,99.839,99.899,99.869,6.7979,0.0,395838
+Argmax + Threshold >= 0.50,0.5,99.884,99.82,99.852,4.883,0.17,395347
+Argmax + Threshold >= 0.55,0.55,99.906,99.768,99.837,3.9574,0.28,395056
+Argmax + Threshold >= 0.60,0.6,99.925,99.728,99.827,3.1383,0.38,394820
+Argmax + Threshold >= 0.65,0.65,99.942,99.69,99.816,2.4468,0.48,394605
+Argmax + Threshold >= 0.70,0.7,99.956,99.653,99.804,1.8404,0.59,394401
+Argmax + Threshold >= 0.75,0.75,99.969,99.613,99.79,1.3191,0.71,394192
+Argmax + Threshold >= 0.80,0.8,99.977,99.565,99.771,0.9681,0.84,393972
+Argmax + Threshold >= 0.85,0.85,99.988,99.525,99.756,0.5213,0.98,393770
+Argmax + Threshold >= 0.90,0.9,99.992,99.489,99.74,0.3191,1.14,393608
+Argmax + Threshold >= 0.95,0.95,99.998,99.431,99.714,0.0851,1.37,393356

@@ -1,0 +1,12 @@
+Feature,Taxonomy Classification,CICIoT2023 Median,CICIoT2023 IQR,Lab Scapy Median,Lab Scapy IQR,KS Statistic,KS p-value,PSI,Shift Assessment,Detailed Notes
+flow_duration,Khớp sau chuyển đổi (Micro-giây sang giây),0.0,0.1084,0.09,0.08,0.5733,2.5036e-45,3.4113,"Lệch phân phối mạnh (Significant shift, PSI >= 0.25)",Khớp sau chuyển đổi (Micro-giây sang giây)
+Rate,Xấp xỉ (Số gói / duration hữu hạn),15.5478,115.0107,77.7779,422.2286,0.7025,7.5156e-72,11.0125,"Lệch phân phối mạnh (Significant shift, PSI >= 0.25)",Xấp xỉ (Số gói / duration hữu hạn)
+Srate,Xấp xỉ (Số gói forward / duration),15.5478,115.0107,44.4445,205.5587,0.6602,3.8971e-62,9.2584,"Lệch phân phối mạnh (Significant shift, PSI >= 0.25)",Xấp xỉ (Số gói forward / duration)
+Drate,Xấp xỉ (Số gói reverse / duration),0.0,0.0,33.3334,80.0001,0.7917,6.1463e-97,NOT ESTIMABLE (Degenerate Bins),Phân phối nền 99.99% bằng 0 trong khi thực tế có luồng 2 chiều (KS=1.0),CICIoT2023 có 67492/67500 dòng bằng 0 (99.99%). Không tính được PSI do phân phối suy biến.
+Magnitue,Khớp sau chuyển đổi (Công thức sqrt(AVG+AVG)),10.3923,0.3964,11.4642,1.6663,0.4084,3.1812e-22,11.1963,"Lệch phân phối mạnh (Significant shift, PSI >= 0.25)",Khớp sau chuyển đổi (Công thức sqrt(AVG+AVG))
+Radius,Khớp trực tiếp (sqrt(2)*Std),0.0,0.5059,16.0208,68.8091,0.4158,4.6477e-23,1.6259,"Lệch phân phối mạnh (Significant shift, PSI >= 0.25)",Khớp trực tiếp (sqrt(2)*Std)
+Covariance,Xấp xỉ (Hiệp phương sai độ dài & IAT),0.0,1.3337,0.0,1.9868,0.3472,5.1247e-16,3.684,"Lệch phân phối mạnh (Significant shift, PSI >= 0.25)",Xấp xỉ (Hiệp phương sai độ dài & IAT)
+Variance,Xấp xỉ (Phương sai chuẩn hóa theo AVG),0.0,0.08,0.0557,0.5482,0.2817,1.3250e-10,1.647,"Lệch phân phối mạnh (Significant shift, PSI >= 0.25)",Xấp xỉ (Phương sai chuẩn hóa theo AVG)
+Weight,Xấp xỉ (Trọng số tích luồng),141.55,0.0,28.0,22.0,0.7915,6.7955e-97,3.9645,"Lệch phân phối mạnh (Significant shift, PSI >= 0.25)",Xấp xỉ (Trọng số tích luồng)
+Duration,Chưa xác minh hoàn toàn ngữ nghĩa (TTL trung bình),64.0,0.0,64.0,0.0,0.1965,2.3960e-05,0.1043,"Biến động vừa (Moderate shift, 0.1 <= PSI < 0.25)","KS=0.1965 (p=2.3960e-05), PSI=0.1043. PSI thấp do TTL đa số là 64, nhưng KS phát hiện khác biệt vi phân phối."
+Tot_size,Chưa xác minh hoàn toàn ngữ nghĩa (Kích thước gói trung bình),54.0,4.06,65.7143,17.7143,0.4062,5.5011e-22,10.5114,"Lệch phân phối mạnh (Significant shift, PSI >= 0.25)",Chưa xác minh hoàn toàn ngữ nghĩa (Kích thước gói trung bình)

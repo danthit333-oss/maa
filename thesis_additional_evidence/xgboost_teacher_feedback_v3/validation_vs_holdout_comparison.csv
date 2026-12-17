@@ -1,0 +1,10 @@
+Metric,Validation Set (27 tệp - Hiệu chỉnh),Holdout Test Set (34 tệp - Kiểm định độc lập)
+Evaluated Samples (Số mẫu đánh giá),405000.0,510000.0
+Pure Argmax Benign FPR (%),6.7979,6.5652
+Threshold = 0.70 (Mốc cũ): Benign FPR (%),1.8404,1.6584
+Threshold = 0.70 (Mốc cũ): Attack Precision (%),99.956,99.961
+Threshold = 0.70 (Mốc cũ): Attack Recall (%),99.653,99.675
+Optimal Threshold = 0.80 (Đạt mục tiêu <1%): Benign FPR (%),0.9681,0.8805
+Optimal Threshold = 0.80: Attack Precision (%),99.977,99.979
+Optimal Threshold = 0.80: Attack Recall (%),99.565,99.594
+Optimal Threshold = 0.80: Low-confidence sample rate (%),0.84,0.81

@@ -1,0 +1,20 @@
+Binary Feature,CICIoT2023 Occurrence (%),Lab Traffic Occurrence (%),Delta (%)
+HTTP,5.04,56.94,51.9
+HTTPS,5.42,0.69,-4.73
+DNS,0.02,0.0,-0.02
+Telnet,0.0,0.69,0.69
+SMTP,0.0,0.0,0.0
+SSH,0.0,18.06,18.05
+IRC,0.0,0.0,0.0
+TCP,57.26,61.81,4.55
+UDP,21.02,20.83,-0.19
+DHCP,0.0,0.0,0.0
+ARP,0.01,0.0,-0.01
+ICMP,16.67,17.36,0.7
+IPv,99.99,100.0,0.01
+LLC,99.99,100.0,0.01
+fin_flag_number,8.4,34.72,26.32
+syn_flag_number,20.75,61.81,41.06
+rst_flag_number,8.78,27.08,18.31
+psh_flag_number,9.05,52.08,43.03
+ack_flag_number,12.59,61.81,49.21

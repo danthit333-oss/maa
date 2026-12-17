@@ -1,0 +1,8 @@
+,Benign,DDoS,DoS,Recon,BruteForce,Spoofing,Mirai
+Benign,22433,0,0,786,31,694,0
+DDoS,1,740307,175,91,0,14,11
+DoS,0,30,176243,4,0,8,1
+Recon,371,0,0,7057,21,277,0
+BruteForce,11,0,0,41,194,33,0
+Spoofing,546,0,0,531,22,9563,0
+Mirai,0,1,1,2,0,0,57622

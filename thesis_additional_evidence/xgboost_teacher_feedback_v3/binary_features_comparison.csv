@@ -1,0 +1,27 @@
+Category,Field,CICIoT2023 %,Lab Scapy %,Delta %,CICIoT2023 Mean Count,Lab Scapy Mean Count,Delta
+Binary Protocol Indicator (0/1),HTTP,4.88,56.94,52.06,,,
+Binary Protocol Indicator (0/1),HTTPS,5.52,0.69,-4.83,,,
+Binary Protocol Indicator (0/1),DNS,0.01,0.0,-0.01,,,
+Binary Protocol Indicator (0/1),Telnet,0.0,0.69,0.69,,,
+Binary Protocol Indicator (0/1),SMTP,0.0,0.0,0.0,,,
+Binary Protocol Indicator (0/1),SSH,0.01,18.06,18.05,,,
+Binary Protocol Indicator (0/1),IRC,0.0,0.0,0.0,,,
+Binary Protocol Indicator (0/1),TCP,57.17,61.81,4.64,,,
+Binary Protocol Indicator (0/1),UDP,21.36,20.83,-0.52,,,
+Binary Protocol Indicator (0/1),DHCP,0.0,0.0,0.0,,,
+Binary Protocol Indicator (0/1),ARP,0.01,0.0,-0.01,,,
+Binary Protocol Indicator (0/1),ICMP,16.45,17.36,0.91,,,
+Binary Protocol Indicator (0/1),IPv,99.99,100.0,0.01,,,
+Binary Protocol Indicator (0/1),LLC,99.99,100.0,0.01,,,
+Binary TCP Flag Indicator (0/1),fin_flag_number,8.79,34.72,25.94,,,
+Binary TCP Flag Indicator (0/1),syn_flag_number,20.64,61.81,41.17,,,
+Binary TCP Flag Indicator (0/1),rst_flag_number,9.18,27.08,17.9,,,
+Binary TCP Flag Indicator (0/1),psh_flag_number,8.7,52.08,43.38,,,
+Binary TCP Flag Indicator (0/1),ack_flag_number,12.17,61.81,49.64,,,
+Binary TCP Flag Indicator (0/1),ece_flag_number,0.0,0.0,0.0,,,
+Binary TCP Flag Indicator (0/1),cwr_flag_number,0.0,0.0,0.0,,,
+Multi-valued TCP Flag Count,ack_count,,,,0.09,2.88,2.78
+Multi-valued TCP Flag Count,syn_count,,,,0.33,1.24,0.91
+Multi-valued TCP Flag Count,fin_count,,,,0.1,0.69,0.59
+Multi-valued TCP Flag Count,urg_count,,,,5.8,0.0,-5.8
+Multi-valued TCP Flag Count,rst_count,,,,36.63,0.27,-36.36

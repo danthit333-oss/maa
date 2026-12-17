@@ -1,0 +1,39 @@
+{
+  "dataset": "CICIoT2023",
+  "split_method": "File-level 3-way split (108 Sub-Train, 27 Validation, 34 Holdout)",
+  "subtrain_class_counts": {
+    "DDoS": 50000,
+    "Recon": 50000,
+    "Mirai": 50000,
+    "Spoofing": 50000,
+    "Benign": 50000,
+    "DoS": 50000,
+    "BruteForce": 8144
+  },
+  "validation_class_counts": {
+    "DDoS": 295150,
+    "DoS": 69908,
+    "Mirai": 23020,
+    "Benign": 9400,
+    "Spoofing": 4304,
+    "Recon": 3104,
+    "BruteForce": 114
+  },
+  "holdout_class_counts": {
+    "DDoS": 371701,
+    "DoS": 88534,
+    "Mirai": 28881,
+    "Benign": 11698,
+    "Spoofing": 5180,
+    "Recon": 3866,
+    "BruteForce": 140
+  },
+  "model": "XGBoost experimental trained on 108 Sub-Train files",
+  "model_file": "xgboost_subtrain_108files.ubj",
+  "sha256": "b4a0637b84844377eb361c52b4c3e0ce2566627812faafd2fa905066002709f1",
+  "fpr_target": "< 1.0%",
+  "selected_optimal_threshold": 0.8,
+  "threshold_0.70_val_fpr": 1.8404,
+  "threshold_0.80_val_fpr": 0.9681,
+  "disclaimer": "File-level split prevents file overlap but does not guarantee zero data leakage across network sessions or device hardware due to lack of raw session metadata."
+}

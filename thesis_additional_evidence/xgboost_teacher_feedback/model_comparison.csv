@@ -1,0 +1,10 @@
+metric,XGBoost (Original),Random Forest (Baseline)
+Accuracy,99.6411,99.2795
+Weighted F1,99.6438,99.314
+Macro Precision,91.342,91.6359
+Macro Recall,91.9358,87.4147
+Macro F1,91.6139,87.9044
+Benign False Positive Rate (FPR),6.1023,8.3442
+Training Time (s),113.36,29.92
+Inference Latency (ms/row),0.0149,0.0027
+Evaluated Test Rows,9560672.0,615792.0

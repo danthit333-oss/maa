@@ -1,0 +1,7 @@
+Metric,Validation Set (27 tệp - Quá trình hiệu chỉnh),Holdout Test Set (34 tệp - Kiểm định độc lập)
+Evaluated Samples (Số mẫu đánh giá),427256.0,515841.0
+Attack Precision (%),99.959,99.962
+Attack Recall (%),99.643,99.66
+Attack F1-Score (%),99.801,99.81
+Benign FPR (%),1.6766,1.5808
+Deferred Rate (% Luồng hoãn/không chắc chắn),0.58,0.58

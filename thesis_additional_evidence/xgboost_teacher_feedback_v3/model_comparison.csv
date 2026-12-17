@@ -1,0 +1,11 @@
+Metric,XGBoost (Huấn luyện lại trên cùng tập mẫu),Random Forest Baseline
+Accuracy (Độ chính xác),99.629,99.2976
+Weighted F1 (F1 có trọng số),99.6312,99.3306
+Macro Precision (Độ chuẩn xác trung bình),91.0797,92.0557
+Macro Recall (Độ thu hồi trung bình),91.6086,86.7543
+Macro F1 (F1 trung bình các lớp),91.3271,87.3649
+Benign FPR (Tỷ lệ báo động giả trên Benign),6.3239,8.5689
+Training Time (Thời gian huấn luyện thực tế),91.81 s,32.55 s
+Inference Time Total (Tổng thời gian suy luận thuần),5.43 s,1.66 s
+Inference Latency (Độ trễ suy luận thuần),0.0080 ms/dòng,0.0024 ms/dòng
+Evaluated Test Rows (Số mẫu test đại diện từ 34 tệp),680000,680000

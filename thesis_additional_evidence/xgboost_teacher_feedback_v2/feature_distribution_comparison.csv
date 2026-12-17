@@ -1,0 +1,12 @@
+Feature,CICIoT2023 Median,CICIoT2023 IQR,Lab Scapy Median,Lab Scapy IQR,KS Statistic,KS p-value,PSI,Shift Assessment
+flow_duration,0.0,0.1031,0.072,0.066,0.5782,3.43e-46,3.4113,"Lech phan phoi manh (Significant shift, PSI >= 0.25)"
+Rate,15.9625,117.4168,97.2222,402.7843,0.7015,1.30e-71,11.0125,"Lech phan phoi manh (Significant shift, PSI >= 0.25)"
+Srate,15.9625,117.4168,55.5555,207.2683,0.6589,7.13e-62,10.9222,"Lech phan phoi manh (Significant shift, PSI >= 0.25)"
+Drate,0.0,0.0,41.6667,208.3366,1.0,0.00e+00,NOT ESTIMABLE (Degenerate Bins),"Phan phoi nen >99.99% bang 0 trong khi thuc te co luong 2 chieu (Significant shift, KS=1.0)"
+Magnitue,10.3923,0.3957,11.7595,1.9615,0.4144,6.79e-23,10.5549,"Lech phan phoi manh (Significant shift, PSI >= 0.25)"
+Radius,0.0,0.4569,16.0208,78.5418,0.4173,3.14e-23,1.6152,"Lech phan phoi manh (Significant shift, PSI >= 0.25)"
+Covariance,0.0,1.0542,0.0,2.7021,0.2261,5.97e-07,2.6963,"Lech phan phoi manh (Significant shift, PSI >= 0.25)"
+Variance,0.0,0.07,0.0557,0.6452,0.2844,8.49e-11,1.6737,"Lech phan phoi manh (Significant shift, PSI >= 0.25)"
+Weight,141.55,0.0,28.0,22.0,0.7916,6.43e-97,3.9856,"Lech phan phoi manh (Significant shift, PSI >= 0.25)"
+Duration,64.0,0.0,64.0,0.0,0.1958,2.59e-05,0.081,"On dinh (No shift, PSI < 0.1)"
+Tot_size,54.0,4.06,69.1429,21.1429,0.414,7.51e-23,10.5986,"Lech phan phoi manh (Significant shift, PSI >= 0.25)"

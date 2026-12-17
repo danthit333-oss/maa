@@ -1,0 +1,12 @@
+Feature,CICIoT2023 Median,CICIoT2023 IQR,Lab Traffic Median,Lab Traffic IQR,KS Statistic,KS p-value,PSI,Shift Assessment
+flow_duration,0.0,0.102,0.09,0.084,0.577,5.58e-46,3.4113,Significant shift (lech phan phoi manh)
+Rate,15.8399,113.6832,77.7779,422.2286,0.701,1.75e-71,11.0125,Significant shift (lech phan phoi manh)
+Srate,15.8399,113.6832,44.4445,205.5587,0.6584,9.27e-62,10.9217,Significant shift (lech phan phoi manh)
+Drate,0.0,0.0,33.3334,216.6699,1.0,0.00e+00,0.0,No shift (on dinh)
+Magnitue,10.3923,0.3965,11.808,2.01,0.5868,1.04e-47,11.6157,Significant shift (lech phan phoi manh)
+Radius,0.0,0.4904,16.0208,82.1904,0.4178,2.76e-23,1.62,Significant shift (lech phan phoi manh)
+Covariance,0.0,1.2788,0.0,2.5431,0.3472,5.12e-16,3.6834,Significant shift (lech phan phoi manh)
+Variance,0.0,0.08,0.0557,0.695,0.2857,6.71e-11,1.6237,Significant shift (lech phan phoi manh)
+Weight,141.55,0.0,28.0,22.0,0.7915,6.83e-97,3.9529,Significant shift (lech phan phoi manh)
+Duration,64.0,0.0,64.0,0.0,0.1965,2.40e-05,0.1157,Moderate shift (bien dong vua)
+Tot_size,54.0,4.06,69.7143,21.7143,0.5855,1.78e-47,10.8488,Significant shift (lech phan phoi manh)

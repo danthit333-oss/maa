@@ -1,0 +1,20 @@
+Binary Feature,CICIoT2023 Frequency (%),Lab Scapy Frequency (%),Delta (%)
+HTTP,4.82,56.94,52.13
+HTTPS,5.6,0.69,-4.91
+DNS,0.01,0.0,-0.01
+Telnet,0.0,0.69,0.69
+SMTP,0.0,0.0,0.0
+SSH,0.01,18.06,18.05
+IRC,0.0,0.0,0.0
+TCP,57.68,61.81,4.13
+UDP,21.19,20.83,-0.35
+DHCP,0.0,0.0,0.0
+ARP,0.01,0.0,-0.01
+ICMP,16.35,17.36,1.01
+IPv,99.99,100.0,0.01
+LLC,99.99,100.0,0.01
+fin_flag_number,8.8,34.72,25.93
+syn_flag_number,20.9,61.81,40.9
+rst_flag_number,9.21,27.08,17.87
+psh_flag_number,8.61,52.08,43.47
+ack_flag_number,12.19,61.81,49.61

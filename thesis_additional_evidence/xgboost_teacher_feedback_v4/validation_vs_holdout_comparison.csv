@@ -1,0 +1,12 @@
+Metric (Binary Attack vs Benign Scope),Validation Set (27 tệp - Hiệu chỉnh),Holdout Test Set (34 tệp - Kiểm định độc lập)
+Total Valid Rows Read Across Split Files,8052938.0,9560672.0
+Evaluated Reservoir Sample Size,405000.0,510000.0
+Pure Argmax Benign FPR (%),6.6074,5.9775
+Threshold = 0.70 (Mốc cũ): Benign FPR (%),1.7146,1.3922
+Threshold = 0.70 (Mốc cũ): Binary Attack Precision (%),99.958,99.966
+Threshold = 0.70 (Mốc cũ): Binary Attack Recall (%),99.667,99.67
+Locked Threshold = 0.80: Benign FPR (%),0.8155,0.6336
+Locked Threshold = 0.80: Binary Attack Precision (%),99.98,99.985
+Locked Threshold = 0.80: Binary Attack Recall (%),99.586,99.6
+Locked Threshold = 0.80: Binary Attack F1 (%),99.783,99.792
+Locked Threshold = 0.80: Low-confidence sample rate (%),0.82,0.8
