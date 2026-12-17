@@ -1,0 +1,145 @@
+flow_id,scenario,llc_inspected_val,pred_with_inspected_llc,max_prob_with_inspected_llc,llc_live_sensor_hardcoded_val,pred_with_hardcoded_llc,max_prob_with_hardcoded_llc,abs_max_prob_diff,label_identical
+benign_http_01,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_02,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_03,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_04,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_05,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_06,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_07,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_08,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_09,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_10,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_11,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_12,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_13,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_14,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_15,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_16,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_17,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_18,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_19,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_20,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_21,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_22,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_23,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_24,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_25,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_26,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_27,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_28,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_29,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_30,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_31,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_32,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_33,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_34,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_35,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_36,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_37,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_38,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_39,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_40,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_41,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_42,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_43,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_44,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_45,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_46,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_47,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_48,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_49,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+benign_http_50,Benign HTTP Web Interaction,0.0,Spoofing,0.424276,1.0,Spoofing,0.410708,0.013567239,True
+recon_scan_21,SYN Port Scan port 21,0.0,Recon,0.600922,1.0,Recon,0.620144,0.019222856,True
+recon_scan_22,SYN Port Scan port 22,0.0,BruteForce,0.853809,1.0,BruteForce,0.847307,0.006501794,True
+recon_scan_23,SYN Port Scan port 23,0.0,Recon,0.600922,1.0,Recon,0.620144,0.019222856,True
+recon_scan_80,SYN Port Scan port 80,0.0,Recon,0.461761,1.0,Recon,0.482198,0.020437688,True
+recon_scan_110,SYN Port Scan port 110,0.0,Recon,0.600922,1.0,Recon,0.620144,0.019222856,True
+recon_scan_143,SYN Port Scan port 143,0.0,Recon,0.600922,1.0,Recon,0.620144,0.019222856,True
+recon_scan_443,SYN Port Scan port 443,0.0,Recon,0.387019,1.0,Recon,0.407077,0.020057827,True
+recon_scan_3306,SYN Port Scan port 3306,0.0,Recon,0.600922,1.0,Recon,0.620144,0.019222856,True
+recon_scan_5432,SYN Port Scan port 5432,0.0,Recon,0.600922,1.0,Recon,0.620144,0.019222856,True
+recon_scan_6379,SYN Port Scan port 6379,0.0,Recon,0.600922,1.0,Recon,0.620144,0.019222856,True
+recon_scan_8080,SYN Port Scan port 8080,0.0,Recon,0.461761,1.0,Recon,0.482198,0.020437688,True
+recon_scan_8180,SYN Port Scan port 8180,0.0,Recon,0.600922,1.0,Recon,0.620144,0.019222856,True
+recon_scan_8090,SYN Port Scan port 8090,0.0,Recon,0.600922,1.0,Recon,0.620144,0.019222856,True
+recon_scan_9200,SYN Port Scan port 9200,0.0,Recon,0.600922,1.0,Recon,0.620144,0.019222856,True
+dos_udp_burst_01,UDP Burst,0.0,DoS,0.996077,1.0,DoS,0.996071,5.901e-06,True
+dos_udp_burst_02,UDP Burst,0.0,DoS,0.996077,1.0,DoS,0.996071,5.901e-06,True
+dos_udp_burst_03,UDP Burst,0.0,DoS,0.996077,1.0,DoS,0.996071,5.901e-06,True
+dos_udp_burst_04,UDP Burst,0.0,DoS,0.996077,1.0,DoS,0.996071,5.901e-06,True
+dos_udp_burst_05,UDP Burst,0.0,DoS,0.996077,1.0,DoS,0.996071,5.901e-06,True
+dos_udp_burst_06,UDP Burst,0.0,DoS,0.996077,1.0,DoS,0.996071,5.901e-06,True
+dos_udp_burst_07,UDP Burst,0.0,DoS,0.996077,1.0,DoS,0.996071,5.901e-06,True
+dos_udp_burst_08,UDP Burst,0.0,DoS,0.996077,1.0,DoS,0.996071,5.901e-06,True
+dos_udp_burst_09,UDP Burst,0.0,DoS,0.996077,1.0,DoS,0.996071,5.901e-06,True
+dos_udp_burst_10,UDP Burst,0.0,DoS,0.996077,1.0,DoS,0.996071,5.901e-06,True
+dos_udp_burst_11,UDP Burst,0.0,DoS,0.996077,1.0,DoS,0.996071,5.901e-06,True
+dos_udp_burst_12,UDP Burst,0.0,DoS,0.996077,1.0,DoS,0.996071,5.901e-06,True
+dos_udp_burst_13,UDP Burst,0.0,DoS,0.996077,1.0,DoS,0.996071,5.901e-06,True
+dos_udp_burst_14,UDP Burst,0.0,DoS,0.996077,1.0,DoS,0.996071,5.901e-06,True
+dos_udp_burst_15,UDP Burst,0.0,DoS,0.996077,1.0,DoS,0.996071,5.901e-06,True
+dos_udp_burst_16,UDP Burst,0.0,DoS,0.996077,1.0,DoS,0.996071,5.901e-06,True
+dos_udp_burst_17,UDP Burst,0.0,DoS,0.996077,1.0,DoS,0.996071,5.901e-06,True
+dos_udp_burst_18,UDP Burst,0.0,DoS,0.996077,1.0,DoS,0.996071,5.901e-06,True
+dos_udp_burst_19,UDP Burst,0.0,DoS,0.996077,1.0,DoS,0.996071,5.901e-06,True
+dos_udp_burst_20,UDP Burst,0.0,DoS,0.996077,1.0,DoS,0.996071,5.901e-06,True
+dos_udp_burst_21,UDP Burst,0.0,DoS,0.996077,1.0,DoS,0.996071,5.901e-06,True
+dos_udp_burst_22,UDP Burst,0.0,DoS,0.996077,1.0,DoS,0.996071,5.901e-06,True
+dos_udp_burst_23,UDP Burst,0.0,DoS,0.996077,1.0,DoS,0.996071,5.901e-06,True
+dos_udp_burst_24,UDP Burst,0.0,DoS,0.996077,1.0,DoS,0.996071,5.901e-06,True
+dos_udp_burst_25,UDP Burst,0.0,DoS,0.996077,1.0,DoS,0.996071,5.901e-06,True
+dos_udp_burst_26,UDP Burst,0.0,DoS,0.996077,1.0,DoS,0.996071,5.901e-06,True
+dos_udp_burst_27,UDP Burst,0.0,DoS,0.996077,1.0,DoS,0.996071,5.901e-06,True
+dos_udp_burst_28,UDP Burst,0.0,DoS,0.996077,1.0,DoS,0.996071,5.901e-06,True
+dos_udp_burst_29,UDP Burst,0.0,DoS,0.996077,1.0,DoS,0.996071,5.901e-06,True
+dos_udp_burst_30,UDP Burst,0.0,DoS,0.996077,1.0,DoS,0.996071,5.901e-06,True
+icmp_ping_01,ICMP Echo Probe,0.0,Recon,0.529004,1.0,Recon,0.549966,0.020961702,True
+icmp_ping_02,ICMP Echo Probe,0.0,Recon,0.529004,1.0,Recon,0.549966,0.020961702,True
+icmp_ping_03,ICMP Echo Probe,0.0,Recon,0.529004,1.0,Recon,0.549966,0.020961702,True
+icmp_ping_04,ICMP Echo Probe,0.0,Recon,0.529004,1.0,Recon,0.549966,0.020961702,True
+icmp_ping_05,ICMP Echo Probe,0.0,Recon,0.529004,1.0,Recon,0.549966,0.020961702,True
+icmp_ping_06,ICMP Echo Probe,0.0,Recon,0.529004,1.0,Recon,0.549966,0.020961702,True
+icmp_ping_07,ICMP Echo Probe,0.0,Recon,0.529004,1.0,Recon,0.549966,0.020961702,True
+icmp_ping_08,ICMP Echo Probe,0.0,Recon,0.529004,1.0,Recon,0.549966,0.020961702,True
+icmp_ping_09,ICMP Echo Probe,0.0,Recon,0.529004,1.0,Recon,0.549966,0.020961702,True
+icmp_ping_10,ICMP Echo Probe,0.0,Recon,0.529004,1.0,Recon,0.549966,0.020961702,True
+icmp_ping_11,ICMP Echo Probe,0.0,Recon,0.529004,1.0,Recon,0.549966,0.020961702,True
+icmp_ping_12,ICMP Echo Probe,0.0,Recon,0.529004,1.0,Recon,0.549966,0.020961702,True
+icmp_ping_13,ICMP Echo Probe,0.0,Recon,0.529004,1.0,Recon,0.549966,0.020961702,True
+icmp_ping_14,ICMP Echo Probe,0.0,Recon,0.529004,1.0,Recon,0.549966,0.020961702,True
+icmp_ping_15,ICMP Echo Probe,0.0,Recon,0.529004,1.0,Recon,0.549966,0.020961702,True
+icmp_ping_16,ICMP Echo Probe,0.0,Recon,0.529004,1.0,Recon,0.549966,0.020961702,True
+icmp_ping_17,ICMP Echo Probe,0.0,Recon,0.529004,1.0,Recon,0.549966,0.020961702,True
+icmp_ping_18,ICMP Echo Probe,0.0,Recon,0.529004,1.0,Recon,0.549966,0.020961702,True
+icmp_ping_19,ICMP Echo Probe,0.0,Recon,0.529004,1.0,Recon,0.549966,0.020961702,True
+icmp_ping_20,ICMP Echo Probe,0.0,Recon,0.529004,1.0,Recon,0.549966,0.020961702,True
+icmp_ping_21,ICMP Echo Probe,0.0,Recon,0.529004,1.0,Recon,0.549966,0.020961702,True
+icmp_ping_22,ICMP Echo Probe,0.0,Recon,0.529004,1.0,Recon,0.549966,0.020961702,True
+icmp_ping_23,ICMP Echo Probe,0.0,Recon,0.529004,1.0,Recon,0.549966,0.020961702,True
+icmp_ping_24,ICMP Echo Probe,0.0,Recon,0.529004,1.0,Recon,0.549966,0.020961702,True
+icmp_ping_25,ICMP Echo Probe,0.0,Recon,0.529004,1.0,Recon,0.549966,0.020961702,True
+ssh_banner_01,Simulated SSH Banner Exchange,0.0,BruteForce,0.823871,1.0,BruteForce,0.813373,0.010497928,True
+ssh_banner_02,Simulated SSH Banner Exchange,0.0,BruteForce,0.823871,1.0,BruteForce,0.813373,0.010497928,True
+ssh_banner_03,Simulated SSH Banner Exchange,0.0,BruteForce,0.823871,1.0,BruteForce,0.813373,0.010497928,True
+ssh_banner_04,Simulated SSH Banner Exchange,0.0,BruteForce,0.823871,1.0,BruteForce,0.813373,0.010497928,True
+ssh_banner_05,Simulated SSH Banner Exchange,0.0,BruteForce,0.823871,1.0,BruteForce,0.813373,0.010497928,True
+ssh_banner_06,Simulated SSH Banner Exchange,0.0,BruteForce,0.823871,1.0,BruteForce,0.813373,0.010497928,True
+ssh_banner_07,Simulated SSH Banner Exchange,0.0,BruteForce,0.823871,1.0,BruteForce,0.813373,0.010497928,True
+ssh_banner_08,Simulated SSH Banner Exchange,0.0,BruteForce,0.823871,1.0,BruteForce,0.813373,0.010497928,True
+ssh_banner_09,Simulated SSH Banner Exchange,0.0,BruteForce,0.823871,1.0,BruteForce,0.813373,0.010497928,True
+ssh_banner_10,Simulated SSH Banner Exchange,0.0,BruteForce,0.823871,1.0,BruteForce,0.813373,0.010497928,True
+ssh_banner_11,Simulated SSH Banner Exchange,0.0,BruteForce,0.823871,1.0,BruteForce,0.813373,0.010497928,True
+ssh_banner_12,Simulated SSH Banner Exchange,0.0,BruteForce,0.823871,1.0,BruteForce,0.813373,0.010497928,True
+ssh_banner_13,Simulated SSH Banner Exchange,0.0,BruteForce,0.823871,1.0,BruteForce,0.813373,0.010497928,True
+ssh_banner_14,Simulated SSH Banner Exchange,0.0,BruteForce,0.823871,1.0,BruteForce,0.813373,0.010497928,True
+ssh_banner_15,Simulated SSH Banner Exchange,0.0,BruteForce,0.823871,1.0,BruteForce,0.813373,0.010497928,True
+ssh_banner_16,Simulated SSH Banner Exchange,0.0,BruteForce,0.823871,1.0,BruteForce,0.813373,0.010497928,True
+ssh_banner_17,Simulated SSH Banner Exchange,0.0,BruteForce,0.823871,1.0,BruteForce,0.813373,0.010497928,True
+ssh_banner_18,Simulated SSH Banner Exchange,0.0,BruteForce,0.823871,1.0,BruteForce,0.813373,0.010497928,True
+ssh_banner_19,Simulated SSH Banner Exchange,0.0,BruteForce,0.823871,1.0,BruteForce,0.813373,0.010497928,True
+ssh_banner_20,Simulated SSH Banner Exchange,0.0,BruteForce,0.823871,1.0,BruteForce,0.813373,0.010497928,True
+ssh_banner_21,Simulated SSH Banner Exchange,0.0,BruteForce,0.823871,1.0,BruteForce,0.813373,0.010497928,True
+ssh_banner_22,Simulated SSH Banner Exchange,0.0,BruteForce,0.823871,1.0,BruteForce,0.813373,0.010497928,True
+ssh_banner_23,Simulated SSH Banner Exchange,0.0,BruteForce,0.823871,1.0,BruteForce,0.813373,0.010497928,True
+ssh_banner_24,Simulated SSH Banner Exchange,0.0,BruteForce,0.823871,1.0,BruteForce,0.813373,0.010497928,True
+ssh_banner_25,Simulated SSH Banner Exchange,0.0,BruteForce,0.823871,1.0,BruteForce,0.813373,0.010497928,True

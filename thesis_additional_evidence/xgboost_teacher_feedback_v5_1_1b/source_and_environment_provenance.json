@@ -1,0 +1,146 @@
+{
+  "git_repository": {
+    "commit_sha": "1000533e24907079afeb8ac2463ea31f70231264",
+    "branch": "main",
+    "working_tree_clean": false,
+    "working_tree_status_entry_count": 25,
+    "working_tree_status_sample": [
+      "?? GOI_THU_THAP_BANG_CHUNG_MAA/",
+      "?? SUMMARY_FINAL_EVIDENCE.md",
+      "?? SUMMARY_RUNTIME_MAA.md",
+      "?? SUMMARY_RUNTIME_MAA_FOLLOWUP.md",
+      "?? THU_THAP_BANG_CHUNG_MAA.ps1",
+      "?? final_architecture_evidence_20261102.zip",
+      "?? final_architecture_evidence_20261102/",
+      "?? maa_architecture_evidence_20261102_142108/",
+      "?? maa_architecture_evidence_20261102_142146.zip",
+      "?? maa_architecture_evidence_20261102_142146/",
+      "?? maa_architecture_evidence_20261102_142406.zip",
+      "?? maa_architecture_evidence_20261102_142406/",
+      "?? maa_architecture_evidence_20261102_145735.zip",
+      "?? maa_architecture_evidence_20261102_145735/",
+      "?? thesis_additional_evidence/XGBOOST_TEACHER_FEEDBACK_EVIDENCE.zip",
+      "?? thesis_additional_evidence/XGBOOST_TEACHER_FEEDBACK_EVIDENCE_V2.zip",
+      "?? thesis_additional_evidence/XGBOOST_TEACHER_FEEDBACK_EVIDENCE_V3.zip",
+      "?? thesis_additional_evidence/XGBOOST_TEACHER_FEEDBACK_EVIDENCE_V4.zip",
+      "?? thesis_additional_evidence/XGBOOST_TEACHER_FEEDBACK_EVIDENCE_V5.zip",
+      "?? thesis_additional_evidence/xgboost_teacher_feedback/",
+      "?? thesis_additional_evidence/xgboost_teacher_feedback_v2/",
+      "?? thesis_additional_evidence/xgboost_teacher_feedback_v3/",
+      "?? thesis_additional_evidence/xgboost_teacher_feedback_v4/",
+      "?? thesis_additional_evidence/xgboost_teacher_feedback_v5/",
+      "?? thesis_additional_evidence/xgboost_teacher_feedback_v5_1/"
+    ],
+    "working_tree_note": "Working tree contains untracked/modified audit evidence directories (thesis_additional_evidence/*); core MAA source modules are verified via exact file SHA256 hashes in maa_source_files_sha256.csv."
+  },
+  "runtime_environment": {
+    "os_platform": "Windows-10-10.0.26200-SP0",
+    "python_version": "3.11.15 (main, Jun 11 2026, 04:59:07) [MSC v.1944 64 bit (AMD64)]",
+    "xgboost_version": "3.2.0",
+    "scikit_learn_version": "1.9.0",
+    "scapy_version": "2.7.0",
+    "numpy_version": "2.4.6",
+    "pandas_version": "3.0.5",
+    "scipy_version": "1.17.1",
+    "joblib_version": "1.5.3",
+    "matplotlib_version": "3.11.1"
+  },
+  "raw_dataset_provenance": {
+    "dataset_name": "CICIoT2023",
+    "raw_directory": "part_01_AI_ML/data/raw",
+    "csv_file_count": 169,
+    "total_size_bytes": 13754161509,
+    "total_size_gb": 12.81,
+    "per_file_sha256_manifest_csv": "ciciot2023_raw_169_files_sha256.csv",
+    "combined_169_files_index_sha256": "aaba015e1f375de4828f143545dd9e858efcd1bf08b832f753025593c5f886da"
+  },
+  "reproducibility_scope_disclaimer": "1. The standalone ZIP archive (XGBOOST_TEACHER_FEEDBACK_EVIDENCE_V5_1_1A.zip / XGBOOST_TEACHER_FEEDBACK_EVIDENCE_V5_1_1B.zip) allows direct inspection and verification of all packaged results, confusion matrices, audit CSV/JSON tables, PCAP files, and trained model binaries (.ubj/.joblib). 2. Reproducing the Header_Length ablation (header_length_ablation_icmp_25flows.csv) requires the V4 feature CSV (lab_144_flows_features_v4.csv), which is now bundled directly inside xgboost_teacher_feedback_v5_1_1a/ (and xgboost_teacher_feedback_v5_1_1b/) and verified in ARTIFACTS_MANIFEST_SHA256.csv. 3. Re-running the full training and 9,560,672-row streaming pipeline from scratch requires the external MAA repository modules (9 Python source files + 2 JSON metadata/artifact files = 11 entries in maa_source_files_sha256.csv) and the raw CICIoT2023 dataset (169 CSV files, 13.754 GB, indexed in ciciot2023_raw_169_files_sha256.csv).",
+  "imported_maa_entries_summary": "9 Python source files + 2 JSON metadata/artifact files = 11 entries",
+  "imported_maa_source_and_metadata_entries": [
+    {
+      "repository_relative_path": "part_01_AI_ML/src/data/cleaner.py",
+      "entry_type": "Python_Source_File",
+      "size_bytes": 2840,
+      "sha256": "5c7336113893a3ebd2f23bb419734ac213dd9222cdd144d9375ebb9540c7ef03",
+      "included_in_standalone_zip": false
+    },
+    {
+      "repository_relative_path": "part_01_AI_ML/src/data/labels.py",
+      "entry_type": "Python_Source_File",
+      "size_bytes": 2452,
+      "sha256": "d54cb78e8152a2a8b4456ee78dccc63423f9ab4302a93d0ef9cc37907be429e1",
+      "included_in_standalone_zip": false
+    },
+    {
+      "repository_relative_path": "part_01_AI_ML/src/data/loader.py",
+      "entry_type": "Python_Source_File",
+      "size_bytes": 2014,
+      "sha256": "00b9b59b9051f7edba58d13cfa79d1312959c852ab2ccfbc1e9f83e1a8534306",
+      "included_in_standalone_zip": false
+    },
+    {
+      "repository_relative_path": "part_01_AI_ML/src/data/sampler.py",
+      "entry_type": "Python_Source_File",
+      "size_bytes": 2904,
+      "sha256": "916cea06c7160777b3ad8a2934a1c13b648c4ff299ab63262efad9bb67e237e0",
+      "included_in_standalone_zip": false
+    },
+    {
+      "repository_relative_path": "part_01_AI_ML/src/models/evaluate.py",
+      "entry_type": "Python_Source_File",
+      "size_bytes": 5033,
+      "sha256": "4deb979885a18af44711a339c4e52501bddf28bb49879ff92b4a9da634270482",
+      "included_in_standalone_zip": false
+    },
+    {
+      "repository_relative_path": "part_01_AI_ML/src/models/train.py",
+      "entry_type": "Python_Source_File",
+      "size_bytes": 8578,
+      "sha256": "eab818fc2b61fb0f8d5c3ba5219c427eaa510d5c011b55aa6088dae6c60680b1",
+      "included_in_standalone_zip": false
+    },
+    {
+      "repository_relative_path": "part_01_AI_ML/artifacts/manifest.json",
+      "entry_type": "JSON_Metadata_Artifact",
+      "size_bytes": 1198,
+      "sha256": "fa46aad46d48bdcb08e6a2233d54fb224def0ca3cad7302ecaee3489b6627d2d",
+      "included_in_standalone_zip": true
+    },
+    {
+      "repository_relative_path": "part_01_AI_ML/report/run_metadata.json",
+      "entry_type": "JSON_Metadata_Artifact",
+      "size_bytes": 14161,
+      "sha256": "97f53d0e9d35a743af40a1c5a1cd2117cfe16348076d6fe34cdf14d8fb55f6dc",
+      "included_in_standalone_zip": true
+    },
+    {
+      "repository_relative_path": "part_05_IDS_ML_DETECTION/ids_bridge/features.py",
+      "entry_type": "Python_Source_File",
+      "size_bytes": 1617,
+      "sha256": "b82a25ee13aeb50d69f7fd26138fdecca941afcdf442b6811039c1374d0dd96d",
+      "included_in_standalone_zip": false
+    },
+    {
+      "repository_relative_path": "part_05_IDS_ML_DETECTION/ids_bridge/flow_features.py",
+      "entry_type": "Python_Source_File",
+      "size_bytes": 10088,
+      "sha256": "170446a5b7b850ed6cf7f8fd0c595520d5398370f06359be1f43d399860ab64b",
+      "included_in_standalone_zip": false
+    },
+    {
+      "repository_relative_path": "part_05_IDS_ML_DETECTION/ids_bridge/live_sensor.py",
+      "entry_type": "Python_Source_File",
+      "size_bytes": 12285,
+      "sha256": "66d655f714aec02728c2c230c9af75e58b3bb5ff56b39c29959141c77942526d",
+      "included_in_standalone_zip": false
+    }
+  ],
+  "v4_ablation_input_dependency": {
+    "file_name": "lab_144_flows_features_v4.csv",
+    "origin_path": "thesis_additional_evidence/xgboost_teacher_feedback_v4/lab_144_flows_features.csv",
+    "bundled_in_v5_1_1a": true,
+    "bundled_in_v5_1_1b": true,
+    "size_bytes": 54413,
+    "sha256": "0c28088acc5f1bf8dc238d5ddcbadb4df8e846f6ec5032d275dc98caf0ca02c5"
+  }
+}
