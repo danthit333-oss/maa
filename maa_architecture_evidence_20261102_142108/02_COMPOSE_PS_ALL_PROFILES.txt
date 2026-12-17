@@ -1,0 +1,12 @@
+﻿docker.exe : unknown shorthand flag: 'f' in -f
+At D:\A\A_5chai\honey_pot\THU_THAP_BANG_CHUNG_MAA.ps1:39 char:46
++ ... Text "02_COMPOSE_PS_ALL_PROFILES.txt" { & docker @composeArgs ps -a }
++                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (unknown shorthand flag: 'f' in -f:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+Usage:  docker [OPTIONS] COMMAND [ARG...]
+
+Run 'docker --help' for more information
+

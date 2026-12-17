@@ -1,0 +1,708 @@
+name: honeypot-research
+
+services:
+  redis:
+    image: redis:7.4-alpine
+    command:
+      - /bin/sh
+      - -ec
+      - exec redis-server --appendonly yes --requirepass "$$(cat /run/secrets/redis_password)"
+    secrets: [REDACTED_SECRET]
+    volumes: [redis_data:/data]
+    networks: [control]
+    healthcheck:
+      test: [REDACTED_SECRET]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: honeypot
+      POSTGRES_USER: honeypot
+      POSTGRES_PASSWORD_FILE: [REDACTED_SECRET]
+    secrets: [REDACTED_SECRET]
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks: [data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U honeypot -d honeypot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+
+  part3-api:
+    image: honeypot-research-part3-api:latest
+    build:
+      context: ../part_03_API_LOGGING
+    environment:
+      PART3_ENVIRONMENT: production
+      PART3_ROOT_PATH: /api-docs
+      PART3_POSTGRES_PASSWORD_FILE: [REDACTED_SECRET]
+      PART3_INGEST_API_KEY_FILE: [REDACTED_SECRET]
+      PART3_ANALYST_API_KEY_FILE: [REDACTED_SECRET]
+      PART3_REDIS_PASSWORD_FILE: [REDACTED_SECRET]
+      PART3_OIDC_ISSUER: http://127.0.0.1:8180/realms/honeypot
+      PART3_OIDC_JWKS_URL: http://keycloak:8080/realms/honeypot/protocol/openid-connect/certs
+      PART3_OIDC_AUDIENCE: honeypot-dashboard
+      PART3_OIDC_REQUIRED_ROLE: honeypot-analyst
+      PART3_OIDC_READ_ROLES: honeypot-viewer,honeypot-analyst,honeypot-operator,honeypot-admin
+      PART3_OIDC_EXPORT_ROLES: report-export,honeypot-analyst,honeypot-operator,honeypot-admin
+      PART3_CORS_ORIGINS: http://127.0.0.1:8088
+    secrets: [REDACTED_SECRET]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks: [control, data]
+    healthcheck:
+      test: ["CMD", "uv", "run", "--no-sync", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/healthz', timeout=2)"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+
+  part2-web:
+    build:
+      context: ../part_02_WEB_HONEYPOT
+    environment:
+      HONEYPOT_HOST: 0.0.0.0
+      HONEYPOT_PORT: 8080
+      HONEYPOT_ADMIN_USER: observer
+      HONEYPOT_ADMIN_PASSWORD_FILE: [REDACTED_SECRET]
+      HONEYPOT_SECRET_KEY: [REDACTED_SECRET]
+      HONEYPOT_TRUST_PROXY_HEADERS: "true"
+    secrets: [REDACTED_SECRET]
+    volumes:
+      - part2_runtime:/app/runtime
+    networks: [lure]
+    healthcheck:
+      test: ["CMD", "uv", "run", "--no-sync", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=2)"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+
+  lan-web-edge:
+    image: owasp/modsecurity-crs:nginx-alpine
+    environment:
+      # Move the image's packaged default vhost away from the dedicated lure listener.
+      PORT: 8888
+    ports:
+      - "0.0.0.0:8080:8080"
+    volumes:
+      - ../part_07_SECURITY_HARDENING/nginx/nginx.conf:/etc/nginx/templates/nginx.conf.template:ro
+      - ../part_07_SECURITY_HARDENING/nginx/conf.d/lan-honeypot.conf:/etc/nginx/conf.d/honeypot.conf:ro
+    depends_on:
+      part2-web:
+        condition: service_healthy
+    networks: [lan_ingress, lure]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1:8080/healthz >/dev/null"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, SETGID, SETUID]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+
+  part2-forwarder:
+    image: honeypot-research-part3-api:latest
+    command:
+      - /bin/sh
+      - -ec
+      - >-
+        export PART3_INGEST_API_KEY="$$(cat /run/secrets/part3_ingest_api_key)";
+        uv run --no-sync python -m scripts.forward_part2
+        --database /part2/honeypot.sqlite3 --api-url http://part3-api:8090
+        --sensor-id web-honeypot-01 --follow --interval 2
+    secrets: [REDACTED_SECRET]
+    volumes:
+      - part2_runtime:/part2:ro
+    depends_on:
+      part2-web:
+        condition: service_healthy
+      part3-api:
+        condition: service_healthy
+    networks: [lure, control]
+    healthcheck:
+      test: ["CMD-SHELL", "test -r /part2/honeypot.sqlite3 && kill -0 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 8
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+
+  cowrie:
+    image: cowrie/cowrie:${COWRIE_VERSION:-latest}
+    environment:
+      COWRIE_HONEYPOT_SENSOR_NAME: ssh-honeypot-01
+      COWRIE_HONEYPOT_HOSTNAME: portal-gateway
+      COWRIE_TELNET_ENABLED: "no"
+    volumes:
+      - cowrie_state:/cowrie/cowrie-git/var
+      - ./ssh/userdb.txt:/cowrie/cowrie-git/etc/userdb.txt:ro
+    networks: [lure]
+    healthcheck:
+      # Check the container process without opening an SSH session and polluting Cowrie logs.
+      test: ["CMD", "python", "-c", "import os; os.kill(1, 0)"]
+      interval: 15s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+
+  ssh-edge:
+    image: haproxy:3.2-alpine
+    ports:
+      - "127.0.0.1:2222:2222"
+    volumes:
+      - ./ssh/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    depends_on:
+      cowrie:
+        condition: service_healthy
+    networks: [public, lure]
+    healthcheck:
+      test: ["CMD", "haproxy", "-c", "-f", "/usr/local/etc/haproxy/haproxy.cfg"]
+      interval: 20s
+      timeout: 5s
+      retries: 8
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+
+  cowrie-forwarder:
+    image: honeypot-research-part3-api:latest
+    command:
+      - uv
+      - run
+      - --no-sync
+      - python
+      - -m
+      - scripts.forward_cowrie
+      - /cowrie/log/cowrie/cowrie.json
+      - --api-url
+      - http://part3-api:8090
+      - --api-key-file
+      - /run/secrets/part3_ingest_api_key
+      - --sensor-id
+      - ssh-honeypot-01
+      - --follow
+    secrets: [REDACTED_SECRET]
+    volumes:
+      - cowrie_state:/cowrie:ro
+    depends_on:
+      cowrie:
+        condition: service_healthy
+      part3-api:
+        condition: service_healthy
+    networks: [lure, control]
+    healthcheck:
+      test: ["CMD-SHELL", "test -r /cowrie/log/cowrie/cowrie.json && kill -0 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 8
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+
+  part4-dashboard:
+    build:
+      context: ../part_04_DASHBOARD_ANALYTICS
+      args:
+        VITE_KEYCLOAK_URL: http://127.0.0.1:8180
+        VITE_KEYCLOAK_REALM: honeypot
+        VITE_KEYCLOAK_CLIENT_ID: honeypot-dashboard
+    depends_on:
+      keycloak-setup:
+        condition: service_completed_successfully
+    networks: [control]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1:8080/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx:uid=101,gid=101,mode=0755
+      - /var/run:uid=101,gid=101,mode=0755
+      - /tmp:uid=101,gid=101,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+
+  keycloak-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: keycloak
+      POSTGRES_PASSWORD_FILE: [REDACTED_SECRET]
+    secrets: [REDACTED_SECRET]
+    volumes: [keycloak_data:/var/lib/postgresql/data]
+    networks: [auth]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U keycloak -d keycloak"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:${KEYCLOAK_VERSION:-26.4.7}
+    entrypoint: [/bin/sh, -ec]
+    command:
+      - >-
+        export KC_BOOTSTRAP_ADMIN_USERNAME=admin;
+        export KC_BOOTSTRAP_ADMIN_PASSWORD="$$(cat /run/secrets/keycloak_admin_password)";
+        export KC_DB_PASSWORD="$$(cat /run/secrets/keycloak_db_password)";
+        export GRAFANA_OAUTH_CLIENT_SECRET="$$(cat /run/secrets/grafana_oauth_client_secret)";
+        export KIBANA_OAUTH_CLIENT_SECRET="$$(cat /run/secrets/kibana_oauth_client_secret)";
+        export PROMETHEUS_OAUTH_CLIENT_SECRET="$$(cat /run/secrets/prometheus_oauth_client_secret)";
+        exec /opt/keycloak/bin/kc.sh start-dev --import-realm
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://keycloak-db:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_HOSTNAME: http://127.0.0.1:8180
+      KC_HEALTH_ENABLED: "true"
+      KC_METRICS_ENABLED: "true"
+    secrets: [REDACTED_SECRET]
+      - keycloak_admin_password
+      - keycloak_db_password
+      - grafana_oauth_client_secret
+      - kibana_oauth_client_secret
+      - prometheus_oauth_client_secret
+    volumes:
+      - ./keycloak/honeypot-realm.json:/opt/keycloak/data/import/honeypot-realm.json:ro
+    ports:
+      - "8180:8080"
+    depends_on:
+      keycloak-db:
+        condition: service_healthy
+    networks: [auth, control, public]
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+
+  keycloak-setup:
+    image: quay.io/keycloak/keycloak:${KEYCLOAK_VERSION:-26.4.7}
+    entrypoint: [/bin/sh, /setup/setup-observability.sh]
+    secrets: [REDACTED_SECRET]
+      - keycloak_admin_password
+      - grafana_oauth_client_secret
+      - kibana_oauth_client_secret
+      - prometheus_oauth_client_secret
+    volumes:
+      - ./keycloak/setup-observability.sh:/setup/setup-observability.sh:ro
+    depends_on:
+      keycloak:
+        condition: service_healthy
+    networks: [auth]
+    restart: "no"
+    security_opt: [no-new-privileges:true]
+
+  edge:
+    image: owasp/modsecurity-crs:nginx-alpine
+    ports:
+      - "127.0.0.1:8088:8088"
+      - "127.0.0.1:8090:8090"
+    volumes:
+      - ../part_07_SECURITY_HARDENING/nginx/nginx.conf:/etc/nginx/templates/nginx.conf.template:ro
+      - ../part_07_SECURITY_HARDENING/nginx/conf.d/honeypot.conf:/etc/nginx/conf.d/honeypot.conf:ro
+    depends_on:
+      part2-web:
+        condition: service_healthy
+      part3-api:
+        condition: service_healthy
+      part4-dashboard:
+        condition: service_healthy
+    networks: [public, lure, control]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1:8088/api-health >/dev/null"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, SETGID, SETUID]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+
+  elasticsearch:
+    profiles: [siem]
+    image: docker.elastic.co/elasticsearch/elasticsearch:${ELASTIC_VERSION:-9.1.4}
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: -Xms1g -Xmx1g
+    volumes:
+      - elastic_data:/usr/share/elasticsearch/data
+    networks: [siem]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:9200/_cluster/health >/dev/null"]
+      interval: 20s
+      timeout: 10s
+      retries: 15
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+
+  kibana:
+    profiles: [siem]
+    image: docker.elastic.co/kibana/kibana:${ELASTIC_VERSION:-9.1.4}
+    environment:
+      ELASTICSEARCH_HOSTS: http://elasticsearch:9200
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    networks: [siem]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:5601/api/status >/dev/null"]
+      interval: 20s
+      timeout: 10s
+      retries: 15
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+
+  kibana-oauth2-proxy:
+    profiles: [siem]
+    image: quay.io/oauth2-proxy/oauth2-proxy:v7.15.3
+    command:
+      - --provider=keycloak-oidc
+      - --http-address=0.0.0.0:4180
+      - --upstream=http://kibana:5601
+      - --redirect-url=http://127.0.0.1:5601/oauth2/callback
+      - --client-id=honeypot-kibana
+      - --client-secret-file=/run/secrets/kibana_oauth_client_secret
+      - --cookie-secret-file=/run/secrets/kibana_oauth_cookie_secret
+      - --cookie-name=_honeypot_kibana
+      - --cookie-secure=false
+      - --cookie-samesite=lax
+      - --cookie-expire=8h
+      - --cookie-refresh=5m
+      - --scope=openid profile email roles
+      - --email-domain=*
+      - --code-challenge-method=S256
+      - --skip-provider-button=true
+      - --skip-oidc-discovery=true
+      - --oidc-issuer-url=http://127.0.0.1:8180/realms/honeypot
+      - --login-url=http://127.0.0.1:8180/realms/honeypot/protocol/openid-connect/auth
+      - --redeem-url=http://keycloak:8080/realms/honeypot/protocol/openid-connect/token
+      - --oidc-jwks-url=http://keycloak:8080/realms/honeypot/protocol/openid-connect/certs
+      - --allowed-role=honeypot-analyst
+      - --allowed-role=honeypot-operator
+      - --allowed-role=honeypot-admin
+    secrets: [REDACTED_SECRET]
+    ports: ["127.0.0.1:5601:4180"]
+    depends_on:
+      kibana:
+        condition: service_healthy
+      keycloak-setup:
+        condition: service_completed_successfully
+    networks: [siem, auth, public]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+
+  kibana-setup:
+    profiles: [siem]
+    image: curlimages/curl:8.16.0
+    command:
+      - --fail
+      - --silent
+      - --show-error
+      - --request
+      - POST
+      - --header
+      - "kbn-xsrf: true"
+      - --form
+      - file=@/assets/honeypot.ndjson
+      - "http://kibana:5601/api/saved_objects/_import?overwrite=true"
+    volumes:
+      - ./kibana/honeypot.ndjson:/assets/honeypot.ndjson:ro
+    depends_on:
+      kibana:
+        condition: service_healthy
+    networks: [siem]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: "no"
+
+  filebeat:
+    profiles: [siem]
+    image: docker.elastic.co/beats/filebeat:${ELASTIC_VERSION:-9.1.4}
+    user: root
+    command: ["filebeat", "-e", "--strict.perms=false"]
+    volumes:
+      - ../part_06_SIEM_ALERTING/filebeat/filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+      - suricata_logs:/var/log/suricata:ro
+      - cowrie_state:/var/lib/cowrie:ro
+      - filebeat_data:/usr/share/filebeat/data
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+      kibana:
+        condition: service_healthy
+      kibana-setup:
+        condition: service_completed_successfully
+    networks: [siem]
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+
+  suricata:
+    profiles: [network]
+    image: jasonish/suricata:${SURICATA_VERSION:-latest}
+    network_mode: host
+    command: ["-i", "${SURICATA_INTERFACE:-eth0}", "-S", "/etc/suricata/rules/honeypot.rules"]
+    cap_add: [NET_ADMIN, NET_RAW, SYS_NICE]
+    volumes:
+      - ../part_05_IDS_ML_DETECTION/config/suricata/honeypot.rules:/etc/suricata/rules/honeypot.rules:ro
+      - suricata_logs:/var/log/suricata
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+
+  ids-ml-bridge:
+    profiles: [network]
+    build:
+      context: ../part_05_IDS_ML_DETECTION
+    command:
+      - /var/log/suricata/eve.json
+      - --type
+      - suricata
+      - --api-url
+      - http://part3-api:8090
+      - --api-key-file
+      - /run/secrets/part3_ingest_api_key
+      - --sensor-id
+      - suricata-01
+      - --manifest
+      - /model/manifest.json
+      - --follow
+    secrets: [REDACTED_SECRET]
+    volumes:
+      - suricata_logs:/var/log/suricata:ro
+      - ../part_01_AI_ML/artifacts:/model:ro
+    depends_on:
+      part3-api:
+        condition: service_healthy
+      suricata:
+        condition: service_started
+    networks: [control]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+
+  prometheus:
+    profiles: [monitoring]
+    image: prom/prometheus:v3.5.0
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.path=/prometheus"]
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    depends_on:
+      part3-api:
+        condition: service_healthy
+    networks: [control]
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+
+  prometheus-oauth2-proxy:
+    profiles: [monitoring]
+    image: quay.io/oauth2-proxy/oauth2-proxy:v7.15.3
+    command:
+      - --provider=keycloak-oidc
+      - --http-address=0.0.0.0:4180
+      - --upstream=http://prometheus:9090
+      - --redirect-url=http://127.0.0.1:9090/oauth2/callback
+      - --client-id=honeypot-prometheus
+      - --client-secret-file=/run/secrets/prometheus_oauth_client_secret
+      - --cookie-secret-file=/run/secrets/prometheus_oauth_cookie_secret
+      - --cookie-name=_honeypot_prometheus
+      - --cookie-secure=false
+      - --cookie-samesite=lax
+      - --cookie-expire=8h
+      - --cookie-refresh=5m
+      - --scope=openid profile email roles
+      - --email-domain=*
+      - --code-challenge-method=S256
+      - --skip-provider-button=true
+      - --skip-oidc-discovery=true
+      - --oidc-issuer-url=http://127.0.0.1:8180/realms/honeypot
+      - --login-url=http://127.0.0.1:8180/realms/honeypot/protocol/openid-connect/auth
+      - --redeem-url=http://keycloak:8080/realms/honeypot/protocol/openid-connect/token
+      - --oidc-jwks-url=http://keycloak:8080/realms/honeypot/protocol/openid-connect/certs
+      - --allowed-role=honeypot-operator
+      - --allowed-role=honeypot-admin
+    secrets: [REDACTED_SECRET]
+    ports: ["127.0.0.1:9090:4180"]
+    depends_on:
+      prometheus:
+        condition: service_started
+      keycloak-setup:
+        condition: service_completed_successfully
+    networks: [control, auth, public]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+
+  grafana:
+    profiles: [monitoring]
+    image: grafana/grafana:12.1.1
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD__FILE: [REDACTED_SECRET]
+      GF_SERVER_DOMAIN: 127.0.0.1
+      GF_SERVER_ROOT_URL: http://127.0.0.1:3000
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_BASIC_ENABLED: "false"
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_AUTH_GENERIC_OAUTH_ENABLED: "true"
+      GF_AUTH_GENERIC_OAUTH_NAME: Keycloak Honeypot SOC
+      GF_AUTH_GENERIC_OAUTH_ALLOW_SIGN_UP: "true"
+      GF_AUTH_GENERIC_OAUTH_CLIENT_ID: honeypot-grafana
+      GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET__FILE: [REDACTED_SECRET]
+      GF_AUTH_GENERIC_OAUTH_SCOPES: openid profile email roles
+      GF_AUTH_GENERIC_OAUTH_AUTH_URL: http://127.0.0.1:8180/realms/honeypot/protocol/openid-connect/auth
+      GF_AUTH_GENERIC_OAUTH_TOKEN_URL: http://keycloak:8080/realms/honeypot/protocol/openid-connect/token
+      GF_AUTH_GENERIC_OAUTH_API_URL: http://keycloak:8080/realms/honeypot/protocol/openid-connect/userinfo
+      GF_AUTH_GENERIC_OAUTH_USE_PKCE: "true"
+      GF_AUTH_GENERIC_OAUTH_ROLE_ATTRIBUTE_PATH: >-
+        contains(realm_access.roles[*], 'honeypot-admin') && 'GrafanaAdmin' ||
+        contains(realm_access.roles[*], 'honeypot-operator') && 'Editor' ||
+        contains(realm_access.roles[*], 'honeypot-analyst') && 'Viewer' ||
+        contains(realm_access.roles[*], 'honeypot-viewer') && 'Viewer' || ''
+      GF_AUTH_GENERIC_OAUTH_ROLE_ATTRIBUTE_STRICT: "true"
+      GF_AUTH_GENERIC_OAUTH_ALLOW_ASSIGN_GRAFANA_ADMIN: "true"
+      GF_AUTH_GENERIC_OAUTH_AUTO_LOGIN: "true"
+    secrets: [REDACTED_SECRET]
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      prometheus:
+        condition: service_started
+      keycloak-setup:
+        condition: service_completed_successfully
+    networks: [control, auth, public]
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+
+  correlation:
+    profiles: [siem]
+    build:
+      context: ../part_06_SIEM_ALERTING
+    command:
+      - /bin/sh
+      - -ec
+      - >-
+        export PART6_ANALYST_API_KEY="$$(cat /run/secrets/part3_analyst_api_key)";
+        export PART6_INGEST_API_KEY="$$(cat /run/secrets/part3_ingest_api_key)";
+        while true; do uv run --no-sync python -m siem.run
+        --part3-url http://part3-api:8090 --elastic-url http://elasticsearch:9200;
+        sleep 30; done
+    secrets: [REDACTED_SECRET]
+    depends_on:
+      part3-api:
+        condition: service_healthy
+      elasticsearch:
+        condition: service_healthy
+    networks: [control, siem]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+
+networks:
+  public: {}
+  lan_ingress: {}
+  lure:
+    internal: true
+  control:
+    internal: true
+  data:
+    internal: true
+  siem:
+    internal: true
+  auth:
+    internal: true
+
+volumes:
+  postgres_data: {}
+  part2_runtime: {}
+  elastic_data: {}
+  redis_data: {}
+  keycloak_data: {}
+  filebeat_data: {}
+  suricata_logs: {}
+  prometheus_data: {}
+  grafana_data: {}
+  cowrie_state: {}
+
+secrets: [REDACTED_SECRET]
+  postgres_password: [REDACTED_SECRET]
+    file: [REDACTED_SECRET]
+  part3_ingest_api_key: [REDACTED_SECRET]
+    file: [REDACTED_SECRET]
+  part3_analyst_api_key: [REDACTED_SECRET]
+    file: [REDACTED_SECRET]
+  part2_admin_password: [REDACTED_SECRET]
+    file: [REDACTED_SECRET]
+  redis_password: [REDACTED_SECRET]
+    file: [REDACTED_SECRET]
+  keycloak_admin_password: [REDACTED_SECRET]
+    file: [REDACTED_SECRET]
+  keycloak_db_password: [REDACTED_SECRET]
+    file: [REDACTED_SECRET]
+  grafana_admin_password: [REDACTED_SECRET]
+    file: [REDACTED_SECRET]
+  grafana_oauth_client_secret: [REDACTED_SECRET]
+    file: [REDACTED_SECRET]
+  kibana_oauth_client_secret: [REDACTED_SECRET]
+    file: [REDACTED_SECRET]
+  kibana_oauth_cookie_secret: [REDACTED_SECRET]
+    file: [REDACTED_SECRET]
+  prometheus_oauth_client_secret: [REDACTED_SECRET]
+    file: [REDACTED_SECRET]
+  prometheus_oauth_cookie_secret: [REDACTED_SECRET]
+    file: [REDACTED_SECRET]

@@ -1,0 +1,104 @@
+================================================================================
+MỤC 1: NỘI DUNG CẤU HÌNH GỐC TỆP FILEBEAT.YML (ĐÃ CHE CREDENTIAL/SECRET)
+================================================================================
+Đường dẫn nguồn: part_06_SIEM_ALERTING/filebeat/filebeat.yml
+(Tệp cấu hình được giữ nguyên vẹn 100% các khối input, parser, processor và output)
+
+filebeat.inputs:
+  - type: filestream
+    id: suricata-eve
+    paths: [/var/log/suricata/eve.json]
+    parsers:
+      - ndjson:
+          target: ""
+          add_error_key: true
+    fields:
+      service.name: suricata
+      event.dataset: suricata.eve
+    fields_under_root: true
+  - type: filestream
+    id: cowrie-json
+    paths: [/var/lib/cowrie/log/cowrie/cowrie.json]
+    parsers:
+      - ndjson:
+          target: ""
+          add_error_key: true
+    fields:
+      service.name: cowrie
+      event.dataset: cowrie.ssh
+    fields_under_root: true
+    processors:
+      - drop_fields:
+          fields: [password]
+          ignore_missing: true
+
+filebeat.autodiscover:
+  providers:
+    - type: docker
+      host: unix:///var/run/docker.sock
+      hints.enabled: false
+      templates:
+        - condition.or:
+            - contains.docker.container.name: honeypot-research
+          config:
+            - type: filestream
+              id: container-${data.docker.container.id}
+              prospector.scanner.symlinks: true
+              close.on_state_change.removed: false
+              parsers:
+                - container: ~
+              paths:
+                - /var/lib/docker/containers/${data.docker.container.id}/*.log
+
+processors:
+  - add_host_metadata: ~
+  - add_docker_metadata:
+      host: unix:///var/run/docker.sock
+
+setup.kibana.host: http://kibana:5601
+output.elasticsearch:
+  hosts: [http://elasticsearch:9200]
+  index: honeypot-filebeat-%{+yyyy.MM.dd}
+setup.template.name: honeypot-filebeat
+setup.template.pattern: honeypot-filebeat-*
+
+================================================================================
+MỤC 2: VOLUME MOUNTS CỦA DỊCH VỤ FILEBEAT TRONG COMPOSE.YAML
+================================================================================
+Trích xuất từ service 'filebeat' (profiles: [siem]):
+
+  volumes:
+    - ../part_06_SIEM_ALERTING/filebeat/filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
+    - /var/run/docker.sock:/var/run/docker.sock:ro
+    - /var/lib/docker/containers:/var/lib/docker/containers:ro
+    - suricata_logs:/var/log/suricata:ro
+    - cowrie_state:/var/lib/cowrie:ro
+    - filebeat_data:/usr/share/filebeat/data
+
+================================================================================
+MỤC 3: PHÂN TÍCH ĐỐI CHIẾU CƠ CHẾ THU THẬP LOG CỦA FILEBEAT
+================================================================================
+1. Cơ chế Docker Autodiscover:
+   - Filebeat kết nối vào Docker daemon socket (/var/run/docker.sock).
+   - Tự động nhận diện mọi container có tên chứa chuỗi 'honeypot-research'.
+   - Quét và bám sát các tệp log tại /var/lib/docker/containers/${data.docker.container.id}/*.log.
+2. Thu thập Suricata EVE JSON:
+   - Volume 'suricata_logs' được mount vào /var/log/suricata trong Filebeat.
+   - Input filestream quét tệp /var/log/suricata/eve.json với parser ndjson.
+3. Thu thập Cowrie SSH JSON:
+   - Volume 'cowrie_state' được mount vào /var/lib/cowrie trong Filebeat.
+   - Input filestream quét tệp /var/lib/cowrie/log/cowrie/cowrie.json với parser ndjson.
+   - Bộ xử lý 'drop_fields: [password]' lọc bỏ mật khẩu attacker gõ vào trước khi index vào Elasticsearch.
+4. Thu thập ModSecurity Audit Log:
+   - Trong phần filebeat.inputs không có input tệp tĩnh cho /var/log/modsecurity/audit.json.
+   - Thay vào đó, ModSecurity được cấu hình ghi trực tiếp vào /dev/stdout của container.
+   - Filebeat thu nạp các bản ghi JSON audit log này thông qua cơ chế Docker autodiscover từ tệp log container (*.log).
+
+================================================================================
+MỤC 4: XÁC MINH TRẠNG THÁI RUNTIME HIỆN TẠI
+================================================================================
+TRẠNG THÁI HIỆN TẠI: NOT RUNNING
+- Lệnh kiểm tra: docker compose ps filebeat
+- Kết quả: Không có container nào đang chạy (Service 'filebeat' thuộc profile [siem], không được bật trong phiên chạy tối ưu RAM hiện tại).
+- LƯU Ý NGUYÊN TẮC HỌC THUẬT: Cấu hình trên là thiết kế đã được thẩm định trong mã nguồn và compose file; hệ thống KHÔNG tuyên bố Filebeat đang hoạt động thu thập log ở thời điểm này khi chưa bật profile 'siem'.
+

@@ -1,0 +1,60 @@
+YÊU CẦU CHO AI TRONG IDE – THU THẬP BẰNG CHỨNG KIẾN TRÚC MAA
+
+Mục tiêu:
+Thu thập bằng chứng runtime mới nhất để hoàn thiện nhận xét của giảng viên:
+“Kiến trúc vẽ đúng chưa đủ; phải có bằng chứng triển khai đúng với kiến trúc.”
+
+Thực hiện tại máy đang chạy dự án MAA, thư mục gốc repository có:
+- part_08_DOCKER_DEPLOYMENT/compose.yaml
+- part_07_SECURITY_HARDENING/
+- part_05_IDS_ML_DETECTION/
+- part_06_SIEM_ALERTING/
+
+BƯỚC 1 – ĐỌC VÀ ĐỐI CHIẾU TRƯỚC
+1. Đọc compose.yaml, chapter3_runtime_facts.json, chapter3_runtime_report.md và chapter4_evaluation.
+2. Không sửa file nào.
+3. Lưu ý các sai khác cần xác minh:
+   - compose.yaml: postgres thuộc data; part3-api thuộc control + data; keycloak thuộc auth + control + public.
+   - chapter3_runtime_facts.json: postgres được ghi thuộc control; part3-api thuộc control + siem; keycloak thuộc auth + public.
+   - Số container trong các tài liệu hiện có không thống nhất: 19, 22 và 23. Không chọn một con số làm hiện trạng nếu chưa kiểm tra lại.
+
+BƯỚC 2 – CHẠY SCRIPT CHỈ ĐỌC
+1. Đặt file THU_THAP_BANG_CHUNG_MAA.ps1 tại thư mục gốc repository.
+2. Mở PowerShell bằng quyền Administrator.
+3. Chạy:
+   Set-ExecutionPolicy -Scope Process Bypass
+   .\THU_THAP_BANG_CHUNG_MAA.ps1
+4. Script chỉ đọc trạng thái; không start/stop/restart container, không thay đổi firewall, không sửa config, không đọc .env/secret và không gửi payload tấn công.
+5. Gửi lại file ZIP do script tạo ra.
+
+BƯỚC 3 – PHÂN TÍCH KẾT QUẢ
+Lập báo cáo Markdown gồm:
+A. Danh sách container hiện có: service, container name, state, health.
+B. Bảy Docker network: internal true/false và các container thực tế tham gia.
+C. Bảng so sánh network membership giữa compose.yaml và runtime inspect. Đánh dấu MATCH / MISMATCH / NOT RUNNING.
+D. Port bindings thực tế; đặc biệt 8080, 2222, 8088, 8090, 8180, 3000, 5601, 9090 và các cổng DB.
+E. Trạng thái Windows Firewall: profile, default inbound action, rule TCP 8080, RemoteAddress. Không kết luận “chỉ LAN truy cập được” nếu chưa kiểm tra các rule hiệu lực khác.
+F. Nginx/ModSecurity: cấu hình thực tế của edge và lan-web-edge; SecRuleEngine theo từng location; audit log có tồn tại không.
+G. Filebeat: input paths và mount thực tế. Xác nhận ModSecurity audit.json có/không được Filebeat thu thập. Phân biệt Docker stdout/stderr với audit file.
+H. Connectivity: từ part2-web tới postgres:5432, redis:6379, elasticsearch:9200; từ forwarder tới part3-api:8090; từ part3-api tới PostgreSQL/Redis; từ correlation tới Elasticsearch. Đọc kết quả cùng network membership.
+I. Suricata/XGBoost: kiểm tra process native Windows, Npcap, eve.json, collector và live_sensor. Phân biệt rõ:
+   - Suricata rule test;
+   - EVE → collector → API → PostgreSQL;
+   - Scapy controlled flow → 46 features → XGBoost → API → PostgreSQL;
+   - packet capture trực tiếp từ NIC bằng Npcap.
+   Không gộp bốn việc này thành một kết luận.
+J. Liệt kê bằng chứng nào đủ, thiếu hoặc cần chạy lại để chứng minh từng tầng.
+
+BƯỚC 4 – NGUYÊN TẮC BẮT BUỘC
+- Không bịa số liệu, không tạo ảnh minh họa giả làm screenshot runtime.
+- Không tự ý sửa source code, Docker Compose, firewall hoặc cấu hình.
+- Không hiển thị API key, password, cookie, secret, file .env hoặc nội dung credential.
+- Không tự mở port hoặc thay đổi network để “làm cho test pass”.
+- Nếu service chưa chạy, ghi NOT RUNNING; không tự khởi động.
+- Nếu kết quả mâu thuẫn, ghi rõ mâu thuẫn và đề xuất phép kiểm tra tiếp theo.
+- Lưu raw output và summary; nén thành một ZIP để gửi lại.
+
+ĐẦU RA CẦN TRẢ:
+1. ZIP evidence do script tạo.
+2. Một file SUMMARY_RUNTIME_MAA.md có bảng MATCH/MISMATCH/NOT VERIFIED.
+3. Nếu có ảnh chụp màn hình thật, lưu riêng vào thư mục screenshots và ghi rõ ảnh nào chụp từ cửa sổ nào, thời gian nào.

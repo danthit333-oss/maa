@@ -1,0 +1,31 @@
+{
+  "test_name": "TEST_A_SHARED_IP_DIFFERENT_SESSION",
+  "description": "Two distinct threat actors sharing same external NAT/Proxy IP but having different session IDs.",
+  "input_events": [
+    {
+      "id": "nat-a1",
+      "source_ip": "198.51.100.25",
+      "observed_at": "2026-11-05T02:00:00+00:00",
+      "vulnerability": "unrestricted_file_upload",
+      "request_metadata": {
+        "session_id": "actor-A-session-alpha",
+        "user_agent": "AttackerA/1.0"
+      }
+    },
+    {
+      "id": "nat-b1",
+      "source_ip": "198.51.100.25",
+      "observed_at": "2026-11-05T02:05:00+00:00",
+      "vulnerability": "command_injection",
+      "request_metadata": {
+        "session_id": "actor-B-session-beta",
+        "user_agent": "AttackerB/2.0"
+      }
+    }
+  ],
+  "correlation_engine_grouping_field": "source_ip",
+  "session_id_checked_by_engine": false,
+  "alert_triggered": true,
+  "triggered_rule_id": "upload_then_command",
+  "false_positive_risk": "HIGH: System conflated Actor A and Actor B into a single synthetic attack chain due to IP-only grouping."
+}

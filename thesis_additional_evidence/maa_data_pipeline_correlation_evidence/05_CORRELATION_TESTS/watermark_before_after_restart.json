@@ -1,0 +1,7 @@
+{
+  "watermark_mechanism": "NONE_CONFIGURED",
+  "part6_code_reference": "siem/run.py line 29: get_part3_events(args.part3_url, args.analyst_key)",
+  "watermark_before_batch": null,
+  "watermark_after_batch": null,
+  "state_storage": "VOLATILE_RAM_PER_RUN (Zero state persisted to disk, Elastic, or PostgreSQL)"
+}

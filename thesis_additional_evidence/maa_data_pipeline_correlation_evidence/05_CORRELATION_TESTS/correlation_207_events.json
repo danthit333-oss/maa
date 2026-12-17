@@ -1,0 +1,27 @@
+{
+  "experiment_name": "Correlation_Engine_207_Events_Batch_Limit_Ablation",
+  "total_generated_events": 207,
+  "rule_tested": "upload_then_command (sequence: unrestricted_file_upload -> command_injection, window=900s)",
+  "api_retrieval_parameters": {
+    "endpoint": "/api/v1/events?limit=200",
+    "order_by": "observed_at DESC",
+    "pagination_supported_in_engine": false,
+    "watermark_supported_in_engine": false
+  },
+  "retrieved_events_count": 200,
+  "event_1_included_in_batch": false,
+  "event_207_included_in_batch": true,
+  "correlation_engine_alert_count": 0,
+  "oracle_alert_count_if_no_200_limit": 1,
+  "audit_findings_answers": {
+    "1_first_batch_read_count": 200,
+    "2_watermark_after_first_batch": null,
+    "3_event_1_upload_pending_state": false,
+    "4_next_batch_reads_event_207": true,
+    "5_upload_then_command_alert_generated": false,
+    "6_evidence_contains_event_1_and_207": false,
+    "7_restart_engine_causes_state_loss": true,
+    "8_next_polling_creates_duplicate_alert": false
+  },
+  "scientific_conclusion": "VERIFIED: The 200-event query cap with no pagination or persistent watermark causes silent detection failure. Event 1 (Upload) was dropped from the 200-event window by 205 benign events, preventing the sequence rule from firing."
+}

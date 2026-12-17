@@ -1,0 +1,2036 @@
+[
+    {
+        "Id": "09266b860af63f5a3bcb4d4b5d7ab6b27b971f242590e49d38fd780b18d044b5",
+        "Created": "2026-11-02T07:12:31.50956232Z",
+        "Path": "uv",
+        "Args": [
+            "run",
+            "--no-sync",
+            "python",
+            "-m",
+            "honeypot"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 1158,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-04T23:59:12.039517557Z",
+            "FinishedAt": "2026-11-04T23:59:07.594590929Z",
+            "Health": {
+                "Status": "healthy",
+                "FailingStreak": 0,
+                "Log": [
+                    {
+                        "Start": "2026-11-05T00:23:23.896204406Z",
+                        "End": "2026-11-05T00:23:24.160308417Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-11-05T00:23:39.160928429Z",
+                        "End": "2026-11-05T00:23:39.373524377Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-11-05T00:23:54.372533238Z",
+                        "End": "2026-11-05T00:23:54.590819261Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-11-05T00:24:09.591513581Z",
+                        "End": "2026-11-05T00:24:09.86775569Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-11-05T00:24:24.867011377Z",
+                        "End": "2026-11-05T00:24:25.109301258Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    }
+                ]
+            }
+        },
+        "Image": "sha256:09a1a183f4af7c6232633fd135b5f8556d4554a31a7825832036ac1dddbc03fe",
+        "ResolvConfPath": "/var/lib/docker/containers/09266b860af63f5a3bcb4d4b5d7ab6b27b971f242590e49d38fd780b18d044b5/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/09266b860af63f5a3bcb4d4b5d7ab6b27b971f242590e49d38fd780b18d044b5/hostname",
+        "HostsPath": "/var/lib/docker/containers/09266b860af63f5a3bcb4d4b5d7ab6b27b971f242590e49d38fd780b18d044b5/hosts",
+        "LogPath": "/var/lib/docker/containers/09266b860af63f5a3bcb4d4b5d7ab6b27b971f242590e49d38fd780b18d044b5/09266b860af63f5a3bcb4d4b5d7ab6b27b971f242590e49d38fd780b18d044b5-json.log",
+        "Name": "/honeypot-research-part2-web-1",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "honeypot-research_part2_runtime:/app/runtime:rw"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "honeypot-research_lure",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": [
+                "ALL"
+            ],
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": true,
+            "SecurityOpt": [
+                "no-new-privileges:true"
+            ],
+            "Tmpfs": {
+                "/tmp": ""
+            },
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "Mounts": [
+                {
+                    "Type": "bind",
+                    "Source": "D:\\A\\A_5chai\\honey_pot\\part_08_DOCKER_DEPLOYMENT\\secrets\\part2_admin_password.txt",
+                    "Target": "/run/secrets/part2_admin_password",
+                    "ReadOnly": true,
+                    "BindOptions": {}
+                }
+            ],
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "volume",
+                "Name": "honeypot-research_part2_runtime",
+                "Source": "/var/lib/docker/volumes/honeypot-research_part2_runtime/_data",
+                "Destination": "/app/runtime",
+                "Driver": "local",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": ""
+            },
+            {
+                "Type": "bind",
+                "Source": "D:\\A\\A_5chai\\honey_pot\\part_08_DOCKER_DEPLOYMENT\\secrets\\part2_admin_password.txt",
+                "Destination": "/run/secrets/part2_admin_password",
+                "Mode": "",
+                "RW": false,
+                "Propagation": "rprivate"
+            }
+        ],
+        "Config": {
+            "Hostname": "09266b860af6",
+            "Domainname": "",
+            "User": "10001:10001",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "8080/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "HONEYPOT_HOST=0.0.0.0",
+                "HONEYPOT_PORT=8080",
+                "HONEYPOT_ADMIN_USER=observer",
+                "HONEYPOT_ADMIN_PASSWORD_FILE=/run/secrets/part2_admin_password",
+                "HONEYPOT_SECRET_KEY=local-container-secret-replace-in-production",
+                "HONEYPOT_TRUST_PROXY_HEADERS=true",
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=A035C8C19219BA821ECEA86B64E628F8D684696D",
+                "PYTHON_VERSION=3.11.18",
+                "PYTHON_SHA256=9120e0a653868f6e3698d36cdd99e5a58903ec9469e448f21d98f7b16d8fa290",
+                "UV_COMPILE_BYTECODE=1",
+                "UV_LINK_MODE=copy",
+                "UV_CACHE_DIR=/tmp/uv-cache",
+                "PYTHONUNBUFFERED=1"
+            ],
+            "Cmd": [
+                "uv",
+                "run",
+                "--no-sync",
+                "python",
+                "-m",
+                "honeypot"
+            ],
+            "Healthcheck": {
+                "Test": [
+                    "CMD",
+                    "uv",
+                    "run",
+                    "--no-sync",
+                    "python",
+                    "-c",
+                    "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=2)"
+                ],
+                "Interval": 15000000000,
+                "Timeout": 5000000000,
+                "Retries": 8
+            },
+            "Image": "honeypot-research-part2-web",
+            "Volumes": null,
+            "WorkingDir": "/app",
+            "Entrypoint": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "b168560a23df5c3fc8f20fc63c02ee2a7c8b2d5eba7171698a528d452cde8ac5",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:09a1a183f4af7c6232633fd135b5f8556d4554a31a7825832036ac1dddbc03fe",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "honeypot-research",
+                "com.docker.compose.project.config_files": "D:\\A\\A_5chai\\honey_pot\\part_08_DOCKER_DEPLOYMENT\\compose.yaml",
+                "com.docker.compose.project.working_dir": "D:\\A\\A_5chai\\honey_pot\\part_08_DOCKER_DEPLOYMENT",
+                "com.docker.compose.service": "part2-web",
+                "com.docker.compose.version": "5.0.2"
+            },
+            "StopTimeout": 1
+        },
+        "NetworkSettings": {
+            "SandboxID": "b274a538645177b293ef848116d415e7f6c23e7b91c55822c94247e9d4480cd5",
+            "SandboxKey": "/var/run/docker/netns/b274a5386451",
+            "Ports": {
+                "8080/tcp": null
+            },
+            "Networks": {
+                "honeypot-research_lure": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "honeypot-research-part2-web-1",
+                        "part2-web"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "bbd862549084b0b1ca3c9e03016ff5d31ef01d202280dab2e04193bd42337937",
+                    "EndpointID": "325d943e478ba50e7b22426257a018cfe92e1dd45ef6da0c5b00ed6767d1b0ba",
+                    "Gateway": "",
+                    "IPAddress": "172.19.0.2",
+                    "MacAddress": "6e:37:0a:19:f8:83",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "honeypot-research-part2-web-1",
+                        "part2-web",
+                        "09266b860af6"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:fa66cf26f61f01ff36593e117d9e4b63fc485151ecc297f0315e1b734e5ce4cf",
+            "size": 2198,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "d2a76efcd8927db47ac7b50d384cd8a01fc9b175997ee7ece195d6ea5f0f55d6",
+        "Created": "2026-11-02T07:12:32.191991889Z",
+        "Path": "/bin/sh",
+        "Args": [
+            "-ec",
+            "export PART3_INGEST_API_KEY=\"$(cat /run/secrets/part3_ingest_api_key)\"; uv run --no-sync python -m scripts.forward_part2 --database /part2/honeypot.sqlite3 --api-url http://part3-api:8090 --sensor-id web-honeypot-01 --follow --interval 2"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 3324,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-04T23:59:26.39142442Z",
+            "FinishedAt": "2026-11-04T23:59:24.645261176Z",
+            "Health": {
+                "Status": "healthy",
+                "FailingStreak": 0,
+                "Log": [
+                    {
+                        "Start": "2026-11-05T00:23:00.292563573Z",
+                        "End": "2026-11-05T00:23:00.346175266Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-11-05T00:23:20.344903333Z",
+                        "End": "2026-11-05T00:23:20.397634226Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-11-05T00:23:40.398230044Z",
+                        "End": "2026-11-05T00:23:40.45690582Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-11-05T00:24:00.455383564Z",
+                        "End": "2026-11-05T00:24:00.524724289Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-11-05T00:24:20.52390595Z",
+                        "End": "2026-11-05T00:24:20.584589069Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    }
+                ]
+            }
+        },
+        "Image": "sha256:f0275ee2a0f56e90b2bb9f397e0f5b99fff1d822c8838ff4061eeff0eb7fc3c3",
+        "ResolvConfPath": "/var/lib/docker/containers/d2a76efcd8927db47ac7b50d384cd8a01fc9b175997ee7ece195d6ea5f0f55d6/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/d2a76efcd8927db47ac7b50d384cd8a01fc9b175997ee7ece195d6ea5f0f55d6/hostname",
+        "HostsPath": "/var/lib/docker/containers/d2a76efcd8927db47ac7b50d384cd8a01fc9b175997ee7ece195d6ea5f0f55d6/hosts",
+        "LogPath": "/var/lib/docker/containers/d2a76efcd8927db47ac7b50d384cd8a01fc9b175997ee7ece195d6ea5f0f55d6/d2a76efcd8927db47ac7b50d384cd8a01fc9b175997ee7ece195d6ea5f0f55d6-json.log",
+        "Name": "/honeypot-research-part2-forwarder-1",
+        "RestartCount": 2,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "honeypot-research_part2_runtime:/part2:ro"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "honeypot-research_control",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": [
+                "ALL"
+            ],
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": true,
+            "SecurityOpt": [
+                "no-new-privileges:true"
+            ],
+            "Tmpfs": {
+                "/tmp": ""
+            },
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "Mounts": [
+                {
+                    "Type": "bind",
+                    "Source": "D:\\A\\A_5chai\\honey_pot\\part_08_DOCKER_DEPLOYMENT\\secrets\\part3_ingest_api_key.txt",
+                    "Target": "/run/secrets/part3_ingest_api_key",
+                    "ReadOnly": true,
+                    "BindOptions": {}
+                }
+            ],
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "volume",
+                "Name": "honeypot-research_part2_runtime",
+                "Source": "/var/lib/docker/volumes/honeypot-research_part2_runtime/_data",
+                "Destination": "/part2",
+                "Driver": "local",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": ""
+            },
+            {
+                "Type": "bind",
+                "Source": "D:\\A\\A_5chai\\honey_pot\\part_08_DOCKER_DEPLOYMENT\\secrets\\part3_ingest_api_key.txt",
+                "Destination": "/run/secrets/part3_ingest_api_key",
+                "Mode": "",
+                "RW": false,
+                "Propagation": "rprivate"
+            }
+        ],
+        "Config": {
+            "Hostname": "d2a76efcd892",
+            "Domainname": "",
+            "User": "10001:10001",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "8090/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=A035C8C19219BA821ECEA86B64E628F8D684696D",
+                "PYTHON_VERSION=3.11.18",
+                "PYTHON_SHA256=9120e0a653868f6e3698d36cdd99e5a58903ec9469e448f21d98f7b16d8fa290",
+                "UV_COMPILE_BYTECODE=1",
+                "UV_LINK_MODE=copy",
+                "UV_CACHE_DIR=/tmp/uv-cache",
+                "PYTHONUNBUFFERED=1"
+            ],
+            "Cmd": [
+                "/bin/sh",
+                "-ec",
+                "export PART3_INGEST_API_KEY=\"$(cat /run/secrets/part3_ingest_api_key)\"; uv run --no-sync python -m scripts.forward_part2 --database /part2/honeypot.sqlite3 --api-url http://part3-api:8090 --sensor-id web-honeypot-01 --follow --interval 2"
+            ],
+            "Healthcheck": {
+                "Test": [
+                    "CMD-SHELL",
+                    "test -r /part2/honeypot.sqlite3 \u0026\u0026 kill -0 1"
+                ],
+                "Interval": 20000000000,
+                "Timeout": 5000000000,
+                "Retries": 8
+            },
+            "Image": "honeypot-research-part3-api:latest",
+            "Volumes": null,
+            "WorkingDir": "/app",
+            "Entrypoint": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "7217757a5de9ac4edc26808889afe01b6830d2013aa4c558cb5e186b02bf9e04",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "part2-web:service_healthy:false,part3-api:service_healthy:false",
+                "com.docker.compose.image": "sha256:f0275ee2a0f56e90b2bb9f397e0f5b99fff1d822c8838ff4061eeff0eb7fc3c3",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "honeypot-research",
+                "com.docker.compose.project.config_files": "D:\\A\\A_5chai\\honey_pot\\part_08_DOCKER_DEPLOYMENT\\compose.yaml",
+                "com.docker.compose.project.working_dir": "D:\\A\\A_5chai\\honey_pot\\part_08_DOCKER_DEPLOYMENT",
+                "com.docker.compose.service": "part2-forwarder",
+                "com.docker.compose.version": "5.0.2"
+            },
+            "StopTimeout": 1
+        },
+        "NetworkSettings": {
+            "SandboxID": "1e17fd0ca68f2d8b4485070fd0369b871b451fa2b752a042b718e0912effe2db",
+            "SandboxKey": "/var/run/docker/netns/1e17fd0ca68f",
+            "Ports": {
+                "8090/tcp": null
+            },
+            "Networks": {
+                "honeypot-research_control": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "honeypot-research-part2-forwarder-1",
+                        "part2-forwarder"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "30988ae18301b8cbbcda52dce0e0fa6ec51136594e78438401a9d2c0e131a8fe",
+                    "EndpointID": "cc319527be33a072b646554a7b8817b90070a3d4a2796950de98f3b012a76a9c",
+                    "Gateway": "",
+                    "IPAddress": "172.20.0.8",
+                    "MacAddress": "16:e7:e8:d4:33:eb",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "honeypot-research-part2-forwarder-1",
+                        "part2-forwarder",
+                        "d2a76efcd892"
+                    ]
+                },
+                "honeypot-research_lure": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "honeypot-research-part2-forwarder-1",
+                        "part2-forwarder"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "bbd862549084b0b1ca3c9e03016ff5d31ef01d202280dab2e04193bd42337937",
+                    "EndpointID": "fb3ca938bdc888e598156e14c5cbde99baefb60e48d8a0e6785335000647be1d",
+                    "Gateway": "",
+                    "IPAddress": "172.19.0.8",
+                    "MacAddress": "2e:96:b3:55:f3:fd",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "honeypot-research-part2-forwarder-1",
+                        "part2-forwarder",
+                        "d2a76efcd892"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:e51ee46934721faef774c1f450b6dce477425e584c612c48bdd3cd52b700018b",
+            "size": 2391,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "ddbc9e5f147151e2f8f72d443873e422c84f6564abf4fce624d97a50cf98f7eb",
+        "Created": "2026-11-02T07:12:32.195298635Z",
+        "Path": "uv",
+        "Args": [
+            "run",
+            "--no-sync",
+            "python",
+            "-m",
+            "scripts.forward_cowrie",
+            "/cowrie/log/cowrie/cowrie.json",
+            "--api-url",
+            "http://part3-api:8090",
+            "--api-key-file",
+            "/run/secrets/part3_ingest_api_key",
+            "--sensor-id",
+            "ssh-honeypot-01",
+            "--follow"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 3287,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-04T23:59:26.249540171Z",
+            "FinishedAt": "2026-11-04T23:59:24.027221475Z",
+            "Health": {
+                "Status": "healthy",
+                "FailingStreak": 0,
+                "Log": [
+                    {
+                        "Start": "2026-11-05T00:23:00.293094885Z",
+                        "End": "2026-11-05T00:23:00.347119749Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-11-05T00:23:20.344835259Z",
+                        "End": "2026-11-05T00:23:20.397910029Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-11-05T00:23:40.398568771Z",
+                        "End": "2026-11-05T00:23:40.456901297Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-11-05T00:24:00.455467577Z",
+                        "End": "2026-11-05T00:24:00.525103761Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-11-05T00:24:20.523871713Z",
+                        "End": "2026-11-05T00:24:20.585677173Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    }
+                ]
+            }
+        },
+        "Image": "sha256:f0275ee2a0f56e90b2bb9f397e0f5b99fff1d822c8838ff4061eeff0eb7fc3c3",
+        "ResolvConfPath": "/var/lib/docker/containers/ddbc9e5f147151e2f8f72d443873e422c84f6564abf4fce624d97a50cf98f7eb/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/ddbc9e5f147151e2f8f72d443873e422c84f6564abf4fce624d97a50cf98f7eb/hostname",
+        "HostsPath": "/var/lib/docker/containers/ddbc9e5f147151e2f8f72d443873e422c84f6564abf4fce624d97a50cf98f7eb/hosts",
+        "LogPath": "/var/lib/docker/containers/ddbc9e5f147151e2f8f72d443873e422c84f6564abf4fce624d97a50cf98f7eb/ddbc9e5f147151e2f8f72d443873e422c84f6564abf4fce624d97a50cf98f7eb-json.log",
+        "Name": "/honeypot-research-cowrie-forwarder-1",
+        "RestartCount": 2,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "honeypot-research_cowrie_state:/cowrie:ro"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "honeypot-research_control",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": [
+                "ALL"
+            ],
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": true,
+            "SecurityOpt": [
+                "no-new-privileges:true"
+            ],
+            "Tmpfs": {
+                "/tmp": ""
+            },
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "Mounts": [
+                {
+                    "Type": "bind",
+                    "Source": "D:\\A\\A_5chai\\honey_pot\\part_08_DOCKER_DEPLOYMENT\\secrets\\part3_ingest_api_key.txt",
+                    "Target": "/run/secrets/part3_ingest_api_key",
+                    "ReadOnly": true,
+                    "BindOptions": {}
+                }
+            ],
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "bind",
+                "Source": "D:\\A\\A_5chai\\honey_pot\\part_08_DOCKER_DEPLOYMENT\\secrets\\part3_ingest_api_key.txt",
+                "Destination": "/run/secrets/part3_ingest_api_key",
+                "Mode": "",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "volume",
+                "Name": "honeypot-research_cowrie_state",
+                "Source": "/var/lib/docker/volumes/honeypot-research_cowrie_state/_data",
+                "Destination": "/cowrie",
+                "Driver": "local",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": ""
+            }
+        ],
+        "Config": {
+            "Hostname": "ddbc9e5f1471",
+            "Domainname": "",
+            "User": "10001:10001",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "8090/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=A035C8C19219BA821ECEA86B64E628F8D684696D",
+                "PYTHON_VERSION=3.11.18",
+                "PYTHON_SHA256=9120e0a653868f6e3698d36cdd99e5a58903ec9469e448f21d98f7b16d8fa290",
+                "UV_COMPILE_BYTECODE=1",
+                "UV_LINK_MODE=copy",
+                "UV_CACHE_DIR=/tmp/uv-cache",
+                "PYTHONUNBUFFERED=1"
+            ],
+            "Cmd": [
+                "uv",
+                "run",
+                "--no-sync",
+                "python",
+                "-m",
+                "scripts.forward_cowrie",
+                "/cowrie/log/cowrie/cowrie.json",
+                "--api-url",
+                "http://part3-api:8090",
+                "--api-key-file",
+                "/run/secrets/part3_ingest_api_key",
+                "--sensor-id",
+                "ssh-honeypot-01",
+                "--follow"
+            ],
+            "Healthcheck": {
+                "Test": [
+                    "CMD-SHELL",
+                    "test -r /cowrie/log/cowrie/cowrie.json \u0026\u0026 kill -0 1"
+                ],
+                "Interval": 20000000000,
+                "Timeout": 5000000000,
+                "Retries": 8
+            },
+            "Image": "honeypot-research-part3-api:latest",
+            "Volumes": null,
+            "WorkingDir": "/app",
+            "Entrypoint": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "9fe8c8151cc64af316c081f752e81379d7962513eea09775bf0051ae87d0f520",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "part3-api:service_healthy:false,cowrie:service_healthy:false",
+                "com.docker.compose.image": "sha256:f0275ee2a0f56e90b2bb9f397e0f5b99fff1d822c8838ff4061eeff0eb7fc3c3",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "honeypot-research",
+                "com.docker.compose.project.config_files": "D:\\A\\A_5chai\\honey_pot\\part_08_DOCKER_DEPLOYMENT\\compose.yaml",
+                "com.docker.compose.project.working_dir": "D:\\A\\A_5chai\\honey_pot\\part_08_DOCKER_DEPLOYMENT",
+                "com.docker.compose.service": "cowrie-forwarder",
+                "com.docker.compose.version": "5.0.2"
+            },
+            "StopTimeout": 1
+        },
+        "NetworkSettings": {
+            "SandboxID": "fd3c457ecbb43fc36d73007bb40049a6e851faffa0475f86a09f86ca56e5009e",
+            "SandboxKey": "/var/run/docker/netns/fd3c457ecbb4",
+            "Ports": {
+                "8090/tcp": null
+            },
+            "Networks": {
+                "honeypot-research_control": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "honeypot-research-cowrie-forwarder-1",
+                        "cowrie-forwarder"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "30988ae18301b8cbbcda52dce0e0fa6ec51136594e78438401a9d2c0e131a8fe",
+                    "EndpointID": "01abbba0bca81c3a32121c57a3781aae7c6236b7622e926d3b28392a7bb6be4f",
+                    "Gateway": "",
+                    "IPAddress": "172.20.0.7",
+                    "MacAddress": "06:2a:ae:35:7a:81",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "honeypot-research-cowrie-forwarder-1",
+                        "cowrie-forwarder",
+                        "ddbc9e5f1471"
+                    ]
+                },
+                "honeypot-research_lure": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "honeypot-research-cowrie-forwarder-1",
+                        "cowrie-forwarder"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "bbd862549084b0b1ca3c9e03016ff5d31ef01d202280dab2e04193bd42337937",
+                    "EndpointID": "b6d7b58461ac0cbd7c013abad1c2945a91803da22541743428a12301c6d5e043",
+                    "Gateway": "",
+                    "IPAddress": "172.19.0.7",
+                    "MacAddress": "56:fa:c7:a1:82:8e",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "honeypot-research-cowrie-forwarder-1",
+                        "cowrie-forwarder",
+                        "ddbc9e5f1471"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:e51ee46934721faef774c1f450b6dce477425e584c612c48bdd3cd52b700018b",
+            "size": 2391,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "b95be35484db49e4684c004775f3780ef106331bcb9acef4a19fadfc5ec817f9",
+        "Created": "2026-11-02T07:12:32.011177588Z",
+        "Path": "uv",
+        "Args": [
+            "run",
+            "--no-sync",
+            "uvicorn",
+            "app.main:app",
+            "--host",
+            "0.0.0.0",
+            "--port",
+            "8090",
+            "--proxy-headers",
+            "--forwarded-allow-ips",
+            "*"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 827,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-04T23:59:11.693680283Z",
+            "FinishedAt": "2026-11-04T23:59:07.594590513Z",
+            "Health": {
+                "Status": "healthy",
+                "FailingStreak": 0,
+                "Log": [
+                    {
+                        "Start": "2026-11-05T00:23:27.961972279Z",
+                        "End": "2026-11-05T00:23:28.204230369Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-11-05T00:23:43.203746182Z",
+                        "End": "2026-11-05T00:23:43.511068347Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-11-05T00:23:58.511987341Z",
+                        "End": "2026-11-05T00:23:58.904214223Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-11-05T00:24:13.903787965Z",
+                        "End": "2026-11-05T00:24:14.132767882Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-11-05T00:24:29.133725068Z",
+                        "End": "2026-11-05T00:24:29.357402306Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    }
+                ]
+            }
+        },
+        "Image": "sha256:f0275ee2a0f56e90b2bb9f397e0f5b99fff1d822c8838ff4061eeff0eb7fc3c3",
+        "ResolvConfPath": "/var/lib/docker/containers/b95be35484db49e4684c004775f3780ef106331bcb9acef4a19fadfc5ec817f9/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/b95be35484db49e4684c004775f3780ef106331bcb9acef4a19fadfc5ec817f9/hostname",
+        "HostsPath": "/var/lib/docker/containers/b95be35484db49e4684c004775f3780ef106331bcb9acef4a19fadfc5ec817f9/hosts",
+        "LogPath": "/var/lib/docker/containers/b95be35484db49e4684c004775f3780ef106331bcb9acef4a19fadfc5ec817f9/b95be35484db49e4684c004775f3780ef106331bcb9acef4a19fadfc5ec817f9-json.log",
+        "Name": "/honeypot-research-part3-api-1",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "honeypot-research_control",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": [
+                "ALL"
+            ],
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": true,
+            "SecurityOpt": [
+                "no-new-privileges:true"
+            ],
+            "Tmpfs": {
+                "/tmp": ""
+            },
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "Mounts": [
+                {
+                    "Type": "bind",
+                    "Source": "D:\\A\\A_5chai\\honey_pot\\part_08_DOCKER_DEPLOYMENT\\secrets\\part3_ingest_api_key.txt",
+                    "Target": "/run/secrets/part3_ingest_api_key",
+                    "ReadOnly": true,
+                    "BindOptions": {}
+                },
+                {
+                    "Type": "bind",
+                    "Source": "D:\\A\\A_5chai\\honey_pot\\part_08_DOCKER_DEPLOYMENT\\secrets\\part3_analyst_api_key.txt",
+                    "Target": "/run/secrets/part3_analyst_api_key",
+                    "ReadOnly": true,
+                    "BindOptions": {}
+                },
+                {
+                    "Type": "bind",
+                    "Source": "D:\\A\\A_5chai\\honey_pot\\part_08_DOCKER_DEPLOYMENT\\secrets\\postgres_password.txt",
+                    "Target": "/run/secrets/postgres_password",
+                    "ReadOnly": true,
+                    "BindOptions": {}
+                },
+                {
+                    "Type": "bind",
+                    "Source": "D:\\A\\A_5chai\\honey_pot\\part_08_DOCKER_DEPLOYMENT\\secrets\\redis_password.txt",
+                    "Target": "/run/secrets/redis_password",
+                    "ReadOnly": true,
+                    "BindOptions": {}
+                }
+            ],
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "bind",
+                "Source": "D:\\A\\A_5chai\\honey_pot\\part_08_DOCKER_DEPLOYMENT\\secrets\\part3_analyst_api_key.txt",
+                "Destination": "/run/secrets/part3_analyst_api_key",
+                "Mode": "",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "D:\\A\\A_5chai\\honey_pot\\part_08_DOCKER_DEPLOYMENT\\secrets\\part3_ingest_api_key.txt",
+                "Destination": "/run/secrets/part3_ingest_api_key",
+                "Mode": "",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "D:\\A\\A_5chai\\honey_pot\\part_08_DOCKER_DEPLOYMENT\\secrets\\postgres_password.txt",
+                "Destination": "/run/secrets/postgres_password",
+                "Mode": "",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "D:\\A\\A_5chai\\honey_pot\\part_08_DOCKER_DEPLOYMENT\\secrets\\redis_password.txt",
+                "Destination": "/run/secrets/redis_password",
+                "Mode": "",
+                "RW": false,
+                "Propagation": "rprivate"
+            }
+        ],
+        "Config": {
+            "Hostname": "b95be35484db",
+            "Domainname": "",
+            "User": "10001:10001",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "8090/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PART3_OIDC_READ_ROLES=honeypot-viewer,honeypot-analyst,honeypot-operator,honeypot-admin",
+                "PART3_OIDC_EXPORT_ROLES=report-export,honeypot-analyst,honeypot-operator,honeypot-admin",
+                "PART3_REDIS_PASSWORD_FILE=/run/secrets/redis_password",
+                "PART3_OIDC_JWKS_URL=http://keycloak:8080/realms/honeypot/protocol/openid-connect/certs",
+                "PART3_OIDC_ISSUER=http://127.0.0.1:8180/realms/honeypot",
+                "PART3_OIDC_REQUIRED_ROLE=honeypot-analyst",
+                "PART3_ANALYST_API_KEY_FILE=/run/secrets/part3_analyst_api_key",
+                "PART3_OIDC_AUDIENCE=honeypot-dashboard",
+                "PART3_INGEST_API_KEY_FILE=/run/secrets/part3_ingest_api_key",
+                "PART3_POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password",
+                "PART3_ROOT_PATH=/api-docs",
+                "PART3_ENVIRONMENT=production",
+                "PART3_CORS_ORIGINS=http://127.0.0.1:8088",
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=A035C8C19219BA821ECEA86B64E628F8D684696D",
+                "PYTHON_VERSION=3.11.18",
+                "PYTHON_SHA256=9120e0a653868f6e3698d36cdd99e5a58903ec9469e448f21d98f7b16d8fa290",
+                "UV_COMPILE_BYTECODE=1",
+                "UV_LINK_MODE=copy",
+                "UV_CACHE_DIR=/tmp/uv-cache",
+                "PYTHONUNBUFFERED=1"
+            ],
+            "Cmd": [
+                "uv",
+                "run",
+                "--no-sync",
+                "uvicorn",
+                "app.main:app",
+                "--host",
+                "0.0.0.0",
+                "--port",
+                "8090",
+                "--proxy-headers",
+                "--forwarded-allow-ips",
+                "*"
+            ],
+            "Healthcheck": {
+                "Test": [
+                    "CMD",
+                    "uv",
+                    "run",
+                    "--no-sync",
+                    "python",
+                    "-c",
+                    "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/healthz', timeout=2)"
+                ],
+                "Interval": 15000000000,
+                "Timeout": 5000000000,
+                "Retries": 8
+            },
+            "Image": "honeypot-research-part3-api:latest",
+            "Volumes": null,
+            "WorkingDir": "/app",
+            "Entrypoint": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "89086350019b06e7a42b79f1c7c85bbe225016f8281e0f376e63ce5f25ba4096",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "postgres:service_healthy:false,redis:service_healthy:false",
+                "com.docker.compose.image": "sha256:f0275ee2a0f56e90b2bb9f397e0f5b99fff1d822c8838ff4061eeff0eb7fc3c3",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "honeypot-research",
+                "com.docker.compose.project.config_files": "D:\\A\\A_5chai\\honey_pot\\part_08_DOCKER_DEPLOYMENT\\compose.yaml",
+                "com.docker.compose.project.working_dir": "D:\\A\\A_5chai\\honey_pot\\part_08_DOCKER_DEPLOYMENT",
+                "com.docker.compose.service": "part3-api",
+                "com.docker.compose.version": "5.0.2"
+            },
+            "StopTimeout": 1
+        },
+        "NetworkSettings": {
+            "SandboxID": "744b8e08f785552f64a5427f98c52f9fa1ffe43acc059b4c20578df061ecf66f",
+            "SandboxKey": "/var/run/docker/netns/744b8e08f785",
+            "Ports": {
+                "8090/tcp": null
+            },
+            "Networks": {
+                "honeypot-research_control": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "honeypot-research-part3-api-1",
+                        "part3-api"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "30988ae18301b8cbbcda52dce0e0fa6ec51136594e78438401a9d2c0e131a8fe",
+                    "EndpointID": "cfdde11e3590b6202b2e8b04f1c4c4d89bf3d3eb8ec73525958168b10a4b8a33",
+                    "Gateway": "",
+                    "IPAddress": "172.20.0.5",
+                    "MacAddress": "ca:68:74:96:3e:60",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "honeypot-research-part3-api-1",
+                        "part3-api",
+                        "b95be35484db"
+                    ]
+                },
+                "honeypot-research_data": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "honeypot-research-part3-api-1",
+                        "part3-api"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "477f4c9cce5449b5d091b8d43abb06605e17be5b621f497ca9a5f3e0d6745951",
+                    "EndpointID": "96ef7d4fee3e295ed335d87cc75fc372200e5bde5c6d2f9412627509106f161c",
+                    "Gateway": "",
+                    "IPAddress": "172.22.0.3",
+                    "MacAddress": "f6:bb:88:58:d7:67",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "honeypot-research-part3-api-1",
+                        "part3-api",
+                        "b95be35484db"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:e51ee46934721faef774c1f450b6dce477425e584c612c48bdd3cd52b700018b",
+            "size": 2391,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "8f3f867ec48c24876e90a3c15eaf681e4ff58fc7a313eaf0771a1d499305a797",
+        "Created": "2026-11-02T07:12:31.536932131Z",
+        "Path": "docker-entrypoint.sh",
+        "Args": [
+            "postgres"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 1062,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-04T23:59:11.886112035Z",
+            "FinishedAt": "2026-11-04T23:59:07.594590624Z",
+            "Health": {
+                "Status": "healthy",
+                "FailingStreak": 0,
+                "Log": [
+                    {
+                        "Start": "2026-11-05T00:23:50.817500735Z",
+                        "End": "2026-11-05T00:23:50.869914578Z",
+                        "ExitCode": 0,
+                        "Output": "/var/run/postgresql:5432 - accepting connections\n"
+                    },
+                    {
+                        "Start": "2026-11-05T00:24:00.870416623Z",
+                        "End": "2026-11-05T00:24:00.939385055Z",
+                        "ExitCode": 0,
+                        "Output": "/var/run/postgresql:5432 - accepting connections\n"
+                    },
+                    {
+                        "Start": "2026-11-05T00:24:10.93985104Z",
+                        "End": "2026-11-05T00:24:11.009657813Z",
+                        "ExitCode": 0,
+                        "Output": "/var/run/postgresql:5432 - accepting connections\n"
+                    },
+                    {
+                        "Start": "2026-11-05T00:24:21.009150012Z",
+                        "End": "2026-11-05T00:24:21.07961246Z",
+                        "ExitCode": 0,
+                        "Output": "/var/run/postgresql:5432 - accepting connections\n"
+                    },
+                    {
+                        "Start": "2026-11-05T00:24:31.08083677Z",
+                        "End": "2026-11-05T00:24:31.159070763Z",
+                        "ExitCode": 0,
+                        "Output": "/var/run/postgresql:5432 - accepting connections\n"
+                    }
+                ]
+            }
+        },
+        "Image": "sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24",
+        "ResolvConfPath": "/var/lib/docker/containers/8f3f867ec48c24876e90a3c15eaf681e4ff58fc7a313eaf0771a1d499305a797/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/8f3f867ec48c24876e90a3c15eaf681e4ff58fc7a313eaf0771a1d499305a797/hostname",
+        "HostsPath": "/var/lib/docker/containers/8f3f867ec48c24876e90a3c15eaf681e4ff58fc7a313eaf0771a1d499305a797/hosts",
+        "LogPath": "/var/lib/docker/containers/8f3f867ec48c24876e90a3c15eaf681e4ff58fc7a313eaf0771a1d499305a797/8f3f867ec48c24876e90a3c15eaf681e4ff58fc7a313eaf0771a1d499305a797-json.log",
+        "Name": "/honeypot-research-postgres-1",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "honeypot-research_postgres_data:/var/lib/postgresql/data:rw"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "honeypot-research_data",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": [
+                "no-new-privileges:true"
+            ],
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "Mounts": [
+                {
+                    "Type": "bind",
+                    "Source": "D:\\A\\A_5chai\\honey_pot\\part_08_DOCKER_DEPLOYMENT\\secrets\\postgres_password.txt",
+                    "Target": "/run/secrets/postgres_password",
+                    "ReadOnly": true,
+                    "BindOptions": {}
+                }
+            ],
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "bind",
+                "Source": "D:\\A\\A_5chai\\honey_pot\\part_08_DOCKER_DEPLOYMENT\\secrets\\postgres_password.txt",
+                "Destination": "/run/secrets/postgres_password",
+                "Mode": "",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "volume",
+                "Name": "honeypot-research_postgres_data",
+                "Source": "/var/lib/docker/volumes/honeypot-research_postgres_data/_data",
+                "Destination": "/var/lib/postgresql/data",
+                "Driver": "local",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": ""
+            }
+        ],
+        "Config": {
+            "Hostname": "8f3f867ec48c",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "5432/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password",
+                "POSTGRES_DB=honeypot",
+                "POSTGRES_USER=honeypot",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "GOSU_VERSION=1.19",
+                "LANG=en_US.utf8",
+                "PG_MAJOR=17",
+                "PG_VERSION=17.11",
+                "PG_SHA256=dd27f2b3c59e73ed14aa3324901242bf69a032a6347805f274e6260322d42979",
+                "DOCKER_PG_LLVM_DEPS=llvm21-dev \t\tclang21",
+                "PGDATA=/var/lib/postgresql/data"
+            ],
+            "Cmd": [
+                "postgres"
+            ],
+            "Healthcheck": {
+                "Test": [
+                    "CMD-SHELL",
+                    "pg_isready -U honeypot -d honeypot"
+                ],
+                "Interval": 10000000000,
+                "Timeout": 5000000000,
+                "Retries": 10
+            },
+            "Image": "postgres:17-alpine",
+            "Volumes": {
+                "/var/lib/postgresql/data": {}
+            },
+            "WorkingDir": "/",
+            "Entrypoint": [
+                "docker-entrypoint.sh"
+            ],
+            "Labels": {
+                "com.docker.compose.config-hash": "70e9900e931bb97cc52b9be480c64c33d4e30396b4ac4faace7fe52eee346714",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "honeypot-research",
+                "com.docker.compose.project.config_files": "D:\\A\\A_5chai\\honey_pot\\part_08_DOCKER_DEPLOYMENT\\compose.yaml",
+                "com.docker.compose.project.working_dir": "D:\\A\\A_5chai\\honey_pot\\part_08_DOCKER_DEPLOYMENT",
+                "com.docker.compose.service": "postgres",
+                "com.docker.compose.version": "5.0.2"
+            },
+            "StopSignal": "SIGINT",
+            "StopTimeout": 1
+        },
+        "NetworkSettings": {
+            "SandboxID": "46882eafd86b5553e73ff310b41ba95a8622966b3fa16bd660f855339a16ca02",
+            "SandboxKey": "/var/run/docker/netns/46882eafd86b",
+            "Ports": {
+                "5432/tcp": null
+            },
+            "Networks": {
+                "honeypot-research_data": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "honeypot-research-postgres-1",
+                        "postgres"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "477f4c9cce5449b5d091b8d43abb06605e17be5b621f497ca9a5f3e0d6745951",
+                    "EndpointID": "ff6bbaf4dd32a24ef13578b5c6656b869ca0a4fa11ef4639e2f91302ef578b4a",
+                    "Gateway": "",
+                    "IPAddress": "172.22.0.2",
+                    "MacAddress": "86:df:39:a7:e6:51",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "honeypot-research-postgres-1",
+                        "postgres",
+                        "8f3f867ec48c"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:aa90e97ee862e558111d34cfb8b2c4bec768c2b039fb791341686928560263b3",
+            "size": 2866,
+            "annotations": {
+                "com.docker.official-images.bashbrew.arch": "amd64",
+                "org.opencontainers.image.base.digest": "sha256:d56c381f961d307a21b3ca004cf1e3910f106644aefb1f43e654c8a56c4fd395",
+                "org.opencontainers.image.base.name": "alpine:3.24",
+                "org.opencontainers.image.created": "2026-09-17T21:29:04Z",
+                "org.opencontainers.image.revision": "2603e26e245e558218728ee14e0a42dcb020dc7f",
+                "org.opencontainers.image.source": "https://github.com/docker-library/postgres.git#2603e26e245e558218728ee14e0a42dcb020dc7f:17/alpine3.24",
+                "org.opencontainers.image.url": "https://hub.docker.com/_/postgres",
+                "org.opencontainers.image.version": "17.11-alpine3.24"
+            },
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "f4e6b594cd556d2fce6bc1601365dea7cbe275ca1394ce44419a95dd223b2ecd",
+        "Created": "2026-11-02T07:12:31.540831245Z",
+        "Path": "docker-entrypoint.sh",
+        "Args": [
+            "/bin/sh",
+            "-ec",
+            "exec redis-server --appendonly yes --requirepass \"$(cat /run/secrets/redis_password)\""
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 1168,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-04T23:59:11.960329269Z",
+            "FinishedAt": "2026-11-04T23:59:07.59459057Z",
+            "Health": {
+                "Status": "healthy",
+                "FailingStreak": 0,
+                "Log": [
+                    {
+                        "Start": "2026-11-05T00:23:53.15416618Z",
+                        "End": "2026-11-05T00:23:53.217145347Z",
+                        "ExitCode": 0,
+                        "Output": "Warning: Using a password with '-a' or '-u' option on the command line interface may not be safe.\nPONG\n"
+                    },
+                    {
+                        "Start": "2026-11-05T00:24:03.218813532Z",
+                        "End": "2026-11-05T00:24:03.28132066Z",
+                        "ExitCode": 0,
+                        "Output": "Warning: Using a password with '-a' or '-u' option on the command line interface may not be safe.\nPONG\n"
+                    },
+                    {
+                        "Start": "2026-11-05T00:24:13.28025728Z",
+                        "End": "2026-11-05T00:24:13.335646506Z",
+                        "ExitCode": 0,
+                        "Output": "Warning: Using a password with '-a' or '-u' option on the command line interface may not be safe.\nPONG\n"
+                    },
+                    {
+                        "Start": "2026-11-05T00:24:23.336986307Z",
+                        "End": "2026-11-05T00:24:23.419587801Z",
+                        "ExitCode": 0,
+                        "Output": "Warning: Using a password with '-a' or '-u' option on the command line interface may not be safe.\nPONG\n"
+                    },
+                    {
+                        "Start": "2026-11-05T00:24:33.420315774Z",
+                        "End": "2026-11-05T00:24:33.64717339Z",
+                        "ExitCode": 0,
+                        "Output": "Warning: Using a password with '-a' or '-u' option on the command line interface may not be safe.\nPONG\n"
+                    }
+                ]
+            }
+        },
+        "Image": "sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499",
+        "ResolvConfPath": "/var/lib/docker/containers/f4e6b594cd556d2fce6bc1601365dea7cbe275ca1394ce44419a95dd223b2ecd/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/f4e6b594cd556d2fce6bc1601365dea7cbe275ca1394ce44419a95dd223b2ecd/hostname",
+        "HostsPath": "/var/lib/docker/containers/f4e6b594cd556d2fce6bc1601365dea7cbe275ca1394ce44419a95dd223b2ecd/hosts",
+        "LogPath": "/var/lib/docker/containers/f4e6b594cd556d2fce6bc1601365dea7cbe275ca1394ce44419a95dd223b2ecd/f4e6b594cd556d2fce6bc1601365dea7cbe275ca1394ce44419a95dd223b2ecd-json.log",
+        "Name": "/honeypot-research-redis-1",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "honeypot-research_redis_data:/data:rw"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "honeypot-research_control",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": [
+                "no-new-privileges:true"
+            ],
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "Mounts": [
+                {
+                    "Type": "bind",
+                    "Source": "D:\\A\\A_5chai\\honey_pot\\part_08_DOCKER_DEPLOYMENT\\secrets\\redis_password.txt",
+                    "Target": "/run/secrets/redis_password",
+                    "ReadOnly": true,
+                    "BindOptions": {}
+                }
+            ],
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "bind",
+                "Source": "D:\\A\\A_5chai\\honey_pot\\part_08_DOCKER_DEPLOYMENT\\secrets\\redis_password.txt",
+                "Destination": "/run/secrets/redis_password",
+                "Mode": "",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "volume",
+                "Name": "honeypot-research_redis_data",
+                "Source": "/var/lib/docker/volumes/honeypot-research_redis_data/_data",
+                "Destination": "/data",
+                "Driver": "local",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": ""
+            }
+        ],
+        "Config": {
+            "Hostname": "f4e6b594cd55",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "6379/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "REDIS_VERSION=7.4.11"
+            ],
+            "Cmd": [
+                "/bin/sh",
+                "-ec",
+                "exec redis-server --appendonly yes --requirepass \"$(cat /run/secrets/redis_password)\""
+            ],
+            "Healthcheck": {
+                "Test": [
+                    "CMD-SHELL",
+                    "redis-cli -a \"$(cat /run/secrets/redis_password)\" ping | grep PONG"
+                ],
+                "Interval": 10000000000,
+                "Timeout": 5000000000,
+                "Retries": 10
+            },
+            "Image": "redis:7.4-alpine",
+            "Volumes": {
+                "/data": {}
+            },
+            "WorkingDir": "/data",
+            "Entrypoint": [
+                "docker-entrypoint.sh"
+            ],
+            "Labels": {
+                "com.docker.compose.config-hash": "019acef86c2a5bde8930377ba74c17cea7244ae88148e1d9b3c315f584c2d851",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "honeypot-research",
+                "com.docker.compose.project.config_files": "D:\\A\\A_5chai\\honey_pot\\part_08_DOCKER_DEPLOYMENT\\compose.yaml",
+                "com.docker.compose.project.working_dir": "D:\\A\\A_5chai\\honey_pot\\part_08_DOCKER_DEPLOYMENT",
+                "com.docker.compose.service": "redis",
+                "com.docker.compose.version": "5.0.2"
+            },
+            "StopTimeout": 1
+        },
+        "NetworkSettings": {
+            "SandboxID": "2019df733c6bd0ac18a28224c248ab37ccca0c550785cac004777a6f99a1b3df",
+            "SandboxKey": "/var/run/docker/netns/2019df733c6b",
+            "Ports": {
+                "6379/tcp": null
+            },
+            "Networks": {
+                "honeypot-research_control": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "honeypot-research-redis-1",
+                        "redis"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "30988ae18301b8cbbcda52dce0e0fa6ec51136594e78438401a9d2c0e131a8fe",
+                    "EndpointID": "1a1101e85a99bd74ac681ffb70c2f29cfb2f18787c4d10a36691570d13f70a1d",
+                    "Gateway": "",
+                    "IPAddress": "172.20.0.9",
+                    "MacAddress": "6e:05:bf:4b:5c:92",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "honeypot-research-redis-1",
+                        "redis",
+                        "f4e6b594cd55"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:ca0acbb137c1dc3339c8b147a58fd6f42775d4599327b50e7b116c23de501af2",
+            "size": 2288,
+            "annotations": {
+                "com.docker.official-images.bashbrew.arch": "amd64",
+                "org.opencontainers.image.base.digest": "sha256:3c81aa9a3d770b316568f4499e30461a5cd3fbd7180bd89e28e34894c7845832",
+                "org.opencontainers.image.base.name": "alpine:3.21",
+                "org.opencontainers.image.created": "2026-09-17T21:32:00Z",
+                "org.opencontainers.image.revision": "74654c612ee06275377d483dc4e134e57b463e9e",
+                "org.opencontainers.image.source": "https://github.com/redis/docker-library-redis.git#74654c612ee06275377d483dc4e134e57b463e9e:alpine",
+                "org.opencontainers.image.url": "https://hub.docker.com/_/redis",
+                "org.opencontainers.image.version": "7.4.11-alpine"
+            },
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    }
+]

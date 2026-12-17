@@ -1,0 +1,3 @@
+﻿EVE_PATH=D:\A\A_5chai\honey_pot\part_05_IDS_ML_DETECTION\runtime\suricata-windows\eve.json
+EVE_FILE_NOT_FOUND
+

@@ -1,0 +1,424 @@
+﻿[
+    {
+        "Id":  "f644ab3744e3",
+        "Name":  "honeypot-research-cowrie-1",
+        "Image":  "cowrie/cowrie:latest",
+        "State":  "running",
+        "Health":  "healthy",
+        "Networks":  [
+                         "honeypot-research_lure"
+                     ],
+        "PortBindings":  [
+                             "2222/tcp=NOT_PUBLISHED",
+                             "2223/tcp=NOT_PUBLISHED"
+                         ],
+        "ReadonlyRootfs":  false,
+        "CapDrop":  [
+                        "ALL"
+                    ],
+        "SecurityOpt":  [
+                            "no-new-privileges:true"
+                        ],
+        "MountDestinations":  [
+                                  "/cowrie/cowrie-git/etc/userdb.txt [RW=False]",
+                                  "/cowrie/cowrie-git/var [RW=True]",
+                                  "/cowrie/cowrie-git/etc [RW=True]"
+                              ]
+    },
+    {
+        "Id":  "ddbc9e5f1471",
+        "Name":  "honeypot-research-cowrie-forwarder-1",
+        "Image":  "honeypot-research-part3-api:latest",
+        "State":  "running",
+        "Health":  "healthy",
+        "Networks":  [
+                         "honeypot-research_control",
+                         "honeypot-research_lure"
+                     ],
+        "PortBindings":  [
+                             "8090/tcp=NOT_PUBLISHED"
+                         ],
+        "ReadonlyRootfs":  true,
+        "CapDrop":  [
+                        "ALL"
+                    ],
+        "SecurityOpt":  [
+                            "no-new-privileges:true"
+                        ],
+        "MountDestinations":  [
+                                  "/cowrie [RW=False]",
+                                  "/run/secrets/part3_ingest_api_key [RW=False]"
+                              ]
+    },
+    {
+        "Id":  "30ba0ca91129",
+        "Name":  "honeypot-research-edge-1",
+        "Image":  "owasp/modsecurity-crs:nginx-alpine",
+        "State":  "running",
+        "Health":  "healthy",
+        "Networks":  [
+                         "honeypot-research_control",
+                         "honeypot-research_lure",
+                         "honeypot-research_public"
+                     ],
+        "PortBindings":  [
+                             "127.0.0.1:8088-\u003e8088/tcp",
+                             "127.0.0.1:8090-\u003e8090/tcp"
+                         ],
+        "ReadonlyRootfs":  false,
+        "CapDrop":  [
+                        "ALL"
+                    ],
+        "SecurityOpt":  [
+                            "no-new-privileges:true"
+                        ],
+        "MountDestinations":  [
+                                  "/etc/nginx/templates/nginx.conf.template [RW=False]",
+                                  "/etc/nginx/conf.d/honeypot.conf [RW=False]"
+                              ]
+    },
+    {
+        "Id":  "a409620d32a8",
+        "Name":  "honeypot-research-grafana-1",
+        "Image":  "grafana/grafana:12.1.1",
+        "State":  "running",
+        "Health":  "not-defined",
+        "Networks":  [
+                         "honeypot-research_auth",
+                         "honeypot-research_control",
+                         "honeypot-research_public"
+                     ],
+        "PortBindings":  [
+                             "127.0.0.1:3000-\u003e3000/tcp"
+                         ],
+        "ReadonlyRootfs":  false,
+        "CapDrop":  null,
+        "SecurityOpt":  [
+                            "no-new-privileges:true"
+                        ],
+        "MountDestinations":  [
+                                  "/var/lib/grafana/dashboards [RW=False]",
+                                  "/run/secrets/grafana_oauth_client_secret [RW=False]",
+                                  "/run/secrets/grafana_admin_password [RW=False]",
+                                  "/var/lib/grafana [RW=True]",
+                                  "/etc/grafana/provisioning [RW=False]"
+                              ]
+    },
+    {
+        "Id":  "dd6ae338571b",
+        "Name":  "honeypot-research-keycloak-1",
+        "Image":  "quay.io/keycloak/keycloak:26.4.7",
+        "State":  "running",
+        "Health":  "healthy",
+        "Networks":  [
+                         "honeypot-research_auth",
+                         "honeypot-research_control",
+                         "honeypot-research_public"
+                     ],
+        "PortBindings":  [
+                             "0.0.0.0:8180-\u003e8080/tcp",
+                             ":::8180-\u003e8080/tcp"
+                         ],
+        "ReadonlyRootfs":  false,
+        "CapDrop":  null,
+        "SecurityOpt":  [
+                            "no-new-privileges:true"
+                        ],
+        "MountDestinations":  [
+                                  "/run/secrets/prometheus_oauth_client_secret [RW=False]",
+                                  "/opt/keycloak/data/import/honeypot-realm.json [RW=False]",
+                                  "/run/secrets/keycloak_admin_password [RW=False]",
+                                  "/run/secrets/keycloak_db_password [RW=False]",
+                                  "/run/secrets/grafana_oauth_client_secret [RW=False]",
+                                  "/run/secrets/kibana_oauth_client_secret [RW=False]"
+                              ]
+    },
+    {
+        "Id":  "836b98634091",
+        "Name":  "honeypot-research-keycloak-db-1",
+        "Image":  "postgres:17-alpine",
+        "State":  "running",
+        "Health":  "healthy",
+        "Networks":  [
+                         "honeypot-research_auth"
+                     ],
+        "PortBindings":  [
+                             "5432/tcp=NOT_PUBLISHED"
+                         ],
+        "ReadonlyRootfs":  false,
+        "CapDrop":  null,
+        "SecurityOpt":  [
+                            "no-new-privileges:true"
+                        ],
+        "MountDestinations":  [
+                                  "/var/lib/postgresql/data [RW=True]",
+                                  "/run/secrets/keycloak_db_password [RW=False]"
+                              ]
+    },
+    {
+        "Id":  "e0d4b6dac771",
+        "Name":  "honeypot-research-keycloak-setup-1",
+        "Image":  "quay.io/keycloak/keycloak:26.4.7",
+        "State":  "exited",
+        "Health":  "not-defined",
+        "Networks":  [
+                         "honeypot-research_auth"
+                     ],
+        "PortBindings":  [
+
+                         ],
+        "ReadonlyRootfs":  false,
+        "CapDrop":  null,
+        "SecurityOpt":  [
+                            "no-new-privileges:true"
+                        ],
+        "MountDestinations":  [
+                                  "/run/secrets/prometheus_oauth_client_secret [RW=False]",
+                                  "/setup/setup-observability.sh [RW=False]",
+                                  "/run/secrets/keycloak_admin_password [RW=False]",
+                                  "/run/secrets/grafana_oauth_client_secret [RW=False]",
+                                  "/run/secrets/kibana_oauth_client_secret [RW=False]"
+                              ]
+    },
+    {
+        "Id":  "1cc927cd0028",
+        "Name":  "honeypot-research-lan-web-edge-1",
+        "Image":  "owasp/modsecurity-crs:nginx-alpine",
+        "State":  "running",
+        "Health":  "healthy",
+        "Networks":  [
+                         "honeypot-research_lan_ingress",
+                         "honeypot-research_lure"
+                     ],
+        "PortBindings":  [
+                             "0.0.0.0:8080-\u003e8080/tcp"
+                         ],
+        "ReadonlyRootfs":  false,
+        "CapDrop":  [
+                        "ALL"
+                    ],
+        "SecurityOpt":  [
+                            "no-new-privileges:true"
+                        ],
+        "MountDestinations":  [
+                                  "/etc/nginx/templates/nginx.conf.template [RW=False]",
+                                  "/etc/nginx/conf.d/honeypot.conf [RW=False]"
+                              ]
+    },
+    {
+        "Id":  "d2a76efcd892",
+        "Name":  "honeypot-research-part2-forwarder-1",
+        "Image":  "honeypot-research-part3-api:latest",
+        "State":  "running",
+        "Health":  "healthy",
+        "Networks":  [
+                         "honeypot-research_control",
+                         "honeypot-research_lure"
+                     ],
+        "PortBindings":  [
+                             "8090/tcp=NOT_PUBLISHED"
+                         ],
+        "ReadonlyRootfs":  true,
+        "CapDrop":  [
+                        "ALL"
+                    ],
+        "SecurityOpt":  [
+                            "no-new-privileges:true"
+                        ],
+        "MountDestinations":  [
+                                  "/part2 [RW=False]",
+                                  "/run/secrets/part3_ingest_api_key [RW=False]"
+                              ]
+    },
+    {
+        "Id":  "09266b860af6",
+        "Name":  "honeypot-research-part2-web-1",
+        "Image":  "honeypot-research-part2-web",
+        "State":  "running",
+        "Health":  "healthy",
+        "Networks":  [
+                         "honeypot-research_lure"
+                     ],
+        "PortBindings":  [
+                             "8080/tcp=NOT_PUBLISHED"
+                         ],
+        "ReadonlyRootfs":  true,
+        "CapDrop":  [
+                        "ALL"
+                    ],
+        "SecurityOpt":  [
+                            "no-new-privileges:true"
+                        ],
+        "MountDestinations":  [
+                                  "/app/runtime [RW=True]",
+                                  "/run/secrets/part2_admin_password [RW=False]"
+                              ]
+    },
+    {
+        "Id":  "b95be35484db",
+        "Name":  "honeypot-research-part3-api-1",
+        "Image":  "honeypot-research-part3-api:latest",
+        "State":  "running",
+        "Health":  "healthy",
+        "Networks":  [
+                         "honeypot-research_control",
+                         "honeypot-research_data"
+                     ],
+        "PortBindings":  [
+                             "8090/tcp=NOT_PUBLISHED"
+                         ],
+        "ReadonlyRootfs":  true,
+        "CapDrop":  [
+                        "ALL"
+                    ],
+        "SecurityOpt":  [
+                            "no-new-privileges:true"
+                        ],
+        "MountDestinations":  [
+                                  "/run/secrets/part3_ingest_api_key [RW=False]",
+                                  "/run/secrets/part3_analyst_api_key [RW=False]",
+                                  "/run/secrets/postgres_password [RW=False]",
+                                  "/run/secrets/redis_password [RW=False]"
+                              ]
+    },
+    {
+        "Id":  "e442ee9c1f5c",
+        "Name":  "honeypot-research-part4-dashboard-1",
+        "Image":  "honeypot-research-part4-dashboard",
+        "State":  "running",
+        "Health":  "healthy",
+        "Networks":  [
+                         "honeypot-research_control"
+                     ],
+        "PortBindings":  [
+                             "80/tcp=NOT_PUBLISHED",
+                             "8080/tcp=NOT_PUBLISHED"
+                         ],
+        "ReadonlyRootfs":  true,
+        "CapDrop":  [
+                        "ALL"
+                    ],
+        "SecurityOpt":  [
+                            "no-new-privileges:true"
+                        ],
+        "MountDestinations":  [
+
+                              ]
+    },
+    {
+        "Id":  "8f3f867ec48c",
+        "Name":  "honeypot-research-postgres-1",
+        "Image":  "postgres:17-alpine",
+        "State":  "running",
+        "Health":  "healthy",
+        "Networks":  [
+                         "honeypot-research_data"
+                     ],
+        "PortBindings":  [
+                             "5432/tcp=NOT_PUBLISHED"
+                         ],
+        "ReadonlyRootfs":  false,
+        "CapDrop":  null,
+        "SecurityOpt":  [
+                            "no-new-privileges:true"
+                        ],
+        "MountDestinations":  [
+                                  "/var/lib/postgresql/data [RW=True]",
+                                  "/run/secrets/postgres_password [RW=False]"
+                              ]
+    },
+    {
+        "Id":  "d4332aa1df6e",
+        "Name":  "honeypot-research-prometheus-1",
+        "Image":  "prom/prometheus:v3.5.0",
+        "State":  "running",
+        "Health":  "not-defined",
+        "Networks":  [
+                         "honeypot-research_control"
+                     ],
+        "PortBindings":  [
+                             "9090/tcp=NOT_PUBLISHED"
+                         ],
+        "ReadonlyRootfs":  false,
+        "CapDrop":  null,
+        "SecurityOpt":  [
+                            "no-new-privileges:true"
+                        ],
+        "MountDestinations":  [
+                                  "/etc/prometheus/prometheus.yml [RW=False]",
+                                  "/prometheus [RW=True]"
+                              ]
+    },
+    {
+        "Id":  "c1f8ddabfe71",
+        "Name":  "honeypot-research-prometheus-oauth2-proxy-1",
+        "Image":  "quay.io/oauth2-proxy/oauth2-proxy:v7.15.3",
+        "State":  "running",
+        "Health":  "not-defined",
+        "Networks":  [
+                         "honeypot-research_auth",
+                         "honeypot-research_control",
+                         "honeypot-research_public"
+                     ],
+        "PortBindings":  [
+                             "127.0.0.1:9090-\u003e4180/tcp"
+                         ],
+        "ReadonlyRootfs":  true,
+        "CapDrop":  [
+                        "ALL"
+                    ],
+        "SecurityOpt":  [
+                            "no-new-privileges:true"
+                        ],
+        "MountDestinations":  [
+                                  "/run/secrets/prometheus_oauth_client_secret [RW=False]",
+                                  "/run/secrets/prometheus_oauth_cookie_secret [RW=False]"
+                              ]
+    },
+    {
+        "Id":  "f4e6b594cd55",
+        "Name":  "honeypot-research-redis-1",
+        "Image":  "redis:7.4-alpine",
+        "State":  "running",
+        "Health":  "healthy",
+        "Networks":  [
+                         "honeypot-research_control"
+                     ],
+        "PortBindings":  [
+                             "6379/tcp=NOT_PUBLISHED"
+                         ],
+        "ReadonlyRootfs":  false,
+        "CapDrop":  null,
+        "SecurityOpt":  [
+                            "no-new-privileges:true"
+                        ],
+        "MountDestinations":  [
+                                  "/data [RW=True]",
+                                  "/run/secrets/redis_password [RW=False]"
+                              ]
+    },
+    {
+        "Id":  "b8d09e9a3821",
+        "Name":  "honeypot-research-ssh-edge-1",
+        "Image":  "haproxy:3.2-alpine",
+        "State":  "running",
+        "Health":  "healthy",
+        "Networks":  [
+                         "honeypot-research_lure",
+                         "honeypot-research_public"
+                     ],
+        "PortBindings":  [
+                             "127.0.0.1:2222-\u003e2222/tcp"
+                         ],
+        "ReadonlyRootfs":  true,
+        "CapDrop":  [
+                        "ALL"
+                    ],
+        "SecurityOpt":  [
+                            "no-new-privileges:true"
+                        ],
+        "MountDestinations":  [
+                                  "/usr/local/etc/haproxy/haproxy.cfg [RW=False]"
+                              ]
+    }
+]

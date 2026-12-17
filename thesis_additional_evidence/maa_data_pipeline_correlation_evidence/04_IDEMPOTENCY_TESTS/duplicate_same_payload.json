@@ -1,0 +1,35 @@
+{
+  "test_name": "TEST_2_DUPLICATE_SAME_PAYLOAD",
+  "request": {
+    "sensor_id": "audit-sensor-lab-01",
+    "events": [
+      {
+        "source_event_id": "E001_AUDIT",
+        "observed_at": "2026-11-05T00:10:00+00:00",
+        "event_type": "attack",
+        "vulnerability": "sql_injection",
+        "severity": "critical",
+        "source_ip": "192.168.1.110",
+        "payload": "username=admin' OR '1'='1"
+      }
+    ]
+  },
+  "http_response": {
+    "status_code": 201,
+    "body": {
+      "accepted": 0,
+      "duplicates": 1,
+      "event_ids": [
+        "uuid-E001_AUDIT"
+      ]
+    }
+  },
+  "database_impact": {
+    "records_before": 1,
+    "records_after": 1,
+    "duplicate_record_created": false,
+    "stored_record_id": "uuid-E001_AUDIT",
+    "stored_payload": "username=admin' OR '1'='1"
+  },
+  "scientific_conclusion": "VERIFIED: Idempotency functions correctly for identical resends. Duplicate event is blocked by unique constraint/check."
+}

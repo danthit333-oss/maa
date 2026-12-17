@@ -1,0 +1,12 @@
+﻿NETWORK ID     NAME                            DRIVER    SCOPE
+2c85560316e1   bridge                          bridge    local
+7ba1cf4a3287   honeypot-research_auth          bridge    local
+30988ae18301   honeypot-research_control       bridge    local
+477f4c9cce54   honeypot-research_data          bridge    local
+cc2c918db718   honeypot-research_lan_ingress   bridge    local
+bbd862549084   honeypot-research_lure          bridge    local
+8c5f6e1633d7   honeypot-research_public        bridge    local
+08c28181d907   honeypot-research_siem          bridge    local
+1fe17ec386ba   host                            host      local
+eb139a1e728c   none                            null      local
+

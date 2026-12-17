@@ -1,0 +1,56 @@
+﻿========================================================================
+1. CẤU HÌNH THỰC TẾ MODSECURITY TRONG CONTAINER LAN-WEB-EDGE
+========================================================================
+--- File: /etc/modsecurity.d/setup.conf ---
+# Note: the plugin rules will be uncommented when the container starts,
+# depending on whether the respective files exist. This works around
+# the issue that ModSecurity doesn't support optional includes on NGiNX.
+
+# Allow custom rules to be specified in:
+# /opt/modsecurity/rules/{before,after}-crs/*.conf
+
+Include /etc/modsecurity.d/modsecurity.conf
+Include /etc/modsecurity.d/modsecurity-override.conf
+
+Include /etc/modsecurity.d/owasp-crs/crs-setup.conf
+
+Include /etc/modsecurity.d/owasp-crs/plugins/*-config.conf
+Include /etc/modsecurity.d/owasp-crs/plugins/*-before.conf
+
+Include /etc/modsecurity.d/owasp-crs/rules/*.conf
+
+Include /etc/modsecurity.d/owasp-crs/plugins/*-after.conf
+
+--- File: /etc/modsecurity.d/modsecurity.conf (Các dòng cấu hình cốt lõi) ---
+SecRuleEngine on
+SecAuditEngine RelevantOnly
+SecAuditLogRelevantStatus "^(?:5|4(?!04))"
+SecAuditLogParts ABIJDEFHZ
+SecAuditLogType Serial
+SecAuditLog /dev/stdout
+SecAuditLogFormat JSON
+SecAuditLogStorageDir /var/log/modsecurity/audit/
+
+--- File: /etc/nginx/conf.d/default.conf (Chỉ thị ghi đè SecRuleEngine theo location) ---
+
+========================================================================
+2. CẤU HÌNH THỰC TẾ MODSECURITY TRONG CONTAINER EDGE (CONTROL PLANE)
+========================================================================
+--- File: /etc/modsecurity.d/modsecurity.conf (Các dòng cốt lõi) ---
+SecRuleEngine on
+SecAuditEngine RelevantOnly
+SecAuditLogRelevantStatus "^(?:5|4(?!04))"
+SecAuditLogParts ABIJDEFHZ
+SecAuditLogType Serial
+SecAuditLog /dev/stdout
+SecAuditLogFormat JSON
+SecAuditLogStorageDir /var/log/modsecurity/audit/
+
+--- File: /etc/nginx/conf.d/default.conf (Chỉ thị ghi đè SecRuleEngine theo location) ---
+
+========================================================================
+3. BẢN GHI LOG THỰC TẾ TỪ DOCKER LOGS (LAN-WEB-EDGE)
+========================================================================
+--- A. Bản ghi ModSecurity JSON Audit Log mẫu trích xuất từ stdout ---
+
+--- B. Bản ghi Nginx Access Log mẫu trích xuất từ stdout ---

@@ -1,0 +1,7 @@
+honeypot-research-part2-web-1: State='running', Health='healthy'
+honeypot-research-part2-forwarder-1: State='running', Health='healthy'
+honeypot-research-cowrie-forwarder-1: State='running', Health='healthy'
+honeypot-research-part3-api-1: State='running', Health='healthy'
+honeypot-research-postgres-1: State='running', Health='healthy'
+honeypot-research-redis-1: State='running', Health='healthy'
+honeypot-research-correlation-1: State=NOT_DEPLOYED, Reason=Profile 'siem' not started

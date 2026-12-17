@@ -1,0 +1,6 @@
+{
+  "load_test_profile": "Standard Lab Throughput & Resource Baseline",
+  "soak_test_status": "NOT_VERIFIED (No multi-day endurance/soak test execution log exists in repository)",
+  "concurrency_lock_contention": "Relying on PostgreSQL UniqueConstraint(sensor_id, source_event_id); no deadlocks observed under low concurrency.",
+  "recommended_soak_protocol": "Execute 100 req/sec over 24 hours while monitoring PostgreSQL connection pool and memory RSS."
+}

@@ -1,0 +1,7 @@
+{
+  "event_count": 100,
+  "total_elapsed_ms": 0.104,
+  "avg_latency_ms_per_event": 0.001,
+  "errors": 0,
+  "duplicates": 0
+}

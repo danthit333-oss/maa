@@ -1,0 +1,33 @@
+﻿========================================================================
+1. CÁC QUY TẮC INBOUND LIÊN QUAN ĐẾN CỔNG TCP 8080 VÀ 8180 TRÊN WINDOWS
+========================================================================
+
+Name                  DisplayName               Action Enabled Profile Protocol LocalPort RemoteAddress Program
+----                  -----------               ------ ------- ------- -------- --------- ------------- -------
+Honeypot-LAN-Web-8080 Honeypot LAN Web TCP 8080  Allow    True     Any TCP      8080      LocalSubnet   Any    
+
+
+
+========================================================================
+2. KIỂM TRA QUY TẮC BLOCK CỦA TIẾN TRÌNH DOCKER TRÊN MÁY HOST
+========================================================================
+
+Name                                                                                                                DisplayName            Action Enabled Profile Protocol LocalPort Program                                                        
+----                                                                                                                -----------            ------ ------- ------- -------- --------- -------                                                        
+TCP Query User{4786BEA1-45C1-4B7D-8253-7CA92C2DF5D2}C:\program files\docker\docker\resources\com.docker.backend.exe Docker Desktop Backend  Block    True  Public TCP      Any       C:\program files\docker\docker\resources\com.docker.backend.exe
+UDP Query User{71FEF164-EA14-43D8-8CF2-C55209357731}C:\program files\docker\docker\resources\com.docker.backend.exe Docker Desktop Backend  Block    True  Public UDP      Any       C:\program files\docker\docker\resources\com.docker.backend.exe
+
+
+
+========================================================================
+3. THÔNG SỐ PROFILE TƯỜNG LỬA WINDOWS
+========================================================================
+
+Name    Enabled DefaultInboundAction DefaultOutboundAction
+----    ------- -------------------- ---------------------
+Domain     True        NotConfigured         NotConfigured
+Private    True        NotConfigured         NotConfigured
+Public     True        NotConfigured         NotConfigured
+
+
+

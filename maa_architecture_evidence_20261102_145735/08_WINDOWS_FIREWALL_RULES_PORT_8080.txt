@@ -1,0 +1,16 @@
+﻿===== INBOUND RULES MATCHING PORT 8080 OR 8180 =====
+
+Name                  DisplayName               Enabled Action Profile Protocol LocalPort RemoteAddress
+----                  -----------               ------- ------ ------- -------- --------- -------------
+Honeypot-LAN-Web-8080 Honeypot LAN Web TCP 8080    True  Allow     Any TCP      8080      LocalSubnet  
+
+
+===== PROCESS LISTENING ON PORT 5432 (HOST) =====
+
+LocalAddress LocalPort  PID  State ServiceName       ServicePath                                                                                                                              
+------------ ---------  ---  ----- -----------       -----------                                                                                                                              
+::                5432 8300 Listen postgresql-x64-18 "D:\Environment\NCKH_phan_mem\SQL\APP\bin\pg_ctl.exe" runservice -N "postgresql-x64-18" -D "D:\Environment\NCKH_phan_mem\SQL\APP\data" -w
+0.0.0.0           5432 8300 Listen postgresql-x64-18 "D:\Environment\NCKH_phan_mem\SQL\APP\bin\pg_ctl.exe" runservice -N "postgresql-x64-18" -D "D:\Environment\NCKH_phan_mem\SQL\APP\data" -w
+
+
+

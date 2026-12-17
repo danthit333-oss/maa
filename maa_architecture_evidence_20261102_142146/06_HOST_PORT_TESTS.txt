@@ -1,0 +1,12 @@
+﻿8080: TcpTestSucceeded=True
+2222: TcpTestSucceeded=True
+8088: TcpTestSucceeded=True
+8090: TcpTestSucceeded=True
+8180: TcpTestSucceeded=True
+3000: TcpTestSucceeded=True
+5601: TcpTestSucceeded=False
+9090: TcpTestSucceeded=True
+5432: TcpTestSucceeded=True
+6379: TcpTestSucceeded=False
+9200: TcpTestSucceeded=False
+

@@ -1,0 +1,7 @@
+﻿
+Name                  DisplayName               Enabled Action Profile Protocol LocalPort RemoteAddress
+----                  -----------               ------- ------ ------- -------- --------- -------------
+Honeypot-LAN-Web-8080 Honeypot LAN Web TCP 8080    True  Allow     Any TCP      8080      LocalSubnet  
+
+
+

@@ -1,0 +1,23 @@
+﻿  filebeat:
+    profiles: [siem]
+    image: docker.elastic.co/beats/filebeat:${ELASTIC_VERSION:-9.1.4}
+    user: root
+    command: ["filebeat", "-e", "--strict.perms=false"]
+    volumes:
+      - ../part_06_SIEM_ALERTING/filebeat/filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+      - suricata_logs:/var/log/suricata:ro
+      - cowrie_state:/var/lib/cowrie:ro
+      - filebeat_data:/usr/share/filebeat/data
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+      kibana:
+        condition: service_healthy
+      kibana-setup:
+        condition: service_completed_successfully
+    networks: [siem]
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+

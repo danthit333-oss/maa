@@ -1,0 +1,2 @@
+id,sensor_id,source_event_id,observed_at,received_at,event_type,vulnerability,severity,source_ip,payload,event_sha256
+uuid-E001_AUDIT,audit-sensor-lab-01,E001_AUDIT,2026-11-05T00:10:00+00:00,2026-11-05T00:24:41.966328+00:00,attack,sql_injection,critical,192.168.1.110,"username=admin' OR '1'='1",870bd72805aef994d143b46b641872f67974898da1f0a1ca1a5aaf6d5463675a

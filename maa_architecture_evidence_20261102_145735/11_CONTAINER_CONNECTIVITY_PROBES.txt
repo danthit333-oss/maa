@@ -1,0 +1,42 @@
+﻿===== SOURCE SERVICE: part2-web | CONTAINER: 09266b860af63f5a3bcb4d4b5d7ab6b27b971f242590e49d38fd780b18d044b5 =====
+--- 1. DNS RESOLUTION PROBES ---
+postgres:5432 -> BLOCKED_OR_UNRESOLVED (gaierror: [Errno -3] Temporary failure in name resolution)
+redis:6379 -> BLOCKED_OR_UNRESOLVED (gaierror: [Errno -3] Temporary failure in name resolution)
+elasticsearch:9200 -> BLOCKED_OR_UNRESOLVED (gaierror: [Errno -3] Temporary failure in name resolution)
+part3-api:8090 -> BLOCKED_OR_UNRESOLVED (gaierror: [Errno -3] Temporary failure in name resolution)
+cowrie:2222 -> CONNECTED (172.19.0.3)
+part2-web:8080 -> CONNECTED (172.19.0.2)
+--- 2. DIRECT IP TCP SOCKET PROBES ---
+[postgres (data net)] 172.22.0.2:5432 -> NETWORK/HOST UNREACHABLE (OSError [ENETUNREACH/101]: [Errno 101] Network is unreachable)
+[redis (control net)] 172.20.0.2:6379 -> NETWORK/HOST UNREACHABLE (OSError [ENETUNREACH/101]: [Errno 101] Network is unreachable)
+[part3-api (control net)] 172.20.0.3:8090 -> NETWORK/HOST UNREACHABLE (OSError [ENETUNREACH/101]: [Errno 101] Network is unreachable)
+[part3-api (data net)] 172.22.0.3:8090 -> NETWORK/HOST UNREACHABLE (OSError [ENETUNREACH/101]: [Errno 101] Network is unreachable)
+===== SOURCE SERVICE: part2-forwarder | CONTAINER: d2a76efcd8927db47ac7b50d384cd8a01fc9b175997ee7ece195d6ea5f0f55d6 =====
+--- 1. DNS RESOLUTION PROBES ---
+postgres:5432 -> BLOCKED_OR_UNRESOLVED (gaierror: [Errno -3] Temporary failure in name resolution)
+redis:6379 -> CONNECTED (172.20.0.2)
+elasticsearch:9200 -> BLOCKED_OR_UNRESOLVED (gaierror: [Errno -3] Temporary failure in name resolution)
+part3-api:8090 -> CONNECTED (172.20.0.3)
+cowrie:2222 -> CONNECTED (172.19.0.3)
+part2-web:8080 -> CONNECTED (172.19.0.2)
+--- 2. DIRECT IP TCP SOCKET PROBES ---
+[postgres (data net)] 172.22.0.2:5432 -> NETWORK/HOST UNREACHABLE (OSError [ENETUNREACH/101]: [Errno 101] Network is unreachable)
+[redis (control net)] 172.20.0.2:6379 -> CONNECTED
+[part3-api (control net)] 172.20.0.3:8090 -> CONNECTED
+[part3-api (data net)] 172.22.0.3:8090 -> NETWORK/HOST UNREACHABLE (OSError [ENETUNREACH/101]: [Errno 101] Network is unreachable)
+===== SOURCE SERVICE: part3-api | CONTAINER: b95be35484db49e4684c004775f3780ef106331bcb9acef4a19fadfc5ec817f9 =====
+--- 1. DNS RESOLUTION PROBES ---
+postgres:5432 -> CONNECTED (172.22.0.2)
+redis:6379 -> CONNECTED (172.20.0.2)
+elasticsearch:9200 -> BLOCKED_OR_UNRESOLVED (gaierror: [Errno -3] Temporary failure in name resolution)
+part3-api:8090 -> CONNECTED (172.20.0.3)
+cowrie:2222 -> BLOCKED_OR_UNRESOLVED (gaierror: [Errno -3] Temporary failure in name resolution)
+part2-web:8080 -> BLOCKED_OR_UNRESOLVED (gaierror: [Errno -3] Temporary failure in name resolution)
+--- 2. DIRECT IP TCP SOCKET PROBES ---
+[postgres (data net)] 172.22.0.2:5432 -> CONNECTED
+[redis (control net)] 172.20.0.2:6379 -> CONNECTED
+[part3-api (control net)] 172.20.0.3:8090 -> CONNECTED
+[part3-api (data net)] 172.22.0.3:8090 -> CONNECTED
+===== SOURCE SERVICE: correlation | CONTAINER:  =====
+SERVICE_NOT_RUNNING_OR_NOT_CREATED
+

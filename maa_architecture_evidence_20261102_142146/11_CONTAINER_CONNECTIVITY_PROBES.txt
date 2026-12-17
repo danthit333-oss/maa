@@ -1,0 +1,36 @@
+﻿===== SOURCE SERVICE: part2-web | CONTAINER: 09266b860af63f5a3bcb4d4b5d7ab6b27b971f242590e49d38fd780b18d044b5 =====
+docker :   File "<string>", line 7
+At D:\A\A_5chai\honey_pot\THU_THAP_BANG_CHUNG_MAA.ps1:152 char:20
++         if ($id) { docker exec $id python -c $probe 2>&1 }
++                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (  File "<string>", line 7:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    print(f{host}:{port}
+          ^^^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?
+===== SOURCE SERVICE: part2-forwarder | CONTAINER: d2a76efcd8927db47ac7b50d384cd8a01fc9b175997ee7ece195d6ea5f0f55d6 =====
+docker :   File "<string>", line 7
+At D:\A\A_5chai\honey_pot\THU_THAP_BANG_CHUNG_MAA.ps1:152 char:20
++         if ($id) { docker exec $id python -c $probe 2>&1 }
++                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (  File "<string>", line 7:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    print(f{host}:{port}
+          ^^^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?
+===== SOURCE SERVICE: part3-api | CONTAINER: b95be35484db49e4684c004775f3780ef106331bcb9acef4a19fadfc5ec817f9 =====
+docker :   File "<string>", line 7
+At D:\A\A_5chai\honey_pot\THU_THAP_BANG_CHUNG_MAA.ps1:152 char:20
++         if ($id) { docker exec $id python -c $probe 2>&1 }
++                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (  File "<string>", line 7:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    print(f{host}:{port}
+          ^^^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?
+===== SOURCE SERVICE: correlation | CONTAINER:  =====
+SERVICE_NOT_RUNNING_OR_NOT_CREATED
+

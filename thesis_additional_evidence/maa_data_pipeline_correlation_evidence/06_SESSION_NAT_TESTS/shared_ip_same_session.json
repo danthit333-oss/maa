@@ -1,0 +1,29 @@
+{
+  "test_name": "TEST_B_SHARED_IP_SAME_SESSION",
+  "description": "Single actor performing sequence with identical session ID and IP.",
+  "input_events": [
+    {
+      "id": "nat-c1",
+      "source_ip": "198.51.100.25",
+      "observed_at": "2026-11-05T02:00:00+00:00",
+      "vulnerability": "unrestricted_file_upload",
+      "request_metadata": {
+        "session_id": "actor-C-session-gamma",
+        "user_agent": "AttackerC/1.0"
+      }
+    },
+    {
+      "id": "nat-c2",
+      "source_ip": "198.51.100.25",
+      "observed_at": "2026-11-05T02:05:00+00:00",
+      "vulnerability": "command_injection",
+      "request_metadata": {
+        "session_id": "actor-C-session-gamma",
+        "user_agent": "AttackerC/1.0"
+      }
+    }
+  ],
+  "alert_triggered": true,
+  "triggered_rule_id": "upload_then_command",
+  "qualification": "Alert triggered solely because source_ip matched; session_id was not evaluated by correlation logic."
+}

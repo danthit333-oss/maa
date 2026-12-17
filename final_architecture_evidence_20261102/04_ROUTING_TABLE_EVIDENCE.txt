@@ -1,0 +1,46 @@
+================================================================================
+1. BẢNG ĐỊNH TUYẾN /proc/net/route TRONG CONTAINER PART2-WEB
+================================================================================
+
+Iface	Destination	Gateway 	Flags	RefCnt	Use	Metric	Mask		MTU	Window	IRTT                                                       
+eth0	000013AC	00000000	0001	0	0	0	0000FFFF	0	0	0                                                                               
+
+
+Giải mã giá trị trong bảng định tuyến:
+- Iface: eth0 (kết nối mạng honeypot-research_lure)
+- Destination: 000013AC -> Địa chỉ Hex đảo byte: AC.13.00.00 = 172.19.0.0 (Dải subnet lure)
+- Gateway: 00000000 = 0.0.0.0 (Giao tiếp trực tiếp không qua gateway)
+- Mask: 0000FFFF -> 255.255.0.0 (/16)
+- Flags: 0001 = RTF_UP (Tuyến đang hoạt động)
+- Nhận xét kỹ thuật: Bảng định tuyến KHÔNG CÓ tuyến mặc định (Default Gateway Destination 00000000 với Gateway != 0).
+  Do đó, mọi gói tin có địa chỉ đích nằm ngoài dải 172.19.0.0/16 (như 172.20.0.0/16 hay 172.22.0.0/16)
+  đều bị Linux network stack từ chối ngay lập tức với mã lỗi ENETUNREACH (Errno 101: Network is unreachable).
+
+================================================================================
+2. BẢNG ĐỊNH TUYẾN /proc/net/route TRONG CONTAINER PART2-FORWARDER
+================================================================================
+
+Iface	Destination	Gateway 	Flags	RefCnt	Use	Metric	Mask		MTU	Window	IRTT                                                       
+eth0	000013AC	00000000	0001	0	0	0	0000FFFF	0	0	0                                                                               
+eth1	000014AC	00000000	0001	0	0	0	0000FFFF	0	0	0                                                                               
+
+
+Giải mã giá trị trong bảng định tuyến:
+- Iface eth0: Destination 000013AC (172.19.0.0/16 - lure), Gateway 0.0.0.0
+- Iface eth1: Destination 000014AC (172.20.0.0/16 - control), Gateway 0.0.0.0
+- Nhận xét kỹ thuật: Forwarder chỉ có 2 tuyến định tuyến trực tiếp cho dải 172.19.0.0/16 và 172.20.0.0/16.
+  Forwarder KHÔNG CÓ tuyến đường tới dải 172.22.0.0/16 (data network của PostgreSQL).
+  Do đó, khi thử kết nối từ forwarder đến 172.22.0.2:5432, kết quả thu được cũng là ENETUNREACH.
+
+================================================================================
+3. ĐỐI CHIẾU VỚI KẾT QUẢ ĐO THỰC TẾ ENETUNREACH
+================================================================================
+- Socket probe từ part2-web tới 172.22.0.2:5432 -> [Errno 101] Network is unreachable
+- Socket probe từ part2-web tới 172.20.0.2:6379 -> [Errno 101] Network is unreachable
+- Socket probe từ part2-web tới 172.20.0.3:8090 -> [Errno 101] Network is unreachable
+- Socket probe từ part2-forwarder tới 172.22.0.2:5432 -> [Errno 101] Network is unreachable
+
+KẾT LUẬN KHOA HỌC:
+Kết quả lỗi ENETUNREACH hoàn toàn khớp và được giải thích chặt chẽ bởi bảng định tuyến kernel thực tế.
+Trong phạm vi cấu hình bảng định tuyến và không gian mạng container hiện tại, Web Honeypot không có khả năng
+giao tiếp mạng trực tiếp với các dịch vụ cơ sở dữ liệu và điều khiển trung tâm.

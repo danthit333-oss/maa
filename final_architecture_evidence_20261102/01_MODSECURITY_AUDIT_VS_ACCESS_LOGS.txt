@@ -1,0 +1,173 @@
+================================================================================
+MỤC 1: CẤU HÌNH THỰC TẾ CỦA MODSECURITY & NGINX WAF TRONG CONTAINER RUNTIME
+================================================================================
+
+--- 1.1. Tệp /etc/modsecurity.d/setup.conf ---
+# Note: the plugin rules will be uncommented when the container starts,
+# depending on whether the respective files exist. This works around
+# the issue that ModSecurity doesn't support optional includes on NGiNX.
+
+# Allow custom rules to be specified in:
+# /opt/modsecurity/rules/{before,after}-crs/*.conf
+
+Include /etc/modsecurity.d/modsecurity.conf
+Include /etc/modsecurity.d/modsecurity-override.conf
+
+Include /etc/modsecurity.d/owasp-crs/crs-setup.conf
+
+Include /etc/modsecurity.d/owasp-crs/plugins/*-config.conf
+Include /etc/modsecurity.d/owasp-crs/plugins/*-before.conf
+
+Include /etc/modsecurity.d/owasp-crs/rules/*.conf
+
+Include /etc/modsecurity.d/owasp-crs/plugins/*-after.conf
+
+--- 1.2. Các dòng chỉ thị cốt lõi trong /etc/modsecurity.d/modsecurity.conf ---
+SecRuleEngine on
+SecAuditEngine RelevantOnly
+SecAuditLogRelevantStatus "^(?:5|4(?!04))"
+SecAuditLogParts ABIJDEFHZ
+SecAuditLogType Serial
+SecAuditLog /dev/stdout
+SecAuditLogFormat JSON
+SecAuditLogStorageDir /var/log/modsecurity/audit/
+
+--- 1.3. Chỉ thị ghi đè SecRuleEngine trong /etc/nginx/conf.d/honeypot.conf (lan-web-edge) ---
+    modsecurity on;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+    location ~ ^/(dashboard|api|api-docs|lab)(/|$) { return 404; }
+    location = /metrics { return 404; }
+    location = /healthz {
+    location / {
+        modsecurity_rules 'SecRuleEngine DetectionOnly';
+
+--- 1.4. Chỉ thị ghi đè SecRuleEngine trong /etc/nginx/conf.d/honeypot.conf (edge) ---
+    modsecurity on;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+    location = /lab { return 302 /dashboard/; }
+    location ^~ /lab/ { return 302 /dashboard/; }
+    location / {
+        modsecurity_rules 'SecRuleEngine DetectionOnly';
+    location /dashboard/ {
+        modsecurity_rules 'SecRuleEngine DetectionOnly';
+    location /api/ {
+        modsecurity_rules 'SecRuleEngine DetectionOnly';
+    location = /api-docs { return 302 /api-docs/docs; }
+    location /api-docs/ {
+        modsecurity_rules 'SecRuleEngine DetectionOnly';
+    location = /api-health {
+    modsecurity on;
+    location = /api/v1/events {
+    location = /healthz {
+    location / { return 404; }
+
+================================================================================
+MỤC 2: BẢN GHI LOG THỰC TẾ VÀ PHÂN BIỆT BẢN CHẤT LOG
+================================================================================
+
+Tổng số bản ghi ModSecurity JSON bắt được: 198
+Tổng số bản ghi Nginx Access JSON bắt được: 1
+
+--- 2.1. MẪU BẢN GHI THỰC TẾ MODSECURITY JSON AUDIT LOG (Trích xuất từ stdout) ---
+{
+  "transaction": {
+    "client_ip": "127.0.0.1",
+    "time_stamp": "Mon Nov  2 08:22:58 2026",
+    "server_id": "b29c8b8cf8f6633cafce7dcb4d60a3b043398445",
+    "client_port": 58748,
+    "host_ip": "127.0.0.1",
+    "host_port": 8080,
+    "unique_id": "179360777866.222438",
+    "is_interrupted": false,
+    "request": {
+      "method": "GET",
+      "http_version": "1.1",
+      "hostname": "127.0.0.1",
+      "uri": "/healthz",
+      "headers": {
+        "Host": "127.0.0.1:8080",
+        "User-Agent": "Wget",
+        "Accept": "*/*",
+        "Connection": "close"
+      }
+    },
+    "response": {
+      "body": "",
+      "http_code": 200,
+      "headers": {
+        "X-Frame-Options": "SAMEORIGIN",
+        "Referrer-Policy": "no-referrer",
+        "Content-Security-Policy": "default-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; script-src 'self' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; frame-src 'self'; object-src 'none'; base-uri 'self'",
+        "Connection": "close",
+        "X-Request-Id": "6ce26ca8-5864-4b04-98d9-c6e7fb2ce03d",
+        "Server": "nginx",
+        "X-Content-Type-Options": "nosniff",
+        "Content-Type": "application/json",
+        "Content-Length": "51",
+        "Date": "Mon, 02 Nov 2026 08:22:58 GMT",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+        "Cross-Origin-Resource-Policy": "same-origin"
+      }
+    },
+    "producer": {
+      "modsecurity": "ModSecurity v3.0.17 (Linux)",
+      "connector": "ModSecurity-nginx v1.0.4",
+      "secrules_engine": "Enabled",
+      "components": [
+        "OWASP_CRS/4.30.0\""
+      ]
+    },
+    "messages": [
+      {
+        "message": "Host header is a numeric IP address",
+        "details": {
+          "match": "Matched \"Operator `Rx' with parameter `(?:^([\\d.]+|\\[[\\da-f:]+\\]|[\\da-f:]+)(:[\\d]+)?$)' against variable `REQUEST_HEADERS:Host' (Value: `127.0.0.1:8080' )",
+          "reference": "o0,14o0,9o9,5v28,14",
+          "ruleId": "920350",
+          "file": "/etc/modsecurity.d/owasp-crs/rules/REQUEST-920-PROTOCOL-ENFORCEMENT.conf",
+          "lineNumber": "756",
+          "data": "127.0.0.1:8080",
+          "severity": "4",
+          "ver": "OWASP_CRS/4.30.0",
+          "rev": "",
+          "tags": [
+            "modsecurity",
+            "application-multi",
+            "language-multi",
+            "platform-multi",
+            "attack-protocol",
+            "paranoia-level/1",
+            "OWASP_CRS",
+            "OWASP_CRS/PROTOCOL-ENFORCEMENT",
+            "capec/1000/210/272"
+          ],
+          "maturity": "0",
+          "accuracy": "0"
+        }
+      }
+    ]
+  }
+}
+
+--- 2.2. MẪU BẢN GHI THỰC TẾ NGINX ACCESS LOG (Trích xuất từ stdout) ---
+{
+  "time": "2026-11-02T08:22:53+00:00",
+  "request_id": "65fb632c7089afe7cf4e33f0dfa1c8d3",
+  "remote_addr": "172.23.0.1",
+  "method": "GET",
+  "uri": "/",
+  "status": 200,
+  "bytes": 8384,
+  "agent": "curl/8.21.0"
+}
+
+--- 2.3. ĐỐI CHIẾU XÁC MINH NGUỒN GỐC SINH LOG ---
+1. Khẳng định nguồn sinh ModSecurity: Khóa gốc 'transaction', trường 'producer' khai báo rõ:
+   - modsecurity: 'ModSecurity v3.0.17 (Linux)'
+   - connector: 'ModSecurity-nginx v1.0.4'
+   - components: ['OWASP_CRS/4.30.0']
+   - mảng 'messages' chứa ruleId: 920350, file: REQUEST-920-PROTOCOL-ENFORCEMENT.conf.
+   -> Đây 100% là cấu trúc chuẩn của ModSecurity v3 Audit Log Format JSON, không phải Nginx log.
+2. Khẳng định nguồn sinh Nginx: Cấu trúc log_format honeypot_json với các trường cơ bản:
+   - 'time', 'request_id', 'remote_addr', 'method', 'uri', 'status', 'bytes', 'agent'.
+   -> Đây là Access log do Nginx HTTP core sinh ra cho từng request.

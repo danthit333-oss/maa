@@ -1,0 +1,2 @@
+PostgreSQL (honeypot-research-postgres-1) public.events count: 3756
+SQLite (part_02_WEB_HONEYPOT/runtime/honeypot.sqlite3) events count: 26

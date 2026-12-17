@@ -1,0 +1,247 @@
+=== siem/correlation.py ===
+"""Small deterministic correlation engine for honeypot sequences."""
+
+from __future__ import annotations
+
+from collections import defaultdict
+from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
+import hashlib
+from typing import Any
+
+
+def parsed_time(value: str) -> datetime:
+    result = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    return result if result.tzinfo else result.replace(tzinfo=timezone.utc)
+
+
+@dataclass(frozen=True)
+class CorrelationAlert:
+    rule_id: str
+    title: str
+    severity: str
+    source_ip: str
+    observed_at: str
+    evidence_ids: tuple[str, ...]
+    description: str
+
+    def to_part3_event(self) -> dict[str, object]:
+        evidence = ",".join(self.evidence_ids)
+        source_id = hashlib.sha256(f"{self.rule_id}|{self.source_ip}|{evidence}".encode()).hexdigest()
+        return {
+            "source_event_id": f"correlation-{source_id}",
+            "observed_at": self.observed_at,
+            "event_type": "alert",
+            "vulnerability": self.rule_id,
+            "severity": self.severity,
+            "source_ip": self.source_ip,
+            "method": "CORRELATE",
+            "path": "siem://correlation",
+            "payload": self.description,
+            "signals": [f"correlation:{self.rule_id}"],
+            "outcome": "analyst_review_required",
+            "request_metadata": {"title": self.title, "evidence_ids": list(self.evidence_ids)},
+        }
+
+
+def _group_by_source(events: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
+    groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for event in events:
+        groups[str(event.get("source_ip", "unknown"))].append(event)
+    for values in groups.values():
+        values.sort(key=lambda item: parsed_time(item["observed_at"]))
+    return groups
+
+
+def correlate(events: list[dict[str, Any]], rules: list[dict[str, Any]]) -> list[CorrelationAlert]:
+    alerts: list[CorrelationAlert] = []
+    for rule in rules:
+        rule_type = rule["type"]
+        window = timedelta(seconds=int(rule["window_seconds"]))
+        for source_ip, source_events in _group_by_source(events).items():
+            for end_index, end_event in enumerate(source_events):
+                end_time = parsed_time(end_event["observed_at"])
+                window_events = [
+                    item for item in source_events[: end_index + 1]
+                    if end_time - parsed_time(item["observed_at"]) <= window
+                ]
+                matched = False
+                if rule_type == "threshold":
+                    field = rule["field"]
+                    equals = rule.get("equals")
+                    candidates = [item for item in window_events if equals is None or item.get(field) == equals]
+                    matched = len(candidates) >= int(rule["count"])
+                    evidence = candidates[-int(rule["count"]):]
+                elif rule_type == "distinct":
+                    field = rule["field"]
+                    candidates = [item for item in window_events if item.get(field)]
+                    matched = len({item.get(field) for item in candidates}) >= int(rule["count"])
+                    evidence = candidates
+                elif rule_type == "sequence":
+                    sequence = list(rule["values"])
+                    field = rule["field"]
+                    cursor = 0
+                    evidence = []
+                    for item in window_events:
+                        if cursor < len(sequence) and item.get(field) == sequence[cursor]:
+                            evidence.append(item)
+                            cursor += 1
+                    matched = cursor == len(sequence)
+                else:
+                    continue
+                if matched:
+                    ids = tuple(str(item["id"]) for item in evidence)
+                    alerts.append(
+                        CorrelationAlert(
+                            rule_id=rule["id"], title=rule["title"], severity=rule["severity"],
+                            source_ip=source_ip, observed_at=end_event["observed_at"], evidence_ids=ids,
+                            description=rule["description"],
+                        )
+                    )
+                    break
+    return alerts
+
+
+=== siem/io.py ===
+"""HTTP helpers for Part 3 and Elasticsearch."""
+
+from __future__ import annotations
+
+import json
+from urllib.request import Request, urlopen
+
+
+def get_part3_events(api_url: str, api_key: str, since: str | None = None) -> list[dict]:
+    suffix = "?limit=200"
+    if since:
+        from urllib.parse import quote
+        suffix += f"&since={quote(since)}"
+    request = Request(api_url.rstrip("/") + "/api/v1/events" + suffix, headers={"X-API-Key": api_key})
+    with urlopen(request, timeout=20) as response:
+        return json.loads(response.read().decode("utf-8"))["items"]
+
+
+def post_part3_alerts(api_url: str, api_key: str, events: list[dict], sensor_id: str = "siem-correlation-01") -> dict:
+    request = Request(
+        api_url.rstrip("/") + "/api/v1/events",
+        data=json.dumps({"sensor_id": sensor_id, "events": events}).encode("utf-8"),
+        headers={"Content-Type": "application/json", "X-API-Key": api_key}, method="POST",
+    )
+    with urlopen(request, timeout=20) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+
+def bulk_elastic(elastic_url: str, documents: list[dict], api_key: str = "") -> dict:
+    lines = []
+    for document in documents:
+        # Re-running the exporter updates the same ECS event instead of creating
+        # duplicates. Part 3 event identifiers are stable and globally unique.
+        event_id = document.get("event", {}).get("id")
+        action = {"_index": "honeypot-events"}
+        if event_id:
+            action["_id"] = str(event_id)
+        lines.append(json.dumps({"index": action}))
+        lines.append(json.dumps(document, ensure_ascii=False))
+    headers = {"Content-Type": "application/x-ndjson"}
+    if api_key:
+        headers["Authorization"] = f"ApiKey {api_key}"
+    request = Request(
+        elastic_url.rstrip("/") + "/_bulk",
+        data=("\n".join(lines) + "\n").encode("utf-8"), headers=headers, method="POST",
+    )
+    with urlopen(request, timeout=30) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+
+=== siem/run.py ===
+"""Synchronize Part 3 events to Elastic and emit deterministic correlation alerts."""
+
+from __future__ import annotations
+
+import argparse
+import os
+from pathlib import Path
+
+import yaml
+
+from siem.correlation import correlate
+from siem.ecs import to_ecs
+from siem.io import bulk_elastic, get_part3_events, post_part3_alerts
+
+
+def main() -> None:
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--rules", type=Path, default=Path("rules/honeypot_correlation.yml"))
+    cli.add_argument("--part3-url", default=os.getenv("PART6_PART3_API_URL", "http://127.0.0.1:8090"))
+    cli.add_argument("--analyst-key", default=os.getenv("PART6_ANALYST_API_KEY"))
+    cli.add_argument("--ingest-key", default=os.getenv("PART6_INGEST_API_KEY"))
+    cli.add_argument("--elastic-url", default=os.getenv("PART6_ELASTIC_URL", "http://127.0.0.1:9200"))
+    cli.add_argument("--elastic-key", default=os.getenv("PART6_ELASTIC_API_KEY", ""))
+    cli.add_argument("--no-elastic", action="store_true")
+    cli.add_argument("--dry-run", action="store_true")
+    args = cli.parse_args()
+    if not args.analyst_key:
+        raise SystemExit("Set PART6_ANALYST_API_KEY")
+    events = get_part3_events(args.part3_url, args.analyst_key)
+    rules = yaml.safe_load(args.rules.read_text(encoding="utf-8"))["rules"]
+    alerts = correlate(events, rules)
+    print(f"events={len(events)} correlation_alerts={len(alerts)}")
+    if args.dry_run:
+        for alert in alerts:
+            print(alert)
+        return
+    if not args.no_elastic:
+        result = bulk_elastic(args.elastic_url, [to_ecs(event) for event in events], args.elastic_key)
+        print(f"elastic_errors={result.get('errors')}")
+    if alerts:
+        if not args.ingest_key:
+            raise SystemExit("Set PART6_INGEST_API_KEY to persist correlation alerts")
+        result = post_part3_alerts(args.part3_url, args.ingest_key, [alert.to_part3_event() for alert in alerts])
+        print(f"alerts_accepted={result['accepted']} duplicates={result['duplicates']}")
+
+
+if __name__ == "__main__":
+    main()
+
+
+=== rules/honeypot_correlation.yml ===
+rules:
+  - id: repeated_login_activity
+    title: Một nguồn thử đăng nhập nhiều lần
+    type: threshold
+    field: path
+    equals: /auth/login
+    count: 5
+    window_seconds: 60
+    severity: high
+    description: Hệ thống mồi ghi nhận ít nhất năm lượt đăng nhập từ cùng một nguồn trong một phút.
+
+  - id: multi_vector_probe
+    title: Một nguồn thử nhiều kiểu tương tác
+    type: distinct
+    field: vulnerability
+    count: 3
+    window_seconds: 600
+    severity: critical
+    description: Một nguồn đã tương tác với ít nhất ba bề mặt mồi khác nhau trong mười phút.
+
+  - id: upload_then_command
+    title: Tải tệp lên rồi thử nhập lệnh
+    type: sequence
+    field: vulnerability
+    values:
+      - unrestricted_file_upload
+      - command_injection
+    window_seconds: 900
+    severity: critical
+    description: Cùng một nguồn đã tải tệp lên rồi tiếp tục thử nhập lệnh trong môi trường mô phỏng.
+
+  - id: high_request_rate
+    title: Lượng truy cập vào Honeypot tăng cao
+    type: threshold
+    field: event_type
+    equals: request
+    count: 50
+    window_seconds: 60
+    severity: high
+    description: Một nguồn tạo ít nhất năm mươi lượt truy cập được ghi nhận trong một phút.

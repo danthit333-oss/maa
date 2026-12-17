@@ -1,0 +1,18 @@
+NAMES                                         STATUS                    PORTS                                                IMAGE
+honeypot-research-prometheus-oauth2-proxy-1   Up 25 minutes             127.0.0.1:9090->4180/tcp                             quay.io/oauth2-proxy/oauth2-proxy:v7.15.3
+honeypot-research-grafana-1                   Up 25 minutes             127.0.0.1:3000->3000/tcp                             grafana/grafana:12.1.1
+honeypot-research-prometheus-1                Up 25 minutes             9090/tcp                                             prom/prometheus:v3.5.0
+honeypot-research-edge-1                      Up 25 minutes (healthy)   127.0.0.1:8088->8088/tcp, 127.0.0.1:8090->8090/tcp   owasp/modsecurity-crs:nginx-alpine
+honeypot-research-part4-dashboard-1           Up 25 minutes (healthy)   80/tcp, 8080/tcp                                     honeypot-research-part4-dashboard
+honeypot-research-keycloak-setup-1            Exited (0) 2 days ago                                                          quay.io/keycloak/keycloak:26.4.7
+honeypot-research-cowrie-forwarder-1          Up 25 minutes (healthy)   8090/tcp                                             honeypot-research-part3-api:latest
+honeypot-research-part2-forwarder-1           Up 25 minutes (healthy)   8090/tcp                                             honeypot-research-part3-api:latest
+honeypot-research-keycloak-1                  Up 25 minutes (healthy)   0.0.0.0:8180->8080/tcp, [::]:8180->8080/tcp          quay.io/keycloak/keycloak:26.4.7
+honeypot-research-lan-web-edge-1              Up 25 minutes (healthy)   0.0.0.0:8080->8080/tcp                               owasp/modsecurity-crs:nginx-alpine
+honeypot-research-part3-api-1                 Up 25 minutes (healthy)   8090/tcp                                             honeypot-research-part3-api:latest
+honeypot-research-ssh-edge-1                  Up 25 minutes (healthy)   127.0.0.1:2222->2222/tcp                             haproxy:3.2-alpine
+honeypot-research-cowrie-1                    Up 25 minutes (healthy)   2222-2223/tcp                                        cowrie/cowrie:latest
+honeypot-research-redis-1                     Up 25 minutes (healthy)   6379/tcp                                             redis:7.4-alpine
+honeypot-research-postgres-1                  Up 25 minutes (healthy)   5432/tcp                                             postgres:17-alpine
+honeypot-research-keycloak-db-1               Up 25 minutes (healthy)   5432/tcp                                             postgres:17-alpine
+honeypot-research-part2-web-1                 Up 25 minutes (healthy)   8080/tcp                                             honeypot-research-part2-web

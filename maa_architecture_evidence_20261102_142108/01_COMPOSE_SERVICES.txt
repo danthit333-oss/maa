@@ -1,0 +1,12 @@
+﻿docker.exe : unknown shorthand flag: 'f' in -f
+At D:\A\A_5chai\honey_pot\THU_THAP_BANG_CHUNG_MAA.ps1:37 char:39
++ ... "01_COMPOSE_SERVICES.txt" { & docker @composeArgs config --services }
++                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (unknown shorthand flag: 'f' in -f:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+Usage:  docker [OPTIONS] COMMAND [ARG...]
+
+Run 'docker --help' for more information
+

@@ -1,0 +1,560 @@
+﻿===== NETWORK: honeypot-research_auth =====
+[
+    {
+        "Name": "honeypot-research_auth",
+        "Id": "7ba1cf4a3287e558ceacc7edc730a40764dee5b3f05b74c0aa27cb6884fb993e",
+        "Created": "2026-10-05T07:15:48.639020082Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.18.0.0/16",
+                    "Gateway": "172.18.0.1"
+                }
+            ]
+        },
+        "Internal": true,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {
+            "com.docker.network.enable_ipv4": "true",
+            "com.docker.network.enable_ipv6": "false"
+        },
+        "Labels": {
+            "com.docker.compose.config-hash": "e80fe45e9529e8b8fac20a580a495d750e7bfb68a79cd760b264f0c091e72c96",
+            "com.docker.compose.network": "auth",
+            "com.docker.compose.project": "honeypot-research",
+            "com.docker.compose.version": "5.0.2"
+        },
+        "Containers": {
+            "836b98634091d401f700637aa58bcf51061b6c660505250e30ab19e07ef317c0": {
+                "Name": "honeypot-research-keycloak-db-1",
+                "EndpointID": "46e599acab05dd7aae891060de1befb3513395e285ed22d9ba5323c36e41fd02",
+                "MacAddress": "3a:ad:66:53:98:b2",
+                "IPv4Address": "172.18.0.2/16",
+                "IPv6Address": ""
+            },
+            "a409620d32a80ed3ac72c113fdf253edd24430babd499f4b70d6af4be3f65d0a": {
+                "Name": "honeypot-research-grafana-1",
+                "EndpointID": "f012e2e60ab966f5005c6781cd48e1277ee0f440aad67df0bbf0c4704033afa9",
+                "MacAddress": "1e:e1:28:b4:61:3d",
+                "IPv4Address": "172.18.0.5/16",
+                "IPv6Address": ""
+            },
+            "c1f8ddabfe710a9a8a8bdbc880e561b8333a11adcb74d2ae3bcbc8e5a647bc4a": {
+                "Name": "honeypot-research-prometheus-oauth2-proxy-1",
+                "EndpointID": "75f4180867e5d0dbfb96f2af7835dfc32acf78a946bc1dfb6fbabaa9d6cc69ac",
+                "MacAddress": "1e:2c:60:4d:75:aa",
+                "IPv4Address": "172.18.0.4/16",
+                "IPv6Address": ""
+            },
+            "dd6ae338571b9625c6202c1688f31ae9a1c7814e94464187628689d7d626f664": {
+                "Name": "honeypot-research-keycloak-1",
+                "EndpointID": "0d9ed6abd51266c9e9160994866637947db85d50a39dbd2f12bb9e926c023559",
+                "MacAddress": "c6:c9:cc:d4:16:cb",
+                "IPv4Address": "172.18.0.3/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.18.0.0/16": {
+                        "IPsInUse": 7,
+                        "DynamicIPsAvailable": 65529
+                    }
+                }
+            }
+        }
+    }
+]
+===== NETWORK: honeypot-research_control =====
+[
+    {
+        "Name": "honeypot-research_control",
+        "Id": "30988ae18301b8cbbcda52dce0e0fa6ec51136594e78438401a9d2c0e131a8fe",
+        "Created": "2026-10-05T07:15:48.746860619Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.20.0.0/16",
+                    "Gateway": "172.20.0.1"
+                }
+            ]
+        },
+        "Internal": true,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {
+            "com.docker.network.enable_ipv4": "true",
+            "com.docker.network.enable_ipv6": "false"
+        },
+        "Labels": {
+            "com.docker.compose.config-hash": "e82523ed9fc48c38748fffcfc962055a186a6959f65ecea9a95d919fe5494d87",
+            "com.docker.compose.network": "control",
+            "com.docker.compose.project": "honeypot-research",
+            "com.docker.compose.version": "5.0.2"
+        },
+        "Containers": {
+            "30ba0ca9112918fc184b088be4411d93aa3778bf30e5750a85a4059d7bc5ad78": {
+                "Name": "honeypot-research-edge-1",
+                "EndpointID": "deffad0aadb81ff5e89126702fccbc3695125739e903c91a66e3abb4fff57c28",
+                "MacAddress": "b2:51:d4:6e:60:24",
+                "IPv4Address": "172.20.0.8/16",
+                "IPv6Address": ""
+            },
+            "a409620d32a80ed3ac72c113fdf253edd24430babd499f4b70d6af4be3f65d0a": {
+                "Name": "honeypot-research-grafana-1",
+                "EndpointID": "c1c7fe142aab7b18a78efecd24b782e1b0d0e47ffcb8897d95c48cbd5728099b",
+                "MacAddress": "fe:54:37:94:c7:0a",
+                "IPv4Address": "172.20.0.10/16",
+                "IPv6Address": ""
+            },
+            "b95be35484db49e4684c004775f3780ef106331bcb9acef4a19fadfc5ec817f9": {
+                "Name": "honeypot-research-part3-api-1",
+                "EndpointID": "0cdd0a5013d5a881e189842e5b6584a4d960274d8bd3fb79c5da6e3ada29eb34",
+                "MacAddress": "92:52:92:63:96:2b",
+                "IPv4Address": "172.20.0.3/16",
+                "IPv6Address": ""
+            },
+            "c1f8ddabfe710a9a8a8bdbc880e561b8333a11adcb74d2ae3bcbc8e5a647bc4a": {
+                "Name": "honeypot-research-prometheus-oauth2-proxy-1",
+                "EndpointID": "498098faee093e0ed76d6e77005a5da149ec76f98c676560910ff922c4f0eb15",
+                "MacAddress": "6a:09:cc:56:05:d9",
+                "IPv4Address": "172.20.0.11/16",
+                "IPv6Address": ""
+            },
+            "d2a76efcd8927db47ac7b50d384cd8a01fc9b175997ee7ece195d6ea5f0f55d6": {
+                "Name": "honeypot-research-part2-forwarder-1",
+                "EndpointID": "af4632ec8857b82b5ac296649fcdc0ca2d5b1475aca602e2f820b3e0ab3f78c2",
+                "MacAddress": "46:15:56:49:a3:f6",
+                "IPv4Address": "172.20.0.6/16",
+                "IPv6Address": ""
+            },
+            "d4332aa1df6eaebdeed4b5a72c60ae365d7afcadf5869efcea26a89355f9e8a8": {
+                "Name": "honeypot-research-prometheus-1",
+                "EndpointID": "f23ebf76f5969579d53ec8cb7d8174e8a82356e19bc97fc61f7c5d93f0c83be1",
+                "MacAddress": "0e:8e:66:5f:bb:62",
+                "IPv4Address": "172.20.0.9/16",
+                "IPv6Address": ""
+            },
+            "dd6ae338571b9625c6202c1688f31ae9a1c7814e94464187628689d7d626f664": {
+                "Name": "honeypot-research-keycloak-1",
+                "EndpointID": "44f3bf86d9689b01e4ae14bedd8e796977d784a718d83ffa673c5c62f64df28f",
+                "MacAddress": "ea:ce:29:05:2b:f7",
+                "IPv4Address": "172.20.0.4/16",
+                "IPv6Address": ""
+            },
+            "ddbc9e5f147151e2f8f72d443873e422c84f6564abf4fce624d97a50cf98f7eb": {
+                "Name": "honeypot-research-cowrie-forwarder-1",
+                "EndpointID": "5f7f09a7c4ef67ea9c39a414fa3e708b2b92fa3a25ba7c016c1468c54c16ad36",
+                "MacAddress": "72:a6:0e:b9:44:19",
+                "IPv4Address": "172.20.0.5/16",
+                "IPv6Address": ""
+            },
+            "e442ee9c1f5ccaf28067cc1ea1a79364ac4543ccfaaa0b4b3523507bd977e28e": {
+                "Name": "honeypot-research-part4-dashboard-1",
+                "EndpointID": "2bc65fc26980aa9073db1c1249a72a2bf987b326e485684448cba3f1af1537ae",
+                "MacAddress": "da:a2:13:7d:e8:f6",
+                "IPv4Address": "172.20.0.7/16",
+                "IPv6Address": ""
+            },
+            "f4e6b594cd556d2fce6bc1601365dea7cbe275ca1394ce44419a95dd223b2ecd": {
+                "Name": "honeypot-research-redis-1",
+                "EndpointID": "76020d31276ea74a6df49ecc5ab5e5c476d82a5d1986d212cf38c60182899067",
+                "MacAddress": "86:7e:c0:74:26:34",
+                "IPv4Address": "172.20.0.2/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.20.0.0/16": {
+                        "IPsInUse": 13,
+                        "DynamicIPsAvailable": 65523
+                    }
+                }
+            }
+        }
+    }
+]
+===== NETWORK: honeypot-research_data =====
+[
+    {
+        "Name": "honeypot-research_data",
+        "Id": "477f4c9cce5449b5d091b8d43abb06605e17be5b621f497ca9a5f3e0d6745951",
+        "Created": "2026-10-05T07:15:48.845586308Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.22.0.0/16",
+                    "Gateway": "172.22.0.1"
+                }
+            ]
+        },
+        "Internal": true,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {
+            "com.docker.network.enable_ipv4": "true",
+            "com.docker.network.enable_ipv6": "false"
+        },
+        "Labels": {
+            "com.docker.compose.config-hash": "8f6bbd0c6a13160b619c039318e2423d41129d3905589d86ea9d9b34d777b537",
+            "com.docker.compose.network": "data",
+            "com.docker.compose.project": "honeypot-research",
+            "com.docker.compose.version": "5.0.2"
+        },
+        "Containers": {
+            "8f3f867ec48c24876e90a3c15eaf681e4ff58fc7a313eaf0771a1d499305a797": {
+                "Name": "honeypot-research-postgres-1",
+                "EndpointID": "b6777ba50d2fc607325c730481635e64097f3c085a4d7aae2ce4d48548dc4bb1",
+                "MacAddress": "56:07:4d:d8:d4:12",
+                "IPv4Address": "172.22.0.2/16",
+                "IPv6Address": ""
+            },
+            "b95be35484db49e4684c004775f3780ef106331bcb9acef4a19fadfc5ec817f9": {
+                "Name": "honeypot-research-part3-api-1",
+                "EndpointID": "65601956b6315aca09ec146c4ace4751bbf52e5450204ed354ad13fc3ea5f88a",
+                "MacAddress": "0a:66:84:e7:8f:71",
+                "IPv4Address": "172.22.0.3/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.22.0.0/16": {
+                        "IPsInUse": 5,
+                        "DynamicIPsAvailable": 65531
+                    }
+                }
+            }
+        }
+    }
+]
+===== NETWORK: honeypot-research_lan_ingress =====
+[
+    {
+        "Name": "honeypot-research_lan_ingress",
+        "Id": "cc2c918db71877adab389881872ad127d05d3e56a71f392690c09c5e1f095074",
+        "Created": "2026-10-05T07:15:48.889078826Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.23.0.0/16",
+                    "Gateway": "172.23.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {
+            "com.docker.network.enable_ipv4": "true",
+            "com.docker.network.enable_ipv6": "false"
+        },
+        "Labels": {
+            "com.docker.compose.config-hash": "47363e82cde80ae3728e1d2b0a998b0ea202828274f770a7ac152a141a2517a2",
+            "com.docker.compose.network": "lan_ingress",
+            "com.docker.compose.project": "honeypot-research",
+            "com.docker.compose.version": "5.0.2"
+        },
+        "Containers": {
+            "1cc927cd0028d0f6925b7c74606c0078280bd4cb8d5a62227e5e186996d1cf20": {
+                "Name": "honeypot-research-lan-web-edge-1",
+                "EndpointID": "51d6864e53897a9a4f1117b805093d1cf718457bcadc8c35782f49d3d17832ed",
+                "MacAddress": "6a:71:5d:70:ea:cf",
+                "IPv4Address": "172.23.0.2/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.23.0.0/16": {
+                        "IPsInUse": 4,
+                        "DynamicIPsAvailable": 65532
+                    }
+                }
+            }
+        }
+    }
+]
+===== NETWORK: honeypot-research_lure =====
+[
+    {
+        "Name": "honeypot-research_lure",
+        "Id": "bbd862549084b0b1ca3c9e03016ff5d31ef01d202280dab2e04193bd42337937",
+        "Created": "2026-10-05T07:15:48.699240102Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.19.0.0/16",
+                    "Gateway": "172.19.0.1"
+                }
+            ]
+        },
+        "Internal": true,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {
+            "com.docker.network.enable_ipv4": "true",
+            "com.docker.network.enable_ipv6": "false"
+        },
+        "Labels": {
+            "com.docker.compose.config-hash": "f1583b0979a3090e39de04996ac1b007bfb028f1fff02316054efe5b93abed42",
+            "com.docker.compose.network": "lure",
+            "com.docker.compose.project": "honeypot-research",
+            "com.docker.compose.version": "5.0.2"
+        },
+        "Containers": {
+            "09266b860af63f5a3bcb4d4b5d7ab6b27b971f242590e49d38fd780b18d044b5": {
+                "Name": "honeypot-research-part2-web-1",
+                "EndpointID": "92860a57d642b09a4b4894d62c35317c728dec5ccbe859fbb24d4d2617488009",
+                "MacAddress": "7e:6a:6e:4b:ad:47",
+                "IPv4Address": "172.19.0.2/16",
+                "IPv6Address": ""
+            },
+            "1cc927cd0028d0f6925b7c74606c0078280bd4cb8d5a62227e5e186996d1cf20": {
+                "Name": "honeypot-research-lan-web-edge-1",
+                "EndpointID": "4b0d1d8ac3081dbfbf122973132bdec93e568abbd9ab4c1af1f6cd39ef19b0ee",
+                "MacAddress": "62:c0:8e:ec:f7:b7",
+                "IPv4Address": "172.19.0.5/16",
+                "IPv6Address": ""
+            },
+            "30ba0ca9112918fc184b088be4411d93aa3778bf30e5750a85a4059d7bc5ad78": {
+                "Name": "honeypot-research-edge-1",
+                "EndpointID": "510f9735e083c34e094014c485a6d98faf9f5893f5169140a678c37067cf796e",
+                "MacAddress": "f2:9b:5f:1e:48:d8",
+                "IPv4Address": "172.19.0.8/16",
+                "IPv6Address": ""
+            },
+            "b8d09e9a3821ea3d44d3502a76199ea671e5174cefedbcb43aa4a9c732932420": {
+                "Name": "honeypot-research-ssh-edge-1",
+                "EndpointID": "38084ccc36dd77c5f45a3c64354f1897d5bc58119982ec24e2e3f3ab7fbbe3fa",
+                "MacAddress": "da:c6:e3:08:90:e9",
+                "IPv4Address": "172.19.0.4/16",
+                "IPv6Address": ""
+            },
+            "d2a76efcd8927db47ac7b50d384cd8a01fc9b175997ee7ece195d6ea5f0f55d6": {
+                "Name": "honeypot-research-part2-forwarder-1",
+                "EndpointID": "c55b162c56b62d80fac9635d32d3060ed61c24ae8b0b528f452876419ea40c2e",
+                "MacAddress": "a6:bd:a2:ce:b2:85",
+                "IPv4Address": "172.19.0.6/16",
+                "IPv6Address": ""
+            },
+            "ddbc9e5f147151e2f8f72d443873e422c84f6564abf4fce624d97a50cf98f7eb": {
+                "Name": "honeypot-research-cowrie-forwarder-1",
+                "EndpointID": "19381c753aa0604088e2fe3641f98d5f38c2b777150c3da828f2f07a83163c13",
+                "MacAddress": "16:31:46:79:ee:b5",
+                "IPv4Address": "172.19.0.7/16",
+                "IPv6Address": ""
+            },
+            "f644ab3744e3ef6eafe3c8e2b5945defa97cfebf997ffef0e7a3ad7fe8689d4e": {
+                "Name": "honeypot-research-cowrie-1",
+                "EndpointID": "dbafa85ddb4672b2561d59135fc1a35a1120ed9920f988d7fef6edf1fa3592e1",
+                "MacAddress": "f2:85:c3:98:95:12",
+                "IPv4Address": "172.19.0.3/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.19.0.0/16": {
+                        "IPsInUse": 10,
+                        "DynamicIPsAvailable": 65526
+                    }
+                }
+            }
+        }
+    }
+]
+===== NETWORK: honeypot-research_public =====
+[
+    {
+        "Name": "honeypot-research_public",
+        "Id": "8c5f6e1633d76e440eab944d100f33ecfa7335effa8a98da3a33c8f896079cd8",
+        "Created": "2026-10-05T07:15:48.791780034Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.21.0.0/16",
+                    "Gateway": "172.21.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {
+            "com.docker.network.enable_ipv4": "true",
+            "com.docker.network.enable_ipv6": "false"
+        },
+        "Labels": {
+            "com.docker.compose.config-hash": "c07a191ad40dbdf24ce3d86cd17b8d1fcc24dbc8c36a3c1f566f099956d098df",
+            "com.docker.compose.network": "public",
+            "com.docker.compose.project": "honeypot-research",
+            "com.docker.compose.version": "5.0.2"
+        },
+        "Containers": {
+            "30ba0ca9112918fc184b088be4411d93aa3778bf30e5750a85a4059d7bc5ad78": {
+                "Name": "honeypot-research-edge-1",
+                "EndpointID": "6079a9f0d523ae8c360c42ea3f7fa8e9094cf4806b1a7e92c981b87419a199ec",
+                "MacAddress": "62:4c:12:2f:b2:88",
+                "IPv4Address": "172.21.0.4/16",
+                "IPv6Address": ""
+            },
+            "a409620d32a80ed3ac72c113fdf253edd24430babd499f4b70d6af4be3f65d0a": {
+                "Name": "honeypot-research-grafana-1",
+                "EndpointID": "dab6f681d190ea44d9a7512dac4274748c87112f524b13446618bfa67260797b",
+                "MacAddress": "ee:c5:ce:66:ea:f9",
+                "IPv4Address": "172.21.0.5/16",
+                "IPv6Address": ""
+            },
+            "b8d09e9a3821ea3d44d3502a76199ea671e5174cefedbcb43aa4a9c732932420": {
+                "Name": "honeypot-research-ssh-edge-1",
+                "EndpointID": "b2cb15a6f75257d58c56c8562c2bae6670de258a22d6193990d272289d607820",
+                "MacAddress": "da:7d:48:e5:16:3c",
+                "IPv4Address": "172.21.0.2/16",
+                "IPv6Address": ""
+            },
+            "c1f8ddabfe710a9a8a8bdbc880e561b8333a11adcb74d2ae3bcbc8e5a647bc4a": {
+                "Name": "honeypot-research-prometheus-oauth2-proxy-1",
+                "EndpointID": "db3b13ce08f67a863951c53b8a248782f4ea1163c9a4a59456fdc3dd0f265b72",
+                "MacAddress": "1e:db:04:8a:15:8a",
+                "IPv4Address": "172.21.0.6/16",
+                "IPv6Address": ""
+            },
+            "dd6ae338571b9625c6202c1688f31ae9a1c7814e94464187628689d7d626f664": {
+                "Name": "honeypot-research-keycloak-1",
+                "EndpointID": "02b55f46dfaba7dfb7c24f4650870023202f9dd3e095efdd23a0faf4159f218a",
+                "MacAddress": "c6:52:cc:00:f6:28",
+                "IPv4Address": "172.21.0.3/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.21.0.0/16": {
+                        "IPsInUse": 8,
+                        "DynamicIPsAvailable": 65528
+                    }
+                }
+            }
+        }
+    }
+]
+===== NETWORK: honeypot-research_siem =====
+[
+    {
+        "Name": "honeypot-research_siem",
+        "Id": "08c28181d907e5c65103afafa0a5b4d03d1580122de852d14f398f817815844c",
+        "Created": "2026-10-05T07:19:33.506054887Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.24.0.0/16",
+                    "Gateway": "172.24.0.1"
+                }
+            ]
+        },
+        "Internal": true,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {
+            "com.docker.network.enable_ipv4": "true",
+            "com.docker.network.enable_ipv6": "false"
+        },
+        "Labels": {
+            "com.docker.compose.config-hash": "05435eee4063d23af45c03ed4a3d9f116c9b44a801603f5570d2ea85ebd0bfd2",
+            "com.docker.compose.network": "siem",
+            "com.docker.compose.project": "honeypot-research",
+            "com.docker.compose.version": "5.0.2"
+        },
+        "Containers": {},
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.24.0.0/16": {
+                        "IPsInUse": 3,
+                        "DynamicIPsAvailable": 65533
+                    }
+                }
+            }
+        }
+    }
+]
+

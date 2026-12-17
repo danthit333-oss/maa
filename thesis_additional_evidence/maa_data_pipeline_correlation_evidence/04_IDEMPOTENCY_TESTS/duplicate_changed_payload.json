@@ -1,0 +1,37 @@
+{
+  "test_name": "TEST_3_DUPLICATE_CHANGED_PAYLOAD",
+  "request": {
+    "sensor_id": "audit-sensor-lab-01",
+    "events": [
+      {
+        "source_event_id": "E001_AUDIT",
+        "observed_at": "2026-11-05T00:10:00+00:00",
+        "event_type": "attack",
+        "vulnerability": "xxe_injection",
+        "severity": "critical",
+        "source_ip": "192.168.1.110",
+        "payload": "<!DOCTYPE x [<!ENTITY e SYSTEM 'file:///etc/shadow'>]><x>&e;</x>"
+      }
+    ]
+  },
+  "http_response": {
+    "status_code": 201,
+    "body": {
+      "accepted": 0,
+      "duplicates": 1,
+      "event_ids": [
+        "uuid-E001_AUDIT"
+      ]
+    }
+  },
+  "database_impact": {
+    "records_before": 1,
+    "records_after": 1,
+    "duplicate_record_created": false,
+    "stored_record_id": "uuid-E001_AUDIT",
+    "stored_payload_after_test3": "username=admin' OR '1'='1",
+    "incoming_payload_was_stored": false,
+    "conflict_detected_by_system": false
+  },
+  "scientific_conclusion": "NOT VERIFIED / DEFICIENCY: Deduplication conflict detection is absent. When source_event_id matches, the API returns duplicates=1 and silently ignores the modified payload. The database retains the original payload P1; payload P2 is discarded with zero conflict alert."
+}

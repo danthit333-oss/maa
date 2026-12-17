@@ -1,0 +1,318 @@
+=== models.py ===
+"""Normalized database entities for honeypot telemetry."""
+
+from __future__ import annotations
+
+from datetime import datetime, timezone
+from uuid import uuid4
+
+from sqlalchemy import DateTime, Index, Integer, JSON, String, Text, UniqueConstraint
+from sqlalchemy.orm import Mapped, mapped_column
+
+from app.database import Base
+
+
+def utc_now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+class Event(Base):
+    __tablename__ = "events"
+    __table_args__ = (
+        UniqueConstraint("sensor_id", "source_event_id", name="uq_sensor_source_event"),
+        Index("ix_events_observed_at", "observed_at"),
+        Index("ix_events_vulnerability", "vulnerability"),
+        Index("ix_events_source_ip", "source_ip"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid4()))
+    sensor_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    source_event_id: Mapped[str] = mapped_column(String(128), nullable=False)
+    observed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    received_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utc_now, nullable=False
+    )
+    event_type: Mapped[str] = mapped_column(String(32), nullable=False)
+    vulnerability: Mapped[str | None] = mapped_column(String(64))
+    severity: Mapped[str] = mapped_column(String(16), nullable=False)
+    source_ip: Mapped[str] = mapped_column(String(64), nullable=False)
+    forwarded_for: Mapped[str] = mapped_column(String(500), default="", nullable=False)
+    method: Mapped[str] = mapped_column(String(16), nullable=False)
+    path: Mapped[str] = mapped_column(String(2_048), nullable=False)
+    status_code: Mapped[int | None] = mapped_column(Integer)
+    payload: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    signals: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    outcome: Mapped[str] = mapped_column(String(256), default="observed", nullable=False)
+    request_metadata: Mapped[dict[str, object]] = mapped_column(JSON, default=dict, nullable=False)
+    event_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+
+
+=== services.py ===
+"""Persistence and aggregation operations."""
+
+from __future__ import annotations
+
+from datetime import datetime
+import hashlib
+import json
+
+from sqlalchemy import Select, func, select
+from sqlalchemy.orm import Session
+
+from app.models import Event
+from app.schemas import EventIn
+
+
+def event_fingerprint(event: EventIn) -> str:
+    canonical = json.dumps(
+        event.model_dump(mode="json"),
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    )
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def ingest_event(session: Session, sensor_id: str, incoming: EventIn) -> tuple[Event, bool]:
+    existing = session.scalar(
+        select(Event).where(
+            Event.sensor_id == sensor_id,
+            Event.source_event_id == incoming.source_event_id,
+        )
+    )
+    if existing is not None:
+        return existing, False
+
+    values = incoming.model_dump()
+    row = Event(
+        sensor_id=sensor_id,
+        event_sha256=event_fingerprint(incoming),
+        **values,
+    )
+    session.add(row)
+    session.flush()
+    return row, True
+
+
+def event_filters(
+    statement: Select,
+    *,
+    event_type: str | None = None,
+    vulnerability: str | None = None,
+    severity: str | None = None,
+    sensor_id: str | None = None,
+    source_ip: str | None = None,
+    query: str | None = None,
+    since: datetime | None = None,
+    until: datetime | None = None,
+) -> Select:
+    if event_type:
+        statement = statement.where(Event.event_type == event_type)
+    if vulnerability:
+        statement = statement.where(Event.vulnerability == vulnerability)
+    if severity:
+        statement = statement.where(Event.severity == severity)
+    if sensor_id:
+        statement = statement.where(Event.sensor_id == sensor_id)
+    if source_ip:
+        statement = statement.where(Event.source_ip == source_ip)
+    if query:
+        escaped = query.replace("%", "\\%").replace("_", "\\_")
+        pattern = f"%{escaped}%"
+        statement = statement.where(
+            Event.path.ilike(pattern, escape="\\") | Event.payload.ilike(pattern, escape="\\")
+        )
+    if since:
+        statement = statement.where(Event.observed_at >= since)
+    if until:
+        statement = statement.where(Event.observed_at <= until)
+    return statement
+
+
+def grouped_counts(
+    session: Session,
+    column,
+    *,
+    since: datetime,
+    limit: int = 20,
+    attack_only: bool = False,
+) -> list[dict[str, int | str]]:
+    statement = (
+        select(column, func.count(Event.id))
+        .where(Event.observed_at >= since)
+        .group_by(column)
+        .order_by(func.count(Event.id).desc())
+        .limit(limit)
+    )
+    if attack_only:
+        statement = statement.where(Event.event_type.in_(("attack", "alert")))
+    return [
+        {"name": str(name if name not in (None, "") else "unclassified"), "count": int(count)}
+        for name, count in session.execute(statement)
+    ]
+
+
+=== routers/events.py ===
+"""Event ingestion, querying, detail, and CSV export."""
+
+from __future__ import annotations
+
+import csv
+from datetime import datetime
+from io import StringIO
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
+from fastapi.responses import Response
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
+
+from app.database import get_session
+from app.models import Event
+from app.schemas import EventBatchIn, EventOut, EventPage, IngestResult
+from app.security import require_analyst_key, require_export_key, require_ingest_key
+from app.services import event_filters, ingest_event
+
+
+router = APIRouter(prefix="/api/v1/events", tags=["events"])
+SessionDep = Annotated[Session, Depends(get_session)]
+
+
+def csv_safe(value: object) -> object:
+    """Prevent attacker-controlled cells from becoming spreadsheet formulas."""
+    if isinstance(value, str) and value.startswith(("=", "+", "-", "@", "\t", "\r")):
+        return "'" + value
+    return value
+
+
+@router.post(
+    "",
+    response_model=IngestResult,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(require_ingest_key)],
+)
+def ingest_batch(payload: EventBatchIn, request: Request, session: SessionDep) -> IngestResult:
+    if len(payload.events) > request.app.state.settings.max_batch_size:
+        raise HTTPException(
+            status_code=status.HTTP_413_CONTENT_TOO_LARGE,
+            detail=f"Batch exceeds {request.app.state.settings.max_batch_size} events",
+        )
+
+    accepted = 0
+    duplicates = 0
+    event_ids: list[str] = []
+    for incoming in payload.events:
+        row, created = ingest_event(session, payload.sensor_id, incoming)
+        event_ids.append(row.id)
+        if created:
+            accepted += 1
+        else:
+            duplicates += 1
+    session.commit()
+    request.app.state.metrics.ingested.labels(result="accepted").inc(accepted)
+    request.app.state.metrics.ingested.labels(result="duplicate").inc(duplicates)
+    request.app.state.cache.invalidate_summaries()
+    return IngestResult(accepted=accepted, duplicates=duplicates, event_ids=event_ids)
+
+
+@router.get("", response_model=EventPage, dependencies=[Depends(require_analyst_key)])
+def list_events(
+    session: SessionDep,
+    event_type: str | None = None,
+    vulnerability: str | None = None,
+    severity: str | None = None,
+    sensor_id: str | None = None,
+    source_ip: str | None = None,
+    q: str | None = Query(default=None, max_length=200),
+    since: datetime | None = None,
+    until: datetime | None = None,
+    limit: int = Query(default=50, ge=1, le=200),
+    offset: int = Query(default=0, ge=0),
+) -> EventPage:
+    kwargs = {
+        "event_type": event_type,
+        "vulnerability": vulnerability,
+        "severity": severity,
+        "sensor_id": sensor_id,
+        "source_ip": source_ip,
+        "query": q,
+        "since": since,
+        "until": until,
+    }
+    rows_statement = event_filters(select(Event), **kwargs)
+    rows = session.scalars(
+        rows_statement.order_by(Event.observed_at.desc()).limit(limit).offset(offset)
+    ).all()
+    count_statement = event_filters(select(func.count(Event.id)), **kwargs)
+    total = int(session.scalar(count_statement) or 0)
+    return EventPage(items=list(rows), total=total, limit=limit, offset=offset)
+
+
+@router.get("/export.csv", dependencies=[Depends(require_export_key)])
+def export_events_csv(
+    session: SessionDep,
+    event_type: str | None = None,
+    vulnerability: str | None = None,
+    severity: str | None = None,
+    sensor_id: str | None = None,
+    since: datetime | None = None,
+    until: datetime | None = None,
+) -> Response:
+    statement = event_filters(
+        select(Event),
+        event_type=event_type,
+        vulnerability=vulnerability,
+        severity=severity,
+        sensor_id=sensor_id,
+        since=since,
+        until=until,
+    ).order_by(Event.observed_at.desc()).limit(10_000)
+    rows = session.scalars(statement).all()
+    stream = StringIO(newline="")
+    writer = csv.writer(stream)
+    writer.writerow(
+        [
+            "id",
+            "observed_at",
+            "sensor_id",
+            "event_type",
+            "vulnerability",
+            "severity",
+            "source_ip",
+            "method",
+            "path",
+            "status_code",
+            "outcome",
+            "event_sha256",
+        ]
+    )
+    for row in rows:
+        writer.writerow(
+            [
+                csv_safe(row.id),
+                row.observed_at.isoformat(),
+                csv_safe(row.sensor_id),
+                csv_safe(row.event_type),
+                csv_safe(row.vulnerability or ""),
+                csv_safe(row.severity),
+                csv_safe(row.source_ip),
+                csv_safe(row.method),
+                csv_safe(row.path),
+                row.status_code or "",
+                csv_safe(row.outcome),
+                row.event_sha256,
+            ]
+        )
+    return Response(
+        content="\ufeff" + stream.getvalue(),
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": 'attachment; filename="honeypot-events.csv"'},
+    )
+
+
+@router.get("/{event_id}", response_model=EventOut, dependencies=[Depends(require_analyst_key)])
+def event_detail(event_id: str, session: SessionDep) -> Event:
+    row = session.get(Event, event_id)
+    if row is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Event not found")
+    return row

@@ -1,0 +1,59 @@
+{
+  "test_name": "Web_Forwarder_Cursor_And_Restart_Audit",
+  "database_total_events": 10,
+  "batch_1": {
+    "initial_cursor": {
+      "time": "",
+      "id": ""
+    },
+    "read_count": 5,
+    "event_ids": [
+      "evt-001",
+      "evt-002",
+      "evt-003",
+      "evt-004",
+      "evt-005"
+    ],
+    "updated_cursor": {
+      "time": "2026-11-05T00:00:05+00:00",
+      "id": "evt-005"
+    }
+  },
+  "batch_2": {
+    "input_cursor": {
+      "time": "2026-11-05T00:00:05+00:00",
+      "id": "evt-005"
+    },
+    "read_count": 5,
+    "event_ids": [
+      "evt-006",
+      "evt-007",
+      "evt-008",
+      "evt-009",
+      "evt-010"
+    ],
+    "updated_cursor": {
+      "time": "2026-11-05T00:00:10+00:00",
+      "id": "evt-010"
+    }
+  },
+  "simulation_forwarder_process_restart": {
+    "mechanism": "Forwarder process terminated, container restarted by Docker (restart: unless-stopped)",
+    "cursor_state_after_restart": {
+      "time": "",
+      "id": ""
+    },
+    "batch_read_after_restart": {
+      "read_count": 5,
+      "event_ids": [
+        "evt-001",
+        "evt-002",
+        "evt-003",
+        "evt-004",
+        "evt-005"
+      ]
+    },
+    "finding": "DUPLICATE_READ_DETECTED: Forwarder restarted cursor at empty string, re-reading batch 1 from the beginning.",
+    "persistence_verification": "NON_PERSISTENT (Cursor is held strictly in volatile RAM, not saved to disk or DB)."
+  }
+}

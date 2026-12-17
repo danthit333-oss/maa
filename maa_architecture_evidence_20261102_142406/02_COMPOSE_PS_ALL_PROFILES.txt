@@ -1,0 +1,19 @@
+﻿NAME                                          IMAGE                                       COMMAND                  SERVICE                   CREATED          STATUS                     PORTS
+honeypot-research-cowrie-1                    cowrie/cowrie:latest                        "/cowrie/cowrie-env/ΓÇª"   cowrie                    11 minutes ago   Up 11 minutes (healthy)    2222-2223/tcp
+honeypot-research-cowrie-forwarder-1          honeypot-research-part3-api:latest          "uv run --no-sync pyΓÇª"   cowrie-forwarder          11 minutes ago   Up 11 minutes (healthy)    8090/tcp
+honeypot-research-edge-1                      owasp/modsecurity-crs:nginx-alpine          "/docker-entrypoint.ΓÇª"   edge                      11 minutes ago   Up 10 minutes (healthy)    127.0.0.1:8088->8088/tcp, 127.0.0.1:8090->8090/tcp
+honeypot-research-grafana-1                   grafana/grafana:12.1.1                      "/run.sh"                grafana                   10 minutes ago   Up 9 minutes               127.0.0.1:3000->3000/tcp
+honeypot-research-keycloak-1                  quay.io/keycloak/keycloak:26.4.7            "/bin/sh -ec 'exportΓÇª"   keycloak                  11 minutes ago   Up 11 minutes (healthy)    0.0.0.0:8180->8080/tcp, [::]:8180->8080/tcp
+honeypot-research-keycloak-db-1               postgres:17-alpine                          "docker-entrypoint.sΓÇª"   keycloak-db               11 minutes ago   Up 11 minutes (healthy)    5432/tcp
+honeypot-research-keycloak-setup-1            quay.io/keycloak/keycloak:26.4.7            "/bin/sh /setup/setuΓÇª"   keycloak-setup            11 minutes ago   Exited (0) 9 minutes ago   
+honeypot-research-lan-web-edge-1              owasp/modsecurity-crs:nginx-alpine          "/docker-entrypoint.ΓÇª"   lan-web-edge              11 minutes ago   Up 11 minutes (healthy)    0.0.0.0:8080->8080/tcp
+honeypot-research-part2-forwarder-1           honeypot-research-part3-api:latest          "/bin/sh -ec 'exportΓÇª"   part2-forwarder           11 minutes ago   Up 11 minutes (healthy)    8090/tcp
+honeypot-research-part2-web-1                 honeypot-research-part2-web                 "uv run --no-sync pyΓÇª"   part2-web                 11 minutes ago   Up 11 minutes (healthy)    8080/tcp
+honeypot-research-part3-api-1                 honeypot-research-part3-api:latest          "uv run --no-sync uvΓÇª"   part3-api                 11 minutes ago   Up 11 minutes (healthy)    8090/tcp
+honeypot-research-part4-dashboard-1           honeypot-research-part4-dashboard           "/docker-entrypoint.ΓÇª"   part4-dashboard           11 minutes ago   Up 10 minutes (healthy)    80/tcp, 8080/tcp
+honeypot-research-postgres-1                  postgres:17-alpine                          "docker-entrypoint.sΓÇª"   postgres                  11 minutes ago   Up 11 minutes (healthy)    5432/tcp
+honeypot-research-prometheus-1                prom/prometheus:v3.5.0                      "/bin/prometheus --cΓÇª"   prometheus                10 minutes ago   Up 10 minutes              9090/tcp
+honeypot-research-prometheus-oauth2-proxy-1   quay.io/oauth2-proxy/oauth2-proxy:v7.15.3   "/bin/oauth2-proxy -ΓÇª"   prometheus-oauth2-proxy   10 minutes ago   Up 9 minutes               127.0.0.1:9090->4180/tcp
+honeypot-research-redis-1                     redis:7.4-alpine                            "docker-entrypoint.sΓÇª"   redis                     11 minutes ago   Up 11 minutes (healthy)    6379/tcp
+honeypot-research-ssh-edge-1                  haproxy:3.2-alpine                          "docker-entrypoint.sΓÇª"   ssh-edge                  11 minutes ago   Up 11 minutes (healthy)    127.0.0.1:2222->2222/tcp
+

@@ -1,0 +1,17 @@
+NAME,CPU %,MEM USAGE / LIMIT,NET I/O,BLOCK I/O
+honeypot-research-prometheus-oauth2-proxy-1,0.00%,4.113MiB / 7.757GiB,7.14kB / 378B,20.8MB / 0B
+honeypot-research-grafana-1,0.24%,91.11MiB / 7.757GiB,77.9kB / 14.4kB,266MB / 885kB
+honeypot-research-prometheus-1,0.00%,25.65MiB / 7.757GiB,8.24MB / 140kB,88.5MB / 6.49MB
+honeypot-research-edge-1,0.00%,57.02MiB / 7.757GiB,43kB / 30.9kB,246kB / 336kB
+honeypot-research-part4-dashboard-1,0.00%,8.152MiB / 7.757GiB,3.58kB / 126B,7.91MB / 0B
+honeypot-research-cowrie-forwarder-1,0.03%,19.84MiB / 7.757GiB,3.6kB / 10.2kB,0B / 0B
+honeypot-research-part2-forwarder-1,0.07%,31.1MiB / 7.757GiB,25.8kB / 336kB,36.9kB / 0B
+honeypot-research-keycloak-1,0.35%,512.6MiB / 7.757GiB,214kB / 8.19MB,130MB / 692kB
+honeypot-research-lan-web-edge-1,0.00%,62.77MiB / 7.757GiB,52.4kB / 20.8kB,18.1MB / 336kB
+honeypot-research-part3-api-1,0.19%,83.95MiB / 7.757GiB,1.12MB / 268kB,48.8MB / 0B
+honeypot-research-ssh-edge-1,0.00%,81.88MiB / 7.757GiB,42kB / 69.5kB,6.98MB / 0B
+honeypot-research-cowrie-1,0.00%,54.53MiB / 7.757GiB,71.9kB / 37.4kB,49.2MB / 0B
+honeypot-research-redis-1,3.13%,6.527MiB / 7.757GiB,4.07kB / 1.29kB,10.6MB / 0B
+honeypot-research-postgres-1,0.00%,48.71MiB / 7.757GiB,105kB / 661kB,36.6MB / 307kB
+honeypot-research-keycloak-db-1,0.00%,26.12MiB / 7.757GiB,50.1kB / 147kB,5.44MB / 377kB
+honeypot-research-part2-web-1,0.01%,70.13MiB / 7.757GiB,23.6kB / 48.5kB,52.3MB / 0B
